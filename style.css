@@ -4,7 +4,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #f1a6ca
+    background: #f58cbb;
 }
 
 .desk {
@@ -14,31 +14,32 @@ body {
     background-image: url("https://www.transparenttextures.com/patterns/tileable-wood-colored.png");
     border: 4px solid #b83b73;
     position: relative;
+    overflow: hidden;
 }
 
 .magnifying-glass {
-    position: relative;
+    position: absolute;
+    top: -10px;
+    left: -10px;
     width: 100px;
     height: 100px;
-    box-sizing: border-box; 
+    box-sizing: border-box;
     border: 10px solid rgb(92, 82, 82);
     border-radius: 50%;
-    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
     background-color: rgba(173, 216, 230, 0.35);
-    pointer-events: none; 
-    box-shadow: 0 0 0 2000px #4e1a31e6;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
     z-index: 10;
 }
 
 .magnifying-glass::after {
     content: "";
     position: absolute;
+    top: 70px;
+    left: 69px;
     width: 12px;
     height: 55px;
     background: rgb(77, 39, 4);
     border-radius: 6px;
-    top: 70px;
-    left: 69px;
     transform-origin: top center;
     transform: rotate(-45deg);
 }
@@ -48,33 +49,61 @@ body {
     width: 80px;
     height: 80px;
     background-image: url("candy.png");
-    background-size: contain;
+    background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
-    cursor: pointer;
+    transition: background-size 0.3s;
 }
 
-#photo {
-    top: 30px;
-    left: 40px;
+.object.big {
+    background-size: 80px;
 }
 
-#note {
-    top: 120px;
-    left: 270px;
+#photo { 
+    top: 30px;  
+    left: 40px; 
 }
 
-#photo2 {
-    top: 30px;
-    left: 500px;
+#note { 
+    top: 120px; 
+    left: 270px; 
 }
 
-#video {
-    top: 230px;
-    left: 80px;
+#photo2 { 
+    top: 30px;  
+    left: 500px; 
 }
 
-#song {
-    top: 230px;
-    left: 460px;
+#video { 
+    top: 230px; 
+    left: 80px; 
+}
+
+#song { 
+    top: 230px; 
+    left: 460px; 
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(78, 26, 49, 0.8);
+    z-index: 20;
+}
+
+.card {
+    width: 320px;
+    margin: 100px auto;
+    padding: 20px;
+    background-color: white;
+    text-align: center;
+}
+
+.card img,
+.card iframe,
+.card audio {
+    width: 100%;
 }

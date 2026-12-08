@@ -1,32 +1,39 @@
-const objects = document.querySelectorAll(".object");
-
-objects.forEach(function (object) {
-    object.addEventListener("click", function () {
-        const inside = object.firstElementChild;
-        inside.hidden = !inside.hidden;
-    });
-});
-
 const glass = document.querySelector(".magnifying-glass");
+const candies = document.querySelectorAll(".object");
+const buttons = document.querySelectorAll(".close");
 
 let x = 0;
 let y = 0;
-const step = 10; 
+let popupOpen = false;
 
-document.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowUp") {
-        y = y - step;
-    } else if (event.key === "ArrowDown") {
-        y = y + step;
-    } else if (event.key === "ArrowLeft") {
-        x = x - step;
-    } else if (event.key === "ArrowRight") {
-        x = x + step;
-    } else {
-        return;
+document.onkeydown = function (event) {
+    if (popupOpen) return;
+    if (!event.key.includes("Arrow")) return;
+
+    if (event.key === "ArrowUp") y -= 10;
+    if (event.key === "ArrowDown") y += 10;
+    if (event.key === "ArrowLeft") x -= 10;
+    if (event.key === "ArrowRight") x += 10;
+
+    glass.style.left = x - 10 + "px";
+    glass.style.top = y - 10 + "px";
+
+    for (const candy of candies) {
+        if (x === candy.offsetLeft && y === candy.offsetTop) {
+            candy.classList.add("big");
+            setTimeout(function () {
+                candy.firstElementChild.hidden = false;
+            }, 800);
+            popupOpen = true;
+        } else {
+            candy.classList.remove("big");
+        }
     }
+};
 
-    event.preventDefault();
-    glass.style.left = x + "px";
-    glass.style.top = y + "px";
-});
+for (const button of buttons) {
+    button.onclick = function () {
+        button.closest(".popup").hidden = true;
+        popupOpen = false;
+    };
+}
