@@ -4,7 +4,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #ca8ad8;
+    background-color: #f1a6ca
 }
 
 .desk {
@@ -13,6 +13,7 @@ body {
     background-color: #b83b73;
     background-image: url("https://www.transparenttextures.com/patterns/tileable-wood-colored.png");
     border: 4px solid #b83b73;
+    position: relative;
 }
 
 .magnifying-glass {
@@ -22,6 +23,11 @@ body {
     box-sizing: border-box; 
     border: 10px solid rgb(92, 82, 82);
     border-radius: 50%;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
+    background-color: rgba(173, 216, 230, 0.35);
+    pointer-events: none; 
+    box-shadow: 0 0 0 2000px #4e1a31e6;
+    z-index: 10;
 }
 
 .magnifying-glass::after {
@@ -35,4 +41,40 @@ body {
     left: 69px;
     transform-origin: top center;
     transform: rotate(-45deg);
+}
+
+.object {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-image: url("candy.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+#photo {
+    top: 30px;
+    left: 40px;
+}
+
+#note {
+    top: 120px;
+    left: 270px;
+}
+
+#photo2 {
+    top: 30px;
+    left: 500px;
+}
+
+#video {
+    top: 230px;
+    left: 80px;
+}
+
+#song {
+    top: 230px;
+    left: 460px;
 }
