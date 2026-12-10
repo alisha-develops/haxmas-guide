@@ -7,37 +7,35 @@
     <title>magnify!</title>
 </head>
 <body>
-    <div class="desk">
-        <div class="object" id="photo">
-            <div class="popup" hidden>
-                <div class="card">
-                    <p>im gonna add a photo with my friends :3</p>
-                    <img src="https://res.cloudinary.com/rnrpiqkl/image/upload/v1795387980/image_11.png">
-                    <button class="close">close</button>
-                </div>
-            </div>
+    <div class="stage">
+        <div class="drawer" id="photo-drawer" hidden>
+            <p>im gonna add a photo with my friends :3</p>
+            <img src="https://res.cloudinary.com/rnrpiqkl/image/upload/v1795387980/image_11.png">
         </div>
-        <div class="object" id="note">
-            <div class="popup" hidden>
-                <div class="card">
-                    <p>this is a test!</p>
-                    <button class="close">close</button>
-                </div>
-            </div>
+        <div class="drawer" id="video-drawer" hidden>
+            <iframe></iframe>
         </div>
-        <div class="object" id="video">
-            <iframe hidden></iframe>
+        <div class="drawer" id="photo2-drawer" hidden>
+            <img src="">
         </div>
-        <div class="object" id="song">
-            <audio controls hidden></audio>
+        <div class="drawer" id="song-drawer" hidden>
+            <p>a song i picked for you!</p>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3AJwUDP919kvQ9QcozQPxg?utm_source=generator&theme=0&si=64e4cf97ea5c450f" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
-        <div class="object" id="photo2">
-            <img src="" hidden>
+        <div class="drawer" id="note-drawer" hidden>
+            <p>a song i picked for you!</p>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3AJwUDP919kvQ9QcozQPxg?utm_source=generator&theme=0&si=64e4cf97ea5c450f" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
-        <div class="magnifying-glass"></div>
+        <div class="desk">
+            <div class="object" id="photo"></div>
+            <div class="object" id="video"></div>
+            <div class="object" id="note"></div>
+            <div class="object" id="photo2"></div>
+            <div class="object" id="song"></div>
+            <div class="magnifying-glass"></div>
+        </div>
     </div>
-    
-    
+
     <script src="script.js"></script>
 </body>
 </html>

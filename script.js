@@ -1,13 +1,12 @@
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
-const buttons = document.querySelectorAll(".close");
+const drawers = document.querySelectorAll(".drawer");
+const desk = document.querySelector(".desk");
 
 let x = 0;
 let y = 0;
-let popupOpen = false;
 
 document.onkeydown = function (event) {
-    if (popupOpen) return;
     if (!event.key.includes("Arrow")) return;
 
     if (event.key === "ArrowUp") y -= 10;
@@ -18,22 +17,18 @@ document.onkeydown = function (event) {
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
 
+    desk.className = "desk";
+    for (const drawer of drawers) {
+        drawer.hidden = true;
+    }
+
     for (const candy of candies) {
         if (x === candy.offsetLeft && y === candy.offsetTop) {
             candy.classList.add("big");
-            setTimeout(function () {
-                candy.firstElementChild.hidden = false;
-            }, 800);
-            popupOpen = true;
+            document.getElementById(candy.id + "-drawer").hidden = false;
+            desk.classList.add("open-" + candy.id);
         } else {
             candy.classList.remove("big");
         }
     }
 };
-
-for (const button of buttons) {
-    button.onclick = function () {
-        button.closest(".popup").hidden = true;
-        popupOpen = false;
-    };
-}
