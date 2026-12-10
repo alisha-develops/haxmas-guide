@@ -1,1 +1,1 @@
-a 1-day web dev guide for building your very own (web) memory capsule inside of a desk as a personal gift for someone you care about for #advent ysws at [hackclub](https://hackclub.com/)! to be launched/shared on the 19th advent day :D
+# make a memory capsule!
