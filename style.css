@@ -1,10 +1,7 @@
 @font-face {
-  font-family: 'datbox';
-  src: url('fonts/datbox.regular.ttf');
-}
-
-body, p {
-  font-family: 'datbox', sans-serif;
+    font-family: 'datbox';
+    src: url('fonts/DatBox.ttf');
+    font-weight: normal;
 }
 
 body {
@@ -15,50 +12,46 @@ body {
     align-items: center;
     background: #f58cbb;
     overflow: hidden;
+    font-family: 'datbox', sans-serif;
+    font-weight: 700;
 }
 
 .stage {
     position: relative;
     width: 708px;
     height: 408px;
+    transition: transform 0.6s;
+}
+
+.stage.open-photo {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-song {
+    transform: translateY(-100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-video {
+    transform: translateX(150px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-photo2 {
+    transform: translateX(-150px);
+    transition: transform 0.6s 0.4s;
 }
 
 .desk {
+    position: relative;
     width: 700px;
     height: 400px;
     background-color: #b83b73;
     background-image: url("https://www.transparenttextures.com/patterns/tileable-wood-colored.png");
     border: 4px solid #b83b73;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
-    transition: transform 0.6s;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-}
-
-.desk.open-photo {
-    transform: translateY(96%);
-    transition: transform 0.6s 0.4s;
-}
-
-.desk.open-video {
-    transform: translateX(96%);
-    transition: transform 0.6s 0.4s;
-}
-
-.desk.open-photo2 {
-    transform: translateX(-96%);
-    transition: transform 0.6s 0.4s;
-}
-
-.desk.open-song {
-    transform: translateY(-96%);
-    transition: transform 0.6s 0.4s;
-}
-
-.desk.open-note {
-    transform: scale(0);
-    transition: transform 0.6s 0.4s;
+    z-index: 1;
 }
 
 .magnifying-glass {
@@ -130,12 +123,8 @@ body {
 
 .drawer {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    width: calc(100% - 16px);
-    height: calc(100% - 16px);
     box-sizing: border-box;
-    padding: 30px;
+    padding: 20px;
     background-color: #6e1f45;
     background-image: url("https://www.transparenttextures.com/patterns/tileable-wood-colored.png");
     border: 4px solid #b83b73;
@@ -148,11 +137,252 @@ body {
     color: white;
     text-align: center;
     z-index: 0;
+    transition: transform 0.6s;
 }
 
-.drawer img,
-.drawer iframe,
-.drawer audio {
+.drawer p {
+    display: inline-block;
+    margin: 2px 0 6px;
+    padding: 5px 10px;
+    background: #fff8ee;
+    color: #4a1230;
+    border-radius: 4px;
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.15);
+    line-height: 1.4;
+}
+
+.drawer-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.note {
+    flex: 0 0 42%;
+    min-width: 0;
+    transform: rotate(2deg);
+}
+
+.note p {
+    margin: 0 0 8px;
+    line-height: 1.4;
+    color: #4a1230;
+}
+
+.website-preview {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.website-preview img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.website-preview a:hover img {
+    filter: brightness(0.8);
+}
+
+.drawer img {
+    display: block;
+    box-sizing: border-box;
     max-width: 100%;
-    max-height: 300px;
+    max-height: 160px;
+    margin: 0 auto;
+    padding: 8px 8px 26px;
+    background: #fff8ee;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transform: rotate(-3deg);
+}
+
+.drawer iframe {
+    max-width: 100%;
+    max-height: 160px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+#photo-drawer,
+#song-drawer {
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+    padding: 12px;
+    font-size: 14px;
+    /* font-weight: 900; */
+}
+
+#photo-drawer {
+    top: 8px;
+}
+
+#song-drawer {
+    bottom: 8px;
+}
+
+#song-drawer iframe {
+    max-height: 80px;
+}
+
+#video-drawer,
+#photo2-drawer {
+    top: 50%;
+    width: 320px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+#video-drawer {
+    left: 8px;
+}
+
+#photo2-drawer {
+    right: 8px;
+}
+
+#note-drawer {
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 300px;
+    margin: -150px 0 0 -210px;
+    z-index: 2;
+    transform: scale(0);
+}
+
+.stage.open-photo #photo-drawer {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-song #song-drawer {
+    transform: translateY(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-video #video-drawer {
+    transform: translateX(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-photo2 #photo2-drawer {
+    transform: translateX(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-note #note-drawer {
+    transform: scale(1);
+    transition: transform 0.6s 0.4s;
+}
+
+.pull {
+    position: absolute;
+    border-radius: 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.pull::before,
+.pull::after {
+    content: "";
+    position: absolute;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+#pull-top,
+#pull-bottom {
+    width: 70px;
+    height: 12px;
+    left: 50%;
+    margin-left: -35px;
+    background: linear-gradient(#f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-top {
+    top: -30px;
+}
+
+#pull-bottom {
+    bottom: -30px;
+}
+
+#pull-top::before,
+#pull-top::after,
+#pull-bottom::before,
+#pull-bottom::after {
+    width: 5px;
+    height: 16px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-top::before,
+#pull-bottom::before {
+    left: 10px;
+}
+
+#pull-top::after,
+#pull-bottom::after {
+    right: 10px;
+}
+
+#pull-top::before,
+#pull-top::after {
+    top: 100%;
+}
+
+#pull-bottom::before,
+#pull-bottom::after {
+    bottom: 100%;
+}
+
+#pull-left,
+#pull-right {
+    width: 12px;
+    height: 70px;
+    top: 50%;
+    margin-top: -35px;
+    background: linear-gradient(90deg, #f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-left {
+    left: -30px;
+}
+
+#pull-right {
+    right: -30px;
+}
+
+#pull-left::before,
+#pull-left::after,
+#pull-right::before,
+#pull-right::after {
+    width: 16px;
+    height: 5px;
+    background: linear-gradient(#8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-left::before,
+#pull-right::before {
+    top: 10px;
+}
+
+#pull-left::after,
+#pull-right::after {
+    bottom: 10px;
+}
+
+#pull-left::before,
+#pull-left::after {
+    left: 100%;
+}
+
+#pull-right::before,
+#pull-right::after {
+    right: 100%;
 }
