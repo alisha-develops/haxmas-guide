@@ -23,7 +23,7 @@ body {
     transition: transform 0.6s;
 }
 
-.stage.open-photo {
+.stage.open-website {
     transform: translateY(100px);
     transition: transform 0.6s 0.4s;
 }
@@ -33,12 +33,12 @@ body {
     transition: transform 0.6s 0.4s;
 }
 
-.stage.open-video {
+.stage.open-drawing {
     transform: translateX(150px);
     transition: transform 0.6s 0.4s;
 }
 
-.stage.open-photo2 {
+.stage.open-list {
     transform: translateX(-150px);
     transition: transform 0.6s 0.4s;
 }
@@ -96,22 +96,22 @@ body {
     background-size: 80px;
 }
 
-#photo {
+#website {
     top: 40px;
     left: 40px;
 }
 
-#video {
+#drawing {
     top: 280px;
     left: 40px;
 }
 
-#note {
+#map {
     top: 160px;
     left: 310px;
 }
 
-#photo2 {
+#list {
     top: 40px;
     left: 560px;
 }
@@ -166,18 +166,14 @@ body {
 
 .note p {
     margin: 0 0 8px;
-    line-height: 1.4;
-    color: #4a1230;
 }
 
 .website-preview {
     flex: 1;
     min-width: 0;
-    position: relative;
 }
 
 .website-preview img {
-    display: block;
     width: 100%;
     height: 130px;
     object-fit: cover;
@@ -208,7 +204,7 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
 }
 
-#photo-drawer,
+#website-drawer,
 #song-drawer {
     left: 50%;
     width: 460px;
@@ -216,10 +212,9 @@ body {
     margin-left: -230px;
     padding: 12px;
     font-size: 14px;
-    /* font-weight: 900; */
 }
 
-#photo-drawer {
+#website-drawer {
     top: 8px;
 }
 
@@ -231,23 +226,23 @@ body {
     max-height: 80px;
 }
 
-#video-drawer,
-#photo2-drawer {
+#drawing-drawer,
+#list-drawer {
     top: 50%;
     width: 320px;
     height: 300px;
     margin-top: -150px;
 }
 
-#video-drawer {
+#drawing-drawer {
     left: 8px;
 }
 
-#photo2-drawer {
+#list-drawer {
     right: 8px;
 }
 
-#note-drawer {
+#map-drawer {
     top: 50%;
     left: 50%;
     width: 420px;
@@ -257,7 +252,7 @@ body {
     transform: scale(0);
 }
 
-.stage.open-photo #photo-drawer {
+.stage.open-website #website-drawer {
     transform: translateY(-100%);
     transition: transform 0.6s 0.4s;
 }
@@ -267,17 +262,17 @@ body {
     transition: transform 0.6s 0.4s;
 }
 
-.stage.open-video #video-drawer {
+.stage.open-drawing #drawing-drawer {
     transform: translateX(-100%);
     transition: transform 0.6s 0.4s;
 }
 
-.stage.open-photo2 #photo2-drawer {
+.stage.open-list #list-drawer {
     transform: translateX(100%);
     transition: transform 0.6s 0.4s;
 }
 
-.stage.open-note #note-drawer {
+.stage.open-map #map-drawer {
     transform: scale(1);
     transition: transform 0.6s 0.4s;
 }
