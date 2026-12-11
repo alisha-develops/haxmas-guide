@@ -11,7 +11,7 @@ along the way, you'll learn about keyboard events, css positioning, transforms, 
 ### prerequisites
 - a code editor like [vs code](https://code.visualstudio.com)
 - any modern browser (chrome, firefox, edge, etc.)
-- a small transparent icon for your desk objects (i used `candy.png`). you can add different ones and as much as you'd like!
+- a small transparent icon for your desk objects (i used `candy.png`). you can add different ones and as many as you'd like!
 - a custom font file if you want one (optional - i used `DatBox.ttf` inside a `fonts/` folder)
 
 create `index.html`, `style.css`, `script.js` to have folder like this before we start:
@@ -22,7 +22,7 @@ create `index.html`, `style.css`, `script.js` to have folder like this before we
 
 ### 1.1 start with the basic layout
 
-> **tip:** to see your changes live as you code, open the extensions tab in VS Code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** (or click the preview icon in the top-right) and your page will update automatically as you type!
+> **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** (or click the preview icon in the top-right) and your page will update automatically as you type!
 
 go to your `index.html`, type `!`, and hit `enter` (or `tab`) to auto generate the html boilerplate. then link `style.css` and `script.js` like this:
 
@@ -42,11 +42,11 @@ go to your `index.html`, type `!`, and hit `enter` (or `tab`) to auto generate t
 </html>
 ```
 
-### this is what's happening here:
+**this is what's happening here:**
 
 - `<head>` holds invisible setup stuff like `<title>` (the browser tab name) and `<link rel="stylesheet" href="style.css">` which connects your css file.
 - `<body>` holds everything you actually see on screen.
-- `<script src="script.js"></script>` connects your javascript. we put it at the bottom of <body> so the browser loads all your HTML elements first before JS tries to find them.
+- `<script src="script.js"></script>` connects your javascript. we put it at the bottom of `<body>` so the browser loads all your HTML elements first before JS tries to find them.
 
 ### 1.2 layering the desk and drawers
 
@@ -151,6 +151,7 @@ now fill each drawer with whatever you want! here are a few quick html tags you 
 - `<iframe>` to embed a widget from another site! in my case, ive added a track from spotify and a map location. on spotify click **share → embed track**, and on google maps click **share → embed a map**
 
 here is what my 3 drawers look like :D
+
 ![content inside of 3 drawers](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
 
 now head towards your `style.css` file to add some styling for this layout!
@@ -185,7 +186,7 @@ body {
 
 here's what each line actually does:
 - `@font-face`: loads a custom `.ttf` font file from your `fonts/` folder (`font-family` is whatever name you want to give it, `src` is the file path). totally optional and you can also skip this or use [google fonts](https://fonts.google.com/) instead!
-- `margin: 0`: removes the tiny white gap browsers add around every page by default.
+- `margin: 0`: removes the 8px space browsers add around every page by default. you won't see a gap here because the pink background fills the whole page, but everything would sit slightly off-center.
 - `min-height: 100vh`: makes `body` as tall as your full screen (`vh` = viewport height). without this, vertical centering has no space to center into!
 - `display: flex`: turns `body` into a flex box so we can align whatever is inside it.
 - `justify-content: center`: centers your desk **left-to-right** (horizontally).
@@ -198,7 +199,7 @@ to understand it better, try temporarily commenting out one line at a time (wrap
 
 - comment out `align-items: center;` → the desk jumps straight to the top (that's vertical centering!)
 - comment out `justify-content: center;` → the desk snaps to the left (that's horizontal centering!)
-- comment out `margin: 0;` → a tiny gap appears around the edges (and scrollbars show up!)
+- comment out `min-height: 100vh;` → the desk jumps to the top even though `align-items: center` is still on, because `body` is now only as tall as its content
 
 you should see the difference right away:
 
@@ -210,7 +211,7 @@ you should see the difference right away:
 
 remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! we'll turn it into a circle first, then add the handle using a super fun css trick ;)
 
-**task 5:** give `.magnifying-glass` a `100px × 100px` size, round it into a circle with `border-radius: 50%`, make the `border` itself thick with a color and slightly see through glass fill using `background-color` and `box-shadow`, and set `z-index: 10` so it always floats above the desk and objects.
+**task 5:** give `.magnifying-glass` a `100px × 100px` size, round it into a circle with `border-radius: 50%`, make the `border` itself thick with a color and slightly see through glass fill using `background-color` and `box-shadow`, and set `z-index: 10` so it always floats above the objects.
 
 this is what i did:
 
