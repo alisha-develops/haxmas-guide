@@ -184,7 +184,7 @@ body {
 ```
 
 here's what each line actually does:
-- `@font-face`: loads a custom `.ttf` font file from your `fonts/` folder (`font-family` is whatever name you want to give it, `src` is the file path). totally optional—you can skip this or use google fonts instead!
+- `@font-face`: loads a custom `.ttf` font file from your `fonts/` folder (`font-family` is whatever name you want to give it, `src` is the file path). totally optional and you can also skip this or use [google fonts](https://fonts.google.com/) instead!
 - `margin: 0`: removes the tiny white gap browsers add around every page by default.
 - `min-height: 100vh`: makes `body` as tall as your full screen (`vh` = viewport height). without this, vertical centering has no space to center into!
 - `display: flex`: turns `body` into a flex box so we can align whatever is inside it.
@@ -235,3 +235,24 @@ now for the handle! instead of creating another div in HTML, we use a **pseudo-e
 ![stick of the glass!](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797019409/full_magnifying_glass.jpg)
 
 try tweaking the handle color, length, or angle to match your theme!
+
+### 2.3 placing your objects on the desk
+
+**task 7:** before scrolling down, try styling `.object` as an `80px × 80px` box with your icon centered inside it, and place just **one** object (`#website`) on `.desk` using `top` and `left`. `top` pushes the box down from the top edge of `.desk`, and `left` pushes it right from the left edge.
+
+**hints:**
+- use `position: absolute;` so `top` (distance from the top edge) and `left` (distance from the left edge) work inside `.desk`
+- load your icon with `background-image: url("candy.png");`
+- shrink it down with `background-size: 25px;`, stop it from tiling with `background-repeat: no-repeat;`, and center it with `background-position: center;`
+
+this is how i did it:
+
+![one object placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023296/one_candy_placed.jpg)
+
+**task 8:** now place your other 4 objects (`#drawing`, `#map`, `#list`, `#song`) wherever you want on `.desk`!
+
+> **important:** keep every `top` between `0px–300px`, every `left` between `0px–600px`, and make sure every number is a **multiple of 10** (like `40px`, `160px`, `280px`). our magnifying glass will move in `10px` steps. if you put an object at `left: 45px`, the glass will step right past it!
+
+your positioning depends on your imaination and how many objects you're adding. i placed mine like this:
+
+![one object placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023769/all_candies_placed.jpg)
