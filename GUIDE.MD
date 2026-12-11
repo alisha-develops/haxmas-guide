@@ -2,6 +2,8 @@
 
 hi! in this guide, we'll build an interactive desk using plain html, css, and javascript. you'll create five scattered objects, navigate between them using arrow keys, and reveal hidden drawers by moving a magnifying glass over each one.
 
+![full demo](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797014367/full_demo_for_desk.jpg)
+
 along the way, you'll learn about keyboard events, css positioning, transforms, and transitions. feel free to use this as a learning reference, but don't submit an exact copy. switch up the theme, colors, objects, and interactions to make it your own!
 
 > note: i have divided this guide into small stages so nothing gets tangled. for every step, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
@@ -67,7 +69,39 @@ if you put them inside `.desk`, you'll immediately hit a layering bug:
 </div>
 ```
 
-because `.drawer` is a child of `.desk,` it gets painted on top of the desk's background instead of hiding cleanly behind it. the fix is wrapping both inside an another div named `.stage` so `.drawer` and `.desk` are siblings:
+right now your divs are invisible, so head over to `style.css` and add just a quick border, width, and height so you can actually see the boxes:
+
+```css
+.desk {
+    position: relative;
+    width: 700px;
+    height: 400px;
+    border: 4px solid black;
+    background: #eeeeee;
+    z-index: 1;
+}
+
+.drawer {
+    position: absolute;
+    width: 300px;
+    height: 150px;
+    border: 3px solid green;
+    background: #cccccc;
+    z-index: 0;
+}
+```
+
+quick breakdown of what those lines do:
+- `width` & `height`: sets the size of each box so it isn't invisible.
+- `border` & `background`: temporary outline and color just so we can actually see them.
+- `position: relative`/`absolute`: lets us stack and place boxes on top of each other (required for `z-index` to work!).
+- `z-index`: controls which box sits in front! higher number wins, so `.desk` (`1`) covers `.drawer` (`0`).
+
+let's actually test it live. open your live preview, even though `.desk` has `z-index: 1` (higher) and `.drawer` has `z-index: 0` (lower), the green drawer is STILL stuck sitting *on top of* the desk because it's trapped inside `.desk`:
+
+![wrong layering](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797015208/wrong_layering.jpg)
+
+now fix it in `index.html` by wrapping both in a `.stage` div (or whatever u wanna call it) so `.drawer` and `.desk` are **siblings** (and add `position: relative;` on `.stage` in `style.css`):
 
 ```html
 <!-- right: drawers and desk are siblings inside .stage -->
@@ -78,6 +112,10 @@ because `.drawer` is a child of `.desk,` it gets painted on top of the desk's ba
     </div>
 </div>
 ```
+
+check your live preview again and boom, the green drawer disappears cleanly behind the desk! :D
+
+![correct layering](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797015029/correct_layering.jpg)
 
 ### 1.3 adding the desk objects and magnifying glass
 
