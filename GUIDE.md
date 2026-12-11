@@ -91,7 +91,7 @@ right now your divs are invisible, so head over to `style.css` and add just a qu
 }
 ```
 
-quick breakdown of what those lines do:
+this is how those lines work:
 - `width` & `height`: sets the size of each box so it isn't invisible.
 - `border` & `background`: temporary outline and color just so we can actually see them.
 - `position: relative`/`absolute`: lets us stack and place boxes on top of each other (required for `z-index` to work!).
