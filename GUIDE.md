@@ -119,7 +119,7 @@ check your live preview again and boom, the green drawer disappears cleanly behi
 
 ### 1.3 adding the desk objects and magnifying glass
 
-task 2: inside `.desk`, add 5 empty divs with `class="object"` (one for each drawer you plan to make) plus one `<div class="magnifying-glass"></div>`.
+**task 2:** inside `.desk`, add 5 empty divs with `class="object"` (one for each drawer you plan to make) plus one `<div class="magnifying-glass"></div>`.
 
 **hint:** give each `.object` a short id that matches what its drawer holds (like website, drawing, map, list, song). later, our javascript will use that exact id to know which drawer to open!
 
@@ -138,7 +138,7 @@ this is what i did:
 
 ### 1.4 adding drawers
 
-**task 3:** remember the single `.drawer` div we added in task 1? click on that line and press `shift + alt + down` (or `shift + option + down` on Mac) 4 times to duplicate it so you have 5 drawers total. then give each one a matching `id=""` based on what you'll put inside (matching the object IDs from task 2, like `website-drawer`, `drawing-drawer`, etc.).
+**task 3:** remember the single `.drawer` div we added in [task 1](#12-layering-the-desk-and-drawers)? click on that line and press `shift + alt + down` (or `shift + option + down` on Mac) 4 times to duplicate it so you have 5 drawers total (depending on how many you're adding). then give each one a matching `id=""` based on what you'll put inside (matching the object IDs from task 2, like `website-drawer`, `drawing-drawer`, etc.).
 
 your html should look something like this:
 
@@ -154,3 +154,84 @@ here is what my 3 drawers look like :D
 ![content inside of 3 drawers](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
 
 now head towards your `style.css` file to add some styling for this layout!
+
+## stage 2: css!
+
+### 2.1 centering the page and setting up the font
+
+before we style the magnifying glass, let's center our desk on the screen and give the page a background color (and a custom font if you have one!).
+
+add this at the top of `style.css` (above `.desk` and `.drawer`):
+
+```css
+@font-face {
+    font-family: 'datbox';
+    src: url('fonts/DatBox.ttf');
+    font-weight: normal;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f58cbb;
+    overflow: hidden;
+    font-family: 'datbox', sans-serif;
+    font-weight: 700;
+}
+```
+
+here's what each line actually does:
+- `@font-face`: loads a custom `.ttf` font file from your `fonts/` folder (`font-family` is whatever name you want to give it, `src` is the file path). totally optional—you can skip this or use google fonts instead!
+- `margin: 0`: removes the tiny white gap browsers add around every page by default.
+- `min-height: 100vh`: makes `body` as tall as your full screen (`vh` = viewport height). without this, vertical centering has no space to center into!
+- `display: flex`: turns `body` into a flex box so we can align whatever is inside it.
+- `justify-content: center`: centers your desk **left-to-right** (horizontally).
+- `align-items: center`: centers your desk **top-to-bottom** (vertically).
+- `overflow: hidden`: hides anything sticking past the screen edges so random scrollbars don't pop up when your drawers slide open later.
+
+**task 4:**
+
+to understand it better, try temporarily commenting out one line at a time (wrapping it in `/* ... */`) and watch live preview:
+
+- comment out `align-items: center;` → the desk jumps straight to the top (that's vertical centering!)
+- comment out `justify-content: center;` → the desk snaps to the left (that's horizontal centering!)
+- comment out `margin: 0;` → a tiny gap appears around the edges (and scrollbars show up!)
+
+you should see the difference right away:
+
+| before | after |
+| :---: | :---: |
+| ![before body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016680/before_body_styling.jpg) | ![after body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016679/after_body_styling.jpg) |
+
+### 2.2 building the magnifying glass
+
+remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! we'll turn it into a circle first, then add the handle using a super fun css trick ;)
+
+**task 5:** give `.magnifying-glass` a `100px × 100px` size, round it into a circle with `border-radius: 50%`, make the `border` itself thick with a color and slightly see through glass fill using `background-color` and `box-shadow`, and set `z-index: 10` so it always floats above the desk and objects.
+
+this is what i did:
+
+![the glass!](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797019048/the_glass.jpg)
+
+- `box-sizing: border-box`: keeps the total circle `100px` wide *including* the `10px` border (without this, it becomes `120px` and throws off our positioning later!).
+- `rgba(173, 216, 230, 0.35)`: light blue at `35%` opacity so you can still see the objects *through* the glass.
+- `box-shadow: inset ...`: adds a soft white reflection *inside* the rim so it actually looks like glass.
+
+now for the handle! instead of creating another div in HTML, we use a **pseudo-element** (`::after`)! a fake child element created purely in css. it's going to be super fun:
+
+**task 6:** try building the magnifying glass handle yourself using `.magnifying-glass::after` before scrolling down!
+
+**hints:**
+- you *must* include `content: "";` (without it, css refuses to draw pseudo-elements at all!)
+- give it `position: absolute;`, a narrow `width` and taller `height`, and a `background` color
+- tilt it with `transform: rotate(-45deg);` and add `transform-origin: top center;` so it pivots from the glass rim instead of spinning around its middle
+- everything else (`top`, `left`, `border-radius`, `box-shadow`, etc.) works the exact same way it does on a normal `<div>`!
+
+**andd tadaaa here is the solution!!**
+
+![stick of the glass!](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797019409/full_magnifying_glass.jpg)
+
+try tweaking the handle color, length, or angle to match your theme!
