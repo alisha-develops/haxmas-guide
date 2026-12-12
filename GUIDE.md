@@ -354,16 +354,6 @@ so `if (event.key === "ArrowUp")` reads: "if the key that was pressed is exactly
 
 **the rule to remember:** decide the numbers first, limit them, *then* draw.
 
-#### two more ways to break it
-
-> tip: to see errors, open your page in your normal browser (use the button at the top-right of the live preview), then press `F12` and click **console**.
-
-- **try 4: why does `ArrowUp` subtract?** change the `ArrowUp` line to `y += 10`, then press the up arrow.
-  - what happens: the glass goes **down** when you press up! on screens, `y = 0` is the top and numbers get bigger going **down**, so moving up means a smaller `y`. (`y -= 10` is just short for `y = y - 10`.) change it back.
-
-- **try 5: why `+ "px"`?** change `glass.style.left = x + "px";` to `glass.style.left = x;` and press `ArrowRight` a few times.
-  - what happens: nothing! the glass won't move sideways, and there's no error. css needs a unit (`10px`, not just `10`), so the browser quietly ignores the bad value. this is the sneakiest bug here, because nothing tells you it's wrong. open dev tools → **elements**, click the glass, and look at its `style`: there's no `left` in it. put the `+ "px"` back.
-
 ### 2.4 placing your objects on the desk
 
 **task 8:** before scrolling down, try styling `.object` as an `80px × 80px` box with your icon centered inside it, and place just **one** object (`#website`) on `.desk` using `top` and `left`. `top` pushes the box down from the top edge of `.desk`, and `left` pushes it right from the left edge.
@@ -580,13 +570,7 @@ for (const candy of candies) {
 
 **you should see:** every object grows when the glass lands on it and shrinks when you walk away.
 
-#### let's break it
-
-**try 1: check before update.** cut your whole step e and paste it *above* the `// b. update` lines. walk onto an object.
- - what happens: the object zooms one step **late**. the loop checks the *old* `x` and `y`. same lesson as before: decide the numbers first, then use them. put it back.
-
-**try 2: the `45px` object.** change one object's `left` to `45px` in your css and walk the glass along it.
- - what happens: it never zooms. the glass goes `40`, `50`, `60`... and `x === candy.offsetLeft` is never true for `45`. this is why every object needs a multiple of `10`! change it back.
+#### let's break it for better understanding!
 
 **try 3: only check `x`.** delete `&& y === candy.offsetTop` from your `if`. walk the glass up and down along the left edge of the desk.
  - what happens: both objects in that column zoom at the same time, no matter how far apart they are! with only `x` checked, the glass counts as "on" an object whenever it's in the same column. that's why we need `&&`, so it has to match both `x` and `y`. put it back.
