@@ -156,7 +156,7 @@ here is what my 3 drawers look like :D
 
 now head towards your `style.css` file to add some styling for this layout!
 
-## stage 2: css!
+## stage 2: css! (and a little js)
 
 ### 2.1 centering the page and setting up the font
 
@@ -211,7 +211,7 @@ you should see the difference right away:
 
 remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! we'll turn it into a circle first, then add the handle using a super fun css trick ;)
 
-**task 5:** give `.magnifying-glass` a `100px × 100px` size, round it into a circle with `border-radius: 50%`, make the `border` itself thick with a color and slightly see through glass fill using `background-color` and `box-shadow`, and set `z-index: 10` so it always floats above the objects.
+**task 5:** give `.magnifying-glass` a `100px × 100px` size, put it in the top-left corner of the desk with `position: absolute; top: 0; left: 0;`, round it into a circle with `border-radius: 50%`, make the `border` itself thick with a color and a slightly see through glass fill using `background-color` and `box-shadow`, and set `z-index: 10` so it always floats above the objects.
 
 this is what i did:
 
@@ -237,9 +237,136 @@ now for the handle! instead of creating another div in HTML, we use a **pseudo-e
 
 try tweaking the handle color, length, or angle to match your theme!
 
-### 2.3 placing your objects on the desk
+### 2.3 making the glass walk (our first javascript!)
 
-**task 7:** before scrolling down, try styling `.object` as an `80px × 80px` box with your icon centered inside it, and place just **one** object (`#website`) on `.desk` using `top` and `left`. `top` pushes the box down from the top edge of `.desk`, and `left` pushes it right from the left edge.
+okay now your glass is pretty, but it just sits there. let's make it walk with the arrow keys! this is only about 15 lines of javascript.
+
+> note: before we start, go to `.magnifying-glass` in your `style.css` and change `top: -10px; left: -10px;` to `top: 0; left: 0;`. now the glass starts in the top-left corner of the desk. (we'll bring the `-10px` back later, and i'll explain why!)
+
+#### the structure: update → limit → move
+
+almost every javascript game works like this: **grab** things from the page, **remember** things in variables, then **listen** for something to happen. every time it does, the same steps run in the same order. ours are:
+
+1. **update**: change `x` and `y`
+2. **limit**: keep them inside the desk
+3. **move**: show the new position on screen
+
+so before writing any code, let's write the plan as comments. open `script.js` and copy this skeleton in:
+
+```js
+// 1. grab the glass from the page
+
+
+// 2. remember where the glass is (x and y)
+
+
+// 3. when a key is pressed...
+document.onkeydown = function (event) {
+    // a. ignore keys that aren't arrows
+
+
+    // b. update: change x and y
+
+
+    // c. limit: don't let them leave the desk
+
+
+    // d. move: put the glass at the new position
+
+};
+```
+
+**task 7:** write the code under each comment so that when you press an arrow key, the glass moves `10px` in that direction and never leaves the desk. don't delete the comments, they're your map!
+
+**hints:**
+- grab the glass with `document.querySelector(".magnifying-glass")`
+- remember where it is with two variables (use `let`), `x` and `y`, that both start at `0`
+- `document.onkeydown = function (event) { ... }` runs every time a key is pressed, and `event.key` tells you which one it was (like `"ArrowUp"`)
+- on screens, `y = 0` is the **top**, so `ArrowUp` takes away from `y` (and `ArrowDown` adds to it!)
+- to stop it escaping: if `x` goes below `0`, set it back to `0`. the desk is `700px` wide and the glass is `100px`, so the biggest `x` is `600`. what's the biggest `y`? (check the `height` in your `.desk` styling for a hint!)
+- to actually move it, set `glass.style.left` and `glass.style.top`. css needs units, so you'll need `+ "px"`
+
+> **tip:** click inside your live preview first! it can only hear your key presses when it's the thing you clicked on.
+
+this is what i did:
+
+```js
+// 1. grab the glass from the page
+const glass = document.querySelector(".magnifying-glass");
+
+// 2. remember where the glass is (x and y)
+let x = 0;
+let y = 0;
+
+// 3. when a key is pressed...
+document.onkeydown = function (event) {
+    // a. ignore keys that aren't arrows
+    if (!event.key.includes("Arrow")) return;
+
+    // b. update: change x and y
+    if (event.key === "ArrowUp") y -= 10;
+    if (event.key === "ArrowDown") y += 10;
+    if (event.key === "ArrowLeft") x -= 10;
+    if (event.key === "ArrowRight") x += 10;
+
+    // c. limit: don't let them leave the desk
+    if (x < 0) x = 0;
+    if (x > 600) x = 600;
+    if (y < 0) y = 0;
+    if (y > 300) y = 300;
+
+    // d. move: put the glass at the new position
+    glass.style.left = x + "px";
+    glass.style.top = y + "px";
+};
+```
+
+**you should see:** the glass walking around your desk and stopping at every edge.
+
+#### wait, what's `===`?
+
+you've typed `event.key === "ArrowUp"` a few times now, so let's see what those three equals signs do. open your page in your normal browser, press `F12`, click **console**, and type each line below (press `enter` after each one). before you press enter, guess what it will say!
+
+```js
+10 === 10
+10 === 20
+"ArrowUp" === "ArrowUp"
+"ArrowUp" === "arrowup"
+```
+![=== example](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797112667/example.jpg)
+
+you got to see `true`, `false`, `true`, `false`. `===` asks a question: "are these two things exactly the same?" and the answer is always `true` or `false`. notice the last one is `false`: capital letters matter!
+
+so `if (event.key === "ArrowUp")` reads: "if the key that was pressed is exactly `ArrowUp`".
+
+**watch out:** one `=` and three `===` do very different things. `y = 10` is a **command** (put `10` into `y`), while `y === 10` is a **question** (is `y` equal to `10`?). mixing them up is one of the most common beginner bugs!
+
+#### does the order really matter? let's find out
+
+- **try 1: move before update.** cut the two `glass.style` lines and paste them *above* the four `if (event.key === ...)` lines. now walk around.
+  - what happens: the glass is always **one step behind** your keys. the screen is updated with the *old* `x` and `y`, and only then do they change. the numbers are right, they're just being shown too early. put it back.
+
+- **try 2: limit after move.** move the four `if (x < 0)` style lines *below* the `glass.style` lines, then walk to the right edge and keep pressing.
+  - what happens: the glass sticks out `10px` past the edge. it gets drawn at `610` first, and *then* the limit fixes the number to `600`, one step too late. look closely at the right edge of the desk. put it back.
+
+- **try 3: variables inside the function.** move `let x = 0; let y = 0;` *inside* the function, right under the first line. now press `ArrowRight` a few times.
+  - what happens: the glass moves once and gets stuck! the variables are created from scratch on every key press, so they forget where the glass was. variables that need to be *remembered* have to live **outside** the function. put them back.
+
+**the rule to remember:** decide the numbers first, limit them, *then* draw.
+
+#### two more ways to break it
+
+> tip: to see errors, open your page in your normal browser (use the button at the top-right of the live preview), then press `F12` and click **console**.
+
+- **try 4: why does `ArrowUp` subtract?** change the `ArrowUp` line to `y += 10`, then press the up arrow.
+  - what happens: the glass goes **down** when you press up! on screens, `y = 0` is the top and numbers get bigger going **down**, so moving up means a smaller `y`. (`y -= 10` is just short for `y = y - 10`.) change it back.
+
+- **try 5: why `+ "px"`?** change `glass.style.left = x + "px";` to `glass.style.left = x;` and press `ArrowRight` a few times.
+  - what happens: nothing! the glass won't move sideways, and there's no error. css needs a unit (`10px`, not just `10`), so the browser quietly ignores the bad value. this is the sneakiest bug here, because nothing tells you it's wrong. open dev tools → **elements**, click the glass, and look at its `style`: there's no `left` in it. put the `+ "px"` back.
+
+### 2.4 placing your objects on the desk
+
+**task 8:** before scrolling down, try styling `.object` as an `80px × 80px` box with your icon centered inside it, and place just **one** object (`#website`) on `.desk` using `top` and `left`. `top` pushes the box down from the top edge of `.desk`, and `left` pushes it right from the left edge.
 
 **hints:**
 - use `position: absolute;` so `top` (distance from the top edge) and `left` (distance from the left edge) work inside `.desk`
@@ -250,10 +377,264 @@ this is how i did it:
 
 ![one object placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023296/one_candy_placed.jpg)
 
-**task 8:** now place your other 4 objects (`#drawing`, `#map`, `#list`, `#song`) wherever you want on `.desk`!
+**task 9:** now place your other 4 objects (`#drawing`, `#map`, `#list`, `#song`) wherever you want on `.desk`!
 
-> **important:** keep every `top` between `0px–300px`, every `left` between `0px–600px`, and make sure every number is a **multiple of 10** (like `40px`, `160px`, `280px`). our magnifying glass will move in `10px` steps. if you put an object at `left: 45px`, the glass will step right past it!
+> **important:** remember how the glass moves in `10px` steps? keep every `top` between `0px–300px`, every `left` between `0px–600px`, and make sure every number is a **multiple of 10** (like `40px`, `160px`, `280px`). if you put an object at `left: 45px`, the glass will step right past it!
 
-your positioning depends on your imaination and how many objects you're adding. i placed mine like this:
+your positioning depends on your imagination and how many objects you're adding. i placed mine like this:
 
-![one object placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023769/all_candies_placed.jpg)
+![all objects placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023769/all_candies_placed.jpg)
+
+### 2.5 magnifying the objects
+
+now the fun part: when the glass lands on an object, the object zooms in!
+
+first, a little css. add this `transition` to your `.object` rule, and a new rule right below it:
+
+```css
+.object {
+    /* ...everything you already have... */
+    transition: background-size 0.3s;
+}
+
+.object.big {
+    background-size: 80px;
+}
+```
+
+remember we shrank the icons to `25px` on purpose? javascript will add the class `big` to an object, and css does the rest: the icon grows to `80px`, and `transition` makes it grow smoothly instead of jumping.
+
+#### step 4: check
+
+our recipe gets one more step, and it goes **last**:
+
+1. **update**: change `x` and `y`
+2. **limit**: keep them inside the desk
+3. **move**: show the new position on screen
+4. **check**: is the glass on an object? if so, zoom it
+
+before we write the check, let's look at the numbers it will use.
+
+**task 10:** add `console.log(x, y);` as the last line inside your `onkeydown` function. open your page in your normal browser, press `F12`, and click **console**. click on the page (so the keys go to the page, not the console), then walk the glass until the candy looks **as centered in the ring as you can get it**. try one step either side to compare.
+
+what does the console say? now look at that object's `top` and `left` in your css. do the numbers match?
+
+![console showing the x and y numbers next to the css rule for the object](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797117920/console_showing_the_x_and_y_numbers_next_to_the_css_rule_for_the_object_-_edited.png)
+
+the console says about `30 30`, but `#website` is at `top: 40px; left: 40px`.
+
+the glass looks right, but the numbers don't agree. that's a problem, because in the next task we'll zoom an object when `x` and `y` **equal** its `top` and `left`. you'd be standing right on it and nothing would happen.
+
+#### why do they disagree?
+
+`top` and `left` place the **top-left corner** of a box. the glass is a 100px box with the ring in the middle and the handle sticking out the bottom-right. the candy's box is 80px. so the glass *looks* centered when its corner is about 10px **before** the candy's corner.
+
+the fix is to draw the glass 10px earlier than `x` and `y` say. then `x` and `y` can be the candy's own numbers. two places need the change, because the css sets where the glass starts and the js sets where it goes after the first key press:
+
+```css
+.magnifying-glass {
+    top: -10px;
+    left: -10px;
+}
+```
+
+```javascript
+glass.style.left = x - 10 + "px";
+glass.style.top = y - 10 + "px";
+```
+
+walk onto the website candy again. the glass looks centered, and now the console says `40 40`. 
+
+| before | after |
+| :---: | :---: |
+| ![glass centered on the candy, console shows 30 30](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797117668/glass_centered_on_the_candy_console_shows_30_30_-_edited.png) | ![glass centered on the candy, console shows 40 40](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797117906/glass_centered_on_the_candy_console_shows_40_40_-_edited.png) |
+
+`x` and `y` themselves didn't change, we only moved where the glass is *drawn*. delete your `console.log` now.
+
+#### and what's `&&`?
+
+to know the glass is on an object, we need **two** things to be true: the glass is on the object's `left` **and** on its `top`. `&&` means "and". try these in the console:
+
+```js
+true && true
+true && false
+5 > 3 && 2 > 1
+10 === 10 && 5 === 6
+```
+
+<details>
+<summary>answer</summary>
+
+`true`, `false`, `true`, `false`. with `&&`, **both** sides have to be true. if even one is false, the whole thing is false.
+
+</details>
+
+so `x === candy.offsetLeft && y === candy.offsetTop` reads: "the glass is on this object's `left` **and** on its `top`".
+
+**task 11a:** let's start small. make just your `#website` object zoom when the glass lands on it.
+
+1. grab it with your other grabs at the top of the script, outside the function
+2. add the check as a new step at the end of your `onkeydown` function
+
+```js
+    // e. check: is the glass on the website object?
+```
+
+**hints:**
+- grab it with `document.querySelector("#website")`
+- `website.offsetLeft` and `website.offsetTop` tell you its `left` and `top`. remember what you saw in the console?
+- `website.classList.add("big")` adds the class that makes it grow
+- you need an `if` that checks **both** `x` and `y`
+
+<details>
+<summary>stuck? fill in the blanks</summary>
+
+at the top of the script:
+
+```js
+const website = document.querySelector("#website");
+```
+
+inside the function:
+
+```js
+// e. check
+if (x === website.______ && y === website.______) {
+    website.classList.add("______");
+}
+```
+
+</details>
+
+<details>
+<summary>answer</summary>
+
+at the top of the script:
+
+```js
+const website = document.querySelector("#website");
+```
+
+inside the function:
+
+```js
+// e. check
+if (x === website.offsetLeft && y === website.offsetTop) {
+    website.classList.add("big");
+}
+```
+
+</details>
+
+**you should see:** the website object grows when the glass lands on it. 
+![website object grown](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797115877/zooming_out_the_wesbite_obj.jpg)
+
+now walk away from it. what happens?
+
+<details>
+<summary>answer</summary>
+
+it stays big forever! nothing ever takes `big` away.
+
+![the website object still big after the glass walked away](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797115876/walking_away_but_size_stays_same.jpg)
+
+add an `else` that does `website.classList.remove("big");`, so it shrinks whenever the glass isn't on it.
+
+![the website object is no longer big after the glass walked away](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797116060/website.classlist.remove.big_example.jpg)
+
+</details>
+
+**task 11b:** now do the same for all five objects. you could copy the `if` five times, but that's a lot of repeating. there's a better way which is a **loop**! `for (const candy of candies)` means "go through the objects one at a time, and call the current one `candy`", and the code inside the `{ }` runs once for each object. grab them with your other grabs at the top (`const candies = document.querySelectorAll(".object");`), then put your `if` / `else` inside the loop, using `candy` instead of `website`. delete your single `#website` version (the `const website` line too).
+
+<details>
+<summary>stuck? fill in the blanks</summary>
+
+```js
+// e. check
+for (const candy of candies) {
+    if (x === candy.______ && y === candy.______) {
+        candy.classList.add("______");
+    } else {
+        candy.classList.______("big");
+    }
+}
+```
+
+</details>
+
+<details>
+<summary>answer</summary>
+
+```js
+// e. check
+for (const candy of candies) {
+    if (x === candy.offsetLeft && y === candy.offsetTop) {
+        candy.classList.add("big");
+    } else {
+        candy.classList.remove("big");
+    }
+}
+```
+
+</details>
+
+**you should see:** every object grows when the glass lands on it and shrinks when you walk away.
+
+#### let's break it
+
+**try 1: check before update.** cut your whole step e and paste it *above* the `// b. update` lines. walk onto an object.
+ - what happens: the object zooms one step **late**. the loop checks the *old* `x` and `y`. same lesson as before: decide the numbers first, then use them. put it back.
+
+**try 2: the `45px` object.** change one object's `left` to `45px` in your css and walk the glass along it.
+ - what happens: it never zooms. the glass goes `40`, `50`, `60`... and `x === candy.offsetLeft` is never true for `45`. this is why every object needs a multiple of `10`! change it back.
+
+**try 3: only check `x`.** delete `&& y === candy.offsetTop` from your `if`. walk the glass up and down along the left edge of the desk.
+ - what happens: both objects in that column zoom at the same time, no matter how far apart they are! with only `x` checked, the glass counts as "on" an object whenever it's in the same column. that's why we need `&&`, so it has to match both `x` and `y`. put it back.
+
+![two objects in the same column both zoomed at once](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797116643/two_objects_in_the_same_column_both_zoomed_at_once.jpg)
+
+<details>
+<summary>my full script.js so far</summary>
+
+```js
+// 1. grab the glass and the objects from the page
+const glass = document.querySelector(".magnifying-glass");
+const candies = document.querySelectorAll(".object");
+
+// 2. remember where the glass is (x and y)
+let x = 0;
+let y = 0;
+
+// 3. when a key is pressed...
+document.onkeydown = function (event) {
+    // a. ignore keys that aren't arrows
+    if (!event.key.includes("Arrow")) return;
+
+    // b. update: change x and y
+    if (event.key === "ArrowUp") y -= 10;
+    if (event.key === "ArrowDown") y += 10;
+    if (event.key === "ArrowLeft") x -= 10;
+    if (event.key === "ArrowRight") x += 10;
+
+    // c. limit: don't let them leave the desk
+    if (x < 0) x = 0;
+    if (x > 600) x = 600;
+    if (y < 0) y = 0;
+    if (y > 300) y = 300;
+
+    // d. move: put the glass at the new position
+    glass.style.left = x - 10 + "px";
+    glass.style.top = y - 10 + "px";
+
+    // e. check: is the glass on an object?
+    for (const candy of candies) {
+        if (x === candy.offsetLeft && y === candy.offsetTop) {
+            candy.classList.add("big");
+        } else {
+            candy.classList.remove("big");
+        }
+    }
+};
+```
+
+</details>
