@@ -437,7 +437,7 @@ walk onto the website candy again. the glass looks centered, and now the console
 
 | before | after |
 | :---: | :---: |
-| ![glass centered on the candy, console shows 30 30](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797117668/glass_centered_on_the_candy_console_shows_30_30_-_edited.png) | ![glass centered on the candy, console shows 40 40](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797117906/glass_centered_on_the_candy_console_shows_40_40_-_edited.png) |
+| ![glass centered on the candy, console shows 30 30](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797125941/glass_centered_on_the_candy_console_shows_30_30_-_ed.jpg) | ![glass centered on the candy, console shows 40 40](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797125941/glass_centered_on_the_candy_console_shows_40_40_-_ed.jpg) |
 
 `x` and `y` themselves didn't change, we only moved where the glass is *drawn*. delete your `console.log` now.
 
@@ -517,7 +517,7 @@ if (x === website.offsetLeft && y === website.offsetTop) {
 </details>
 
 **you should see:** the website object grows when the glass lands on it. 
-![website object grown](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797115877/zooming_out_the_wesbite_obj.jpg)
+![website object grown](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797126185/website_zoomed_in.jpg)
 
 now walk away from it. what happens?
 
@@ -572,48 +572,119 @@ for (const candy of candies) {
 
 #### let's break it for better understanding!
 
-**try 3: only check `x`.** delete `&& y === candy.offsetTop` from your `if`. walk the glass up and down along the left edge of the desk.
+**try: only check `x`.** delete `&& y === candy.offsetTop` from your `if`. walk the glass up and down along the left edge of the desk.
  - what happens: both objects in that column zoom at the same time, no matter how far apart they are! with only `x` checked, the glass counts as "on" an object whenever it's in the same column. that's why we need `&&`, so it has to match both `x` and `y`. put it back.
 
 ![two objects in the same column both zoomed at once](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797116643/two_objects_in_the_same_column_both_zoomed_at_once.jpg)
 
-<details>
-<summary>my full script.js so far</summary>
+## stage 3: sliding the drawers!
+
+remember: we're still using plain boxes so you can see the mechanic clearly. decoration comes last!
+
+### 3.1 sliding 1 drawer open with css
+
+when javascript adds `.open-website` to `.stage`, two things happen at once:
+1. `#website-drawer` slides **up** out from behind the desk (`translateY(-100%)`)
+2. `.stage` shifts **down** (`translateY(100px)`) so the open drawer doesn't get cut off at the top of your screen
+
+notice the `transition` times: closing uses `0.6s` (snaps back right away), while opening uses `0.6s 0.4s` (waits `0.4s` so you see the object zoom first, *then* the drawer slides out!).
+
+add this to `style.css` (and make sure `.stage` has `position: relative; width: 708px; height: 408px;`):
+
+```css
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+
+#website-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px; /* half its width to center it */
+}
+
+.stage.open-website {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
+}
+```
+
+cheat sheet for the new css rules here:
+
+| rule | what it does |
+|------|--------------|
+| `left: 50%; margin-left: -230px;` | centers an `absolute` box (pushes it halfway, then pulls it back by half its width) |
+| `transform: translateY(-100%)` | slides a box up by its own height (`translateX` slides left/right; positive = down/right, negative = up/left) |
+| `transform: scale(0)` → `scale(1)` | shrinks a box down to invisible (`0`), then pops it back to full size (`1`). great for a center popup! |
+| `transition: transform 0.6s 0.4s` | animates `transform` over `0.6s` after waiting `0.4s` (leave off `0.4s` when closing so it snaps back right away) |
+
+### 3.2 opening it with javascript
+
+remember why we named our object `id="website"` and our CSS class `.open-website`? because `"open-" + candy.id` builds `"open-website"` automatically for every single object so no 5 separate `if` statements needed!
+
+in `script.js`, grab `.stage` at the top with your other grabs:
 
 ```js
-// 1. grab the glass and the objects from the page
+const stage = document.querySelector(".stage");
+```
+
+then inside your `if` (right below `candy.classList.add("big");`), add:
+
+```js
+stage.classList.add("open-" + candy.id);
+```
+
+walk onto `#website` and you will see the green drawer slides right out!
+
+now walk **away** from `#website`. notice it stays stuck open forever! just like `.big` earlier, nothing ever removes `open-website` (and once you add more drawers, classes pile up on `.stage` fighting over which way to slide).
+
+![drawer stuck open after walking away](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797124769/drawer_opened_but_stuck.jpg)
+
+the fix is one line right **before** your `for` loop to reset `.stage` on every move:
+
+```js
+stage.className = "stage";
+```
+
+here is your complete `script.js`:
+
+```js
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
-// 2. remember where the glass is (x and y)
 let x = 0;
 let y = 0;
 
-// 3. when a key is pressed...
 document.onkeydown = function (event) {
-    // a. ignore keys that aren't arrows
     if (!event.key.includes("Arrow")) return;
 
-    // b. update: change x and y
     if (event.key === "ArrowUp") y -= 10;
     if (event.key === "ArrowDown") y += 10;
     if (event.key === "ArrowLeft") x -= 10;
     if (event.key === "ArrowRight") x += 10;
 
-    // c. limit: don't let them leave the desk
     if (x < 0) x = 0;
     if (x > 600) x = 600;
     if (y < 0) y = 0;
     if (y > 300) y = 300;
 
-    // d. move: put the glass at the new position
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
 
-    // e. check: is the glass on an object?
+    stage.className = "stage";
+
     for (const candy of candies) {
         if (x === candy.offsetLeft && y === candy.offsetTop) {
             candy.classList.add("big");
+            stage.classList.add("open-" + candy.id);
         } else {
             candy.classList.remove("big");
         }
@@ -621,4 +692,43 @@ document.onkeydown = function (event) {
 };
 ```
 
-</details>
+![one drawer opened](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797126694/opening_and_closing_drawer.gif)
+
+if you made it here, your whole mechanic works!! go sip some water now!!
+### 3.3 wire up your other 4 drawers
+
+**task 12:** using the exact same pattern as `#website-drawer`, position and add `.open-*` rules in `style.css` for your other 4 drawers! (you don't need to touch `script.js` at all. `"open-" + candy.id` already handles them!)
+
+**hints:**
+- **bottom drawer (`#song-drawer`):** `bottom: 8px;`, slides `translateY(100%)`, stage shifts `translateY(-100px)`
+- **left / right drawers (`#drawing-drawer`, `#list-drawer`):** center vertically with `top: 50%; margin-top: -150px;` (for a `300px` tall drawer), slide `translateX(-100%)` or `translateX(100%)`, stage shifts `translateX(150px)` or `translateX(-150px)`
+- **center drawer (`#map-drawer`):** center both ways (`top: 50%; left: 50%; margin: -150px 0 0 -210px;`), set `z-index: 2; transform: scale(0);`, and open with `transform: scale(1);`
+
+## stage 4: make it pretty & yours!
+
+now that everything works, swap out those temporary grey/green test boxes and turn it into *your* desk! some ideas are:
+
+1. **desk & drawers:** replace the plain backgrounds and borders on `.desk` and `.drawer` with your own colors, shadows, or a subtle pattern (i used a wood texture from [Transparent Textures](https://www.transparenttextures.com/)).
+2. **extra drawers:** add as many drawers as you'd like! you can even fit two smaller drawers on the same side!
+3. **drawer contents:** style your notes (`.drawer p`), polaroid photos (`.drawer img`), and rounded embeds (`.drawer iframe`).
+4. **bonus challenge (drawer knobs/pulls!):** want little handles peeking out from under the desk? add `<div class="pull"></div>` inside each edge drawer and use the exact same `::before` / `::after` pseudo-element trick you learned on the magnifying glass handle!
+5. **spotlight mode:** darken the whole desk except the circle inside your magnifying glass so you have to hunt for hidden objects in the dark! *(hint: add `overflow: hidden;` to `.desk` and `box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);` to `.magnifying-glass`!)*
+6. **pop-up cards instead of sliding drawers:** skip the side slides and make *every* object pop up a card in the center using the same `transform: scale(0)` → `scale(1)` trick as `#map-drawer`.
+
+### rules that break things if you change them
+- **matching names:** an object's `id` (`drawing`) must match its CSS class (`.stage.open-drawing`) and drawer (`#drawing-drawer`)
+- **multiples of 10:** every object's `top` (`0–300px`) and `left` (`0–600px`) must be a multiple of `10` so the glass can land on it
+- **siblings, not children:** `.drawer` divs must stay next to `.desk` inside `.stage`, never inside `.desk`
+
+### quick fixes
+
+| problem | fix |
+|---------|-----|
+| arrow keys stop working after clicking Spotify/Maps | click anywhere on the desk or background so the page gets keyboard focus back |
+| object zooms, but drawer doesn't slide | check that `id="X"` matches `.stage.open-X` and `#X-drawer` |
+| glass passes right over an object | make sure its `top` and `left` are multiples of `10` |
+| custom font won't load on GitHub Pages | check exact uppercase/lowercase spelling of your font filename |
+
+that's a wrap! not bad for a single-day build, right? the mechanics are done! now go make it yours :D
+
+note: if anything here didn't make sense, or if you got stuck on a weird bug, just hit me up on slack: **@Alisha**
