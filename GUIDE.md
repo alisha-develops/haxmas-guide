@@ -222,16 +222,16 @@ for the handle we won't make another div. we use a **pseudo-element** (`::after`
 
 ```css
 .magnifying-glass::after {
-    content: "";
-    position: absolute;
-    top: 70px;
+    content: ""; /* required! without this, css won't draw it at all */
+    position: absolute; /* places the handle relative to the glass ring */
+    top: 70px; /* nudges it down to the bottom-right rim */
     left: 69px;
-    width: 12px;
-    height: 55px;
-    background: rgb(77, 39, 4);
-    border-radius: 6px;
-    transform-origin: top center;
-    transform: rotate(-45deg);
+    width: 12px; /* thickness of the handle */
+    height: 55px; /* length of the handle */
+    background: rgb(77, 39, 4); /* brown handle color */
+    border-radius: 6px; /* rounds the ends of the bar */
+    transform-origin: top center; /* pivots from the top edge instead of the middle */
+    transform: rotate(-45deg); /* angles it out from the glass */
 }
 ```
 
@@ -887,15 +887,18 @@ each drawer is just a `div`, so anything you can put on a web page can go inside
 | `#song-drawer` | your song | on spotify: share → embed track → paste the `<iframe>` |
 | `#map-drawer` | a place that matters to you | on google maps: share → embed a map → paste the `<iframe>` |
 
+you're not stuck with one thing per drawer either. mix and match! you can put a photo + a caption + a link together, or a gif, a mini playlist, whatever fits your theme.
+
 ```html
 <div class="drawer" id="drawing-drawer">
     <img src="images/photo.jpg" alt="a photo of us">
+    <p>our favorite trip :)</p>
 </div>
 ```
 
-here is what my drawers look like :D
+here is what 3 my drawers look like :D
 
-![content inside of 3 drawers](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
+![my drawerss html](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
 
 > some websites refuse to be shown inside an `<iframe>`. if yours stays blank, try a different link, or use a `<p>` instead.
 
@@ -904,7 +907,7 @@ here is what my drawers look like :D
 **task 6:** change your `.drawer` rule so it looks like a real drawer and keeps whatever is inside it tidy.
 
 **hints:**
-- `background` (a warm color), a thick `border` and a `border-radius` make the box
+- `background`, a thick `border`, and `border-radius` make the box (use colors that match your theme!)
 - `box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);` darkens the inside edges, so it looks hollow
 - `padding` stops the content touching the edges
 - images and iframes need to fit: `.drawer img` gets `max-width: 100%;`, `.drawer iframe` gets `border: 0;`
@@ -912,7 +915,7 @@ here is what my drawers look like :D
 <details>
 <summary>answer</summary>
 
-change the values in your existing `.drawer` rule (and add the two new ones below it):
+change the values in your existing `.drawer` rule (swap the colors to match your theme!) and add the two new ones below it:
 
 ```css
 .drawer {
@@ -968,14 +971,16 @@ hints:
 
 **challenge 2 (harder): brass drawer pulls.** add a little handle that peeks out past the edge of the desk, so you can see it even when the drawer is closed.
 
+> **quick refresher on pseudo-elements (`::before` & `::after`):** every html box comes with **two free extra boxes** you can create purely in css (no extra `<div>` needed!). to make one show up, it always needs 3 things: `content: "";`, `position: absolute;`, and a `width` + `height` + `background`. you can use this trick for anything! drawer pulls, tape on a polaroid, bookmark ribbons, or 3d edges!
+
 hints:
 - add `<div class="pull" id="pull-top"></div>` inside the top drawer
-- you've built a handle with `::after` before. a pull is a bar with two little posts, so use `::before` and `::after` for the posts
+- a pull is a bar with two little posts, so use `::before` and `::after` for the posts
 - a **negative** `top` (like `-30px`) puts it outside its drawer
 - `linear-gradient(...)` gives a metal shine instead of a flat color
 - when the top one works, make the other three! the bottom one is the same idea flipped. for left and right, swap the bar's `width` and `height`, and put the posts on the side facing the drawer
 
-![my brass pulls](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797203918/desk_with_pulls.jpg)
+![desk with pulls](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797203918/desk_with_pulls.jpg)
 
 <details>
 <summary>stuck? my code for the top pull</summary>
@@ -1030,15 +1035,22 @@ for the bottom pull, use `bottom: -30px` and put the posts at `bottom: 100%`. fo
 
 only hints here, plus a few lines of code where the syntax is hard to guess. the rest is your part of the project!
 
-- **spotlight mode.** darken the whole desk except the circle inside your glass, so you have to hunt for the objects in the dark. the trick is a `box-shadow` with a huge spread on the glass:
+- **spotlight mode.** darken the whole desk except the circle inside your glass, so you have to hunt for the objects in the dark and fade the dark out whenever a drawer opens so you can actually see it!
 
   ```css
   .magnifying-glass {
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+      transition: box-shadow 0.4s;
+  }
+
+  .stage[class*="open-"] .magnifying-glass {
+      box-shadow: none;
   }
   ```
 
   *the desk needs `overflow: hidden` so the dark doesn't spill outside it.*
+
+- **more (or fewer) drawers or even two on one side!** you don't have to stick to 5. add a new object + drawer + `.open-*` rule (keep the names matching and positions in multiples of 10!), or fit two smaller drawers side by side on the same edge by giving each a smaller `width` and a different `left`.
 
 - **a 3d desk.** give the desk a bevel and a thick edge, like it's lit from the top-left. *hints:*
   - *give the four borders different colors: lighter on the top and left, darker on the bottom and right*
@@ -1056,10 +1068,10 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
   }
   ```
 
-  *the right edge is the same idea with `left: calc(100% + 4px)`, a `width`, and `skewY(45deg)` instead.*
-  - *keep the desk's border at `4px`, or the stage size and your drawer positions will be off*
+  - *the right edge is the same idea with `left: calc(100% + 4px)`, a `width`, and `skewY(45deg)` instead.*
+  - *keep the desk's border at `4px`, or the stage size and your drawer positions will be off.*
 
-- **your own idea.** some things people have tried: a different icon for each object (a `background-image` per `#id`), a title card that says who the gift is for, a hidden sixth object, two smaller drawers on one side, or a counter of how many drawers you've opened. or play a sound when a drawer opens, with one line in your `if`:
+- **your own idea.** some things people have tried: a different icon for each object (a `background-image` per `#id`), a title card that says who the gift is for, a hidden sixth object, or a counter of how many drawers you've opened. or play a sound when a drawer opens, with one line in your `if`:
 
   ```js
   new Audio("sound.mp3").play();
@@ -1082,24 +1094,6 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
 **save point 4: your desk is yours now!** type a message that says what you changed, like `add polaroid photos and brass pulls`, click **commit**, then **sync changes**.
 
-## stage 5: put it online!
-
-your project is already on github, so this is just a switch:
-
-1. in your repository on github, go to **settings** → **pages**
-
-![going to settings](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339204/going_to_settings.jpg)
-
-2. under **source** choose **deploy from a branch**, pick **main** and **/ (root)**, then **save**
-
-![the pages settings with main and root selected](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/selecting_branch.jpg)
-
-3. wait a minute or two and refresh. your link appears at the top: `https://your-username.github.io/your-repository/`
-
-![the pages link at the top of the settings page](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/HOSTED.jpg)
-
-**404, or pictures missing?** check that `index.html` is at the top of the repository, and that file names match your code exactly, including capital letters (`Candy.png` and `candy.png` are different on github).
-
 ### that's a wrap!
 
 you just built a whole interactive page with plain html, css and javascript, and put it online. along the way you used:
@@ -1113,5 +1107,3 @@ you just built a whole interactive page with plain html, css and javascript, and
 now give it to someone. the best part of this project is the person opening the first drawer :D
 
 **share it!** when you're done, send it in channel #advent on slack and i'd love to see what you made!!
-
-if anything here didn't make sense, or you got stuck on a weird bug, just hit me up on slack: `@Alisha`
