@@ -125,6 +125,8 @@ a few things to notice:
 - each object's `id` matches its drawer (`website` → `website-drawer`). javascript will use that match later to open the right drawer.
 - the drawers just have a quick note for now. we'll fill them with your real memories in stage 4.
 
+**make it yours:** add as many objects as you'd like (i used 5). each object needs a matching drawer (`id="note"` + `id="note-drawer"`). press `shift + alt + down` (`shift + option + down` on mac) to duplicate a line, then just change the `id` and keep the same `class`!
+
 ### 1.2 the css
 
 we'll add the css in four small blocks, one after the other. after each block, check your live preview and compare it with the screenshot!
@@ -184,6 +186,10 @@ you should see a pink page with your desk in the middle:
 **optional:** to see what the centering lines do, comment out `align-items: center;` (the desk jumps to the top) or `justify-content: center;` (it snaps to the left), then put them back. this is what it looks like with them commented out:
 
 ![before body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016680/before_body_styling.jpg)
+
+**make it yours:**
+- **desk size or shape:** make `.desk` bigger, or give it equal `width` and `height` + `border-radius: 50%;` for a round table (just update `.stage` to `desk + 8px` for the border!).
+- **colors & drawers:** swap the page and desk colors for your theme and you can resize `.drawer` to be smaller or bigger too!
 
 #### block 2: the magnifying glass
 
