@@ -6,12 +6,13 @@ hi! in this guide, we'll build an interactive desk using plain html, css, and ja
 
 along the way, you'll learn about keyboard events, css positioning, transforms, and transitions. feel free to use this as a learning reference, but don't submit an exact copy. switch up the theme, colors, objects, and interactions to make it your own!
 
-> note: this guide takes about **90 minutes**. the html and css parts are quick (read, copy, tweak), and most of your time goes into the javascript, where you write the code yourself. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> note: this guide takes about 90 min. the html and css parts are quick (read, copy, tweak), and most of your time goes into the javascript, where you write the code yourself. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
 
 ### prerequisites
 - a code editor like [vs code](https://code.visualstudio.com)
 - any modern browser (chrome, firefox, edge, etc.)
 - a small transparent icon for your desk objects (i used `candy.png`). you can add different ones and as many as you'd like!
+- a [github](https://github.com) account and [git](https://git-scm.com) installed (we'll save your progress as we go, and put it online at the end)
 
 ## stage 1: html and css (read, copy, tweak)
 
@@ -24,6 +25,17 @@ this part is quick. we'll look at how the pieces fit, copy them in, and change a
 create `index.html`, `style.css`, `script.js` to have a folder like this before we start:
 
 ![folder setup](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797005448/folder_for_haxmas_guide.jpg)
+
+#### save your progress with git
+
+you'll save a "commit" (a snapshot with a note) at the end of each stage, so by the end you'll have a history of how the project grew. vs code can do all of it with buttons. let's set it up now:
+
+1. click the **source control** icon in the left bar (the one that looks like a branch), or press `Ctrl + Shift + G`
+2. click **initialize repository**
+
+![source control panel with the initialize repository button](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338496/source_control_panel_with_the_initialize_repository_button.jpg)
+
+we'll make the first commit at the end of stage 1, so come back here then! for now, let's build the page.
 
 go to your `index.html`, type `!`, and hit `enter` (or `tab`) to auto generate the html boilerplate. then link `style.css` and `script.js` like this:
 
@@ -288,6 +300,26 @@ you should see five candies scattered on your desk. place yours wherever you wan
 ![all objects placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023769/all_candies_placed.jpg)
 
 **make it yours:** change the colors, swap `candy.png` for your own icon, or move the objects around. this is the one time in the guide you can mess with the layout freely.
+
+**save point 1: your page is built! save it.**
+
+1. in **source control**, type a message in the box, like `add html and css for the desk, drawers and glass`
+2. click **publish branch**, choose **public**, and sign in to github in the browser window that pops up
+
+![the publish branch button and the public or private choice](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338495/add_html_and_css_for_the_desk_drawers_and_glass.jpg)
+
+3. click **commit** (if it asks about staging changes, click **yes** or **always**)
+
+![commit](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338496/typing_a_commit_message_and_clicking_commit.jpg)
+
+refresh your repository on github to see your files! a commit message says **what changed**, so future-you can read it.
+
+if the commit fails with "please tell me who you are", open the terminal (`Ctrl + ~`) and run these once, with your own name and your github email, then try again:
+
+```bash
+git config --global user.name "YOUR NAME"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+```
 
 now let's make that glass move!
 
@@ -621,6 +653,8 @@ for (const candy of candies) {
 
 ![two objects in the same column both zoomed at once](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797116643/two_objects_in_the_same_column_both_zoomed_at_once.jpg)
 
+**save point 2: your glass walks and zooms!** type a message like `make the glass walk and zoom the objects`, click **commit**, then **sync changes**.
+
 ## stage 3: sliding the drawers!
 
 remember: we're still using plain boxes so you can see the mechanic clearly. decoration comes last!
@@ -837,4 +871,271 @@ the left and right drawers also need a `width` and `height` (`320px` and `300px`
 
 </details>
 
-## stage 4: make it pretty & yours! (currently working on this section)
+**save point 3: the drawers slide!** type a message like `slide the drawers open with css and js`, click **commit**, then **sync changes**.
+
+## stage 4: make it pretty & yours!
+
+the mechanic works, but right now it's just grey boxes. let's turn it into *your* desk! this stage is short and you can do the parts in any order.
+
+### 4.1 put your memories inside the drawers
+
+each drawer is just a `div`, so anything you can put on a web page can go inside. here are some ideas:
+
+| drawer | what to put | how |
+| :--- | :--- | :--- |
+| `#website-drawer` | a page or note for them | `<iframe src="your-link">` or a `<p>` |
+| `#drawing-drawer` | a photo or drawing | `<img src="images/photo.jpg" alt="...">` |
+| `#list-drawer` | "10 things i love about you" | a `<ul>` with `<li>` items |
+| `#song-drawer` | your song | on spotify: share → embed track → paste the `<iframe>` |
+| `#map-drawer` | a place that matters to you | on google maps: share → embed a map → paste the `<iframe>` |
+
+```html
+<div class="drawer" id="drawing-drawer">
+    <img src="images/photo.jpg" alt="a photo of us">
+</div>
+```
+
+here is what my drawers look like :D
+
+![content inside of 3 drawers](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
+
+> some websites refuse to be shown inside an `<iframe>`. if yours stays blank, try a different link, or use a `<p>` instead.
+
+### 4.2 make it look like a drawer
+
+**task 6:** change your `.drawer` rule so it looks like a real drawer and keeps whatever is inside it tidy.
+
+**hints:**
+- `background` (a warm color), a thick `border` and a `border-radius` make the box
+- `box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);` darkens the inside edges, so it looks hollow
+- `padding` stops the content touching the edges
+- images and iframes need to fit: `.drawer img` gets `max-width: 100%;`, `.drawer iframe` gets `border: 0;`
+
+<details>
+<summary>answer</summary>
+
+change the values in your existing `.drawer` rule (and add the two new ones below it):
+
+```css
+.drawer {
+    background: #c9a36b;
+    border: 6px solid #6b4423;
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    padding: 12px;
+}
+
+.drawer img {
+    max-width: 100%;
+}
+
+.drawer iframe {
+    border: 0;
+}
+```
+
+</details>
+
+### 4.3 challenges (try one or both!)
+
+each challenge has a goal and a hint. try it first, and open the dropdown only if you're stuck.
+
+**challenge 1: polaroid photos.** make the photo in your drawer look like a polaroid dropped on the desk.
+
+hints:
+- a polaroid has a white frame that's thicker at the **bottom**: look at `padding` and `background`
+- `transform: rotate(...)` tilts it, like the handle on the glass
+- `box-shadow` makes it look like it's lying on something
+
+![my polaroid](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797203766/polaroid.jpg)
+
+<details>
+<summary>stuck? my code</summary>
+
+```css
+.drawer img {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: 160px;
+    margin: 0 auto;
+    padding: 8px 8px 26px;
+    background: #fff8ee;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transform: rotate(-3deg);
+}
+```
+
+</details>
+
+**challenge 2: brass drawer pulls.** add a little handle that peeks out past the edge of the desk, so you can see it even when the drawer is closed.
+
+hints:
+- add `<div class="pull" id="pull-top"></div>` inside the top drawer
+- you've built a handle with `::after` before. a pull is a bar with two little posts, so use `::before` and `::after` for the posts
+- a **negative** `top` (like `-30px`) puts it outside its drawer
+- `linear-gradient(...)` gives a metal shine instead of a flat color
+- when the top one works, make the other three! the bottom one is the same idea flipped. for left and right, swap the bar's `width` and `height`, and put the posts on the side facing the drawer
+
+![my brass pulls](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797203918/desk_with_pulls.jpg)
+
+<details>
+<summary>stuck? my code for the top pull</summary>
+
+```css
+.pull {
+    position: absolute;
+    border-radius: 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.pull::before,
+.pull::after {
+    content: "";
+    position: absolute;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+#pull-top {
+    top: -30px;
+    left: 50%;
+    width: 70px;
+    height: 12px;
+    margin-left: -35px;
+    background: linear-gradient(#f6e3a1, #c9a13b 55%, #8a6a1c);
+}
+
+#pull-top::before,
+#pull-top::after {
+    top: 100%;
+    width: 5px;
+    height: 16px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-top::before {
+    left: 10px;
+}
+
+#pull-top::after {
+    right: 10px;
+}
+```
+
+the trick is `top: -30px`: the pull sits **outside** its drawer, so it sticks out past the edge of the desk and you can see it even when the drawer is closed.
+
+for the bottom pull, use `bottom: -30px` and put the posts at `bottom: 100%`. for left and right, the bar's gradient and the posts' gradient swap directions: the one that had `90deg` loses it, and the other gains it.
+
+</details>
+
+### 4.4 more ideas to try
+
+only hints here, plus a few lines of code where the syntax is hard to guess. the rest is your part of the project!
+
+- **spotlight mode.** darken the whole desk except the circle inside your glass, so you have to hunt for the objects in the dark. the trick is a `box-shadow` with a huge spread on the glass:
+
+  ```css
+  .magnifying-glass {
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+  }
+  ```
+
+  *the desk needs `overflow: hidden` so the dark doesn't spill outside it.*
+
+- **two drawers on one side.** fit two smaller drawers side by side on the top, bottom, left or right. *hint: you'll need a new object, a new drawer and new `open-` rules. their names have to match (see the rules below), and the new object's `top` and `left` have to be multiples of 10. give each drawer a smaller `width` and a different `left`.*
+
+- **a 3d desk.** give the desk a bevel and a thick edge, like it's lit from the top-left. *hints:*
+  - *give the four borders different colors: lighter on the top and left, darker on the bottom and right*
+  - *stack a few `box-shadow`s: `inset` ones for the bevel, and one big soft one offset down and to the right*
+  - *the thick bottom edge is a pseudo-element on the desk, placed just outside it and tilted. here's the tricky part, and you fill in the rest (`left`, `width`, `background`):*
+
+  ```css
+  .desk::before {
+      content: "";
+      position: absolute;
+      top: calc(100% + 4px);
+      height: 16px;
+      transform-origin: top left;
+      transform: skewX(45deg);
+  }
+  ```
+
+  *the right edge is the same idea with `left: calc(100% + 4px)`, a `width`, and `skewY(45deg)` instead.*
+  - *keep the desk's border at `4px`, or the stage size and your drawer positions will be off*
+
+- **corner legs.** four small bars poking out from behind the corners of the desk. add a div for each one inside `.stage`, **before** `.desk` in the html:
+
+  ```html
+  <div class="leg" id="leg-tl"></div>
+  ```
+
+  *hint: `.leg` gets `position: absolute`, a small `width` and `height`, a `z-index: -1` to tuck it behind the desk, and a `linear-gradient` plus a shadow so it looks solid. each corner then needs its own position and tilt, like this:*
+
+  ```css
+  #leg-tl {
+      top: -8px;
+      left: -14px;
+      transform: rotate(45deg);
+  }
+  ```
+
+- **your own idea.** some things people have tried: a different icon for each object (a `background-image` per `#id`), a title card that says who the gift is for, a hidden sixth object, or a counter of how many drawers you've opened. or play a sound when a drawer opens, with one line in your `if`:
+
+  ```js
+  new Audio("sound.mp3").play();
+  ```
+
+> **tip:** if you use a texture from [transparent textures](https://www.transparenttextures.com/), download it into your `images/` folder instead of linking to it. a link can break and then your wood disappears.
+
+### rules that break things if you change them
+- **matching names:** an object's `id` (`drawing`) must match its CSS class (`.stage.open-drawing`) and drawer (`#drawing-drawer`)
+- **multiples of 10:** every object's `top` (`0–300px`) and `left` (`0–600px`) must be a multiple of `10` so the glass can land on it
+- **siblings, not children:** `.drawer` divs must stay next to `.desk` inside `.stage`, never inside `.desk`
+
+### quick fixes
+
+| problem | fix |
+| :--- | :--- |
+| arrow keys stop working after clicking spotify or maps | click anywhere on the desk or background so the page gets keyboard focus back |
+| object zooms, but drawer doesn't slide | check that `id="X"` matches `.stage.open-X` and `#X-drawer` |
+| glass passes right over an object | make sure its `top` and `left` are multiples of `10` |
+| object doesn't zoom when the glass is on it | check that the glass lines use `x - 10` and `y - 10`, and that `offsetLeft` and `offsetTop` have capital `L` and `T` |
+| an iframe stays blank | that website doesn't allow being embedded, so try another link |
+| a picture or texture doesn't show | check the file path and name, since `Wood.png` and `wood.png` are different on github pages |
+| custom font won't load on github pages | check the exact uppercase/lowercase spelling of your font filename |
+
+**save point 4: your desk is yours now!** type a message that says what you changed, like `add polaroid photos and brass pulls`, click **commit**, then **sync changes**.
+
+## stage 5: put it online!
+
+your project is already on github, so this is just a switch:
+
+1. in your repository on github, go to **settings** → **pages**
+
+![going to settings](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339204/going_to_settings.jpg)
+
+2. under **source** choose **deploy from a branch**, pick **main** and **/ (root)**, then **save**
+
+![the pages settings with main and root selected](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/selecting_branch.jpg)
+
+3. wait a minute or two and refresh. your link appears at the top: `https://your-username.github.io/your-repository/`
+
+![the pages link at the top of the settings page](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/HOSTED.jpg)
+
+**404, or pictures missing?** check that `index.html` is at the top of the repository, and that file names match your code exactly, including capital letters (`Candy.png` and `candy.png` are different on github).
+
+### that's a wrap!
+
+you just built a whole interactive page with plain html, css and javascript, and put it online. along the way you used:
+
+- **css positioning and layering** (`position`, `z-index`) to hide drawers behind a desk
+- **events and variables** (`onkeydown`, `x` and `y`) to make a glass walk
+- **conditions and loops** (`if`, `&&`, `for`) to notice what the glass is on
+- **classes and transitions** (`classList`, `transform`) to make things zoom and slide
+- **git** to save the story of your project as you went
+
+now give it to someone. the best part of this project is the person opening the first drawer :D
+
+**share it!** when you're done, send it in channel #advent on slack and i'd love to see what you made!!
+
+if anything here didn't make sense, or you got stuck on a weird bug, just hit me up on slack: `@Alisha`
