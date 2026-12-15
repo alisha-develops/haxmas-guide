@@ -1100,6 +1100,24 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
 **save point 4: your desk is yours now!** type a message that says what you changed, like `add polaroid photos and brass pulls`, click **commit**, then **sync changes**.
 
+## stage 5: put it online!
+
+your project is already on github, so this is just a switch:
+
+1. in your repository on github, go to **settings** → **pages**
+
+![going to settings](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339204/going_to_settings.jpg)
+
+2. under **source** choose **deploy from a branch**, pick **main** and **/ (root)**, then **save**
+
+![the pages settings with main and root selected](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/selecting_branch.jpg)
+
+3. wait a minute or two and refresh. your link appears at the top: `https://your-username.github.io/your-repository/`
+
+![the pages link at the top of the settings page](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/HOSTED.jpg)
+
+**404, or pictures missing?** check that `index.html` is at the top of the repository, and that file names match your code exactly, including capital letters (`Candy.png` and `candy.png` are different on github).
+
 ### that's a wrap!
 
 you just built a whole interactive page with plain html, css and javascript, and put it online. along the way you used:
