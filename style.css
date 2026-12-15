@@ -368,7 +368,7 @@ body {
 }
 
 #pull-left::after,
-#pull-right::after {
+#pull-right::yafter {
     bottom: 10px;
 }
 

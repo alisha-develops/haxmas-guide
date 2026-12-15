@@ -6,7 +6,9 @@ hi! in this guide, we'll build an interactive desk using plain html, css, and ja
 
 along the way, you'll learn about keyboard events, css positioning, transforms, and transitions. feel free to use this as a learning reference, but don't submit an exact copy. switch up the theme, colors, objects, and interactions to make it your own!
 
-> note: this guide takes about 2 hours, including time to make it your own. the html and css parts are quick (read, copy, tweak), and most of your time goes into the javascript, where you write the code yourself. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> note: this guide takes about 2 hours, including time to make it your own. we build everything in small steps, a few lines at a time, so you can see what each line does instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+>
+> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/). and if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify). try to fix it yourself first, because spotting the difference is half the learning!
 
 ### prerequisites
 - a code editor like [vs code](https://code.visualstudio.com)
@@ -14,11 +16,11 @@ along the way, you'll learn about keyboard events, css positioning, transforms, 
 - a small transparent icon for your desk objects (i used `candy.png`). you can add different ones and as many as you'd like!
 - a [github](https://github.com) account and [git](https://git-scm.com) installed (we'll save your progress as we go, and put it online at the end)
 
-## stage 1: html and css (read, copy, tweak)
+## stage 1: html and basic css (20-25 min)
 
-this part is quick. we'll look at how the pieces fit, copy them in, and change a few things to make them yours. the real learning starts in stage 2, when we write the javascript.
+we'll build the page piece by piece. the html is short, and the css grows a few lines at a time, so after every step you can check your preview and see exactly what changed.
 
-### 1.1 the html
+### the html
 
 > **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
 
@@ -81,7 +83,7 @@ now imagine looking straight down at a desk: four drawers hide *underneath* it (
 </div>
 ```
 
-even though the desk has a higher `z-index` than the drawer, the drawer is still stuck sitting *on top of* the desk, because it lives inside it (you'll see this once the css from 1.2 is in):
+even though the desk has a higher `z-index` than the drawer, the drawer is still stuck sitting *on top of* the desk, because it lives inside it:
 
 ![wrong layering](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797015208/wrong_layering.jpg)
 
@@ -99,6 +101,38 @@ even though the desk has a higher `z-index` than the drawer, the drawer is still
 now the drawer disappears cleanly behind the desk! :D
 
 ![correct layering](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797015029/correct_layering.jpg)
+
+<details>
+<summary>want to see this yourself? try the boxes</summary>
+
+paste this into `style.css`:
+
+```css
+.desk {
+    position: relative;
+    width: 700px;
+    height: 400px;
+    border: 4px solid black;
+    background: #eeeeee;
+    z-index: 1;
+}
+
+.drawer {
+    position: absolute;
+    width: 300px;
+    height: 150px;
+    border: 3px solid green;
+    background: #cccccc;
+    z-index: 0;
+}
+```
+
+1. put the **wrong way** html inside your `<body>`. the green drawer sits on top of the desk.
+2. now change it to the **right way** html. the drawer hides behind the desk.
+
+**when you're done, delete this css and the test html** (put the `<!-- our desk will go here -->` comment back if you removed it), because we'll build the real page in a minute!
+
+</details>
 
 now put the whole thing in your page. replace the `<!-- our desk will go here -->` comment with this:
 
@@ -127,23 +161,33 @@ a few things to notice:
 
 **make it yours:** add as many objects as you'd like (i used 5). each object needs a matching drawer (`id="note"` + `id="note-drawer"`). press `shift + alt + down` (`shift + option + down` on mac) to duplicate a line, then just change the `id` and keep the same `class`!
 
-### 1.2 the css
+### the css
 
-we'll add the css in four small blocks, one after the other. after each block, check your live preview and compare it with the screenshot!
+we'll build the css in three parts, a few lines at a time. after **every step**, save and look at your live preview. the point isn't to paste, it's to see what each line changes!
 
-#### block 1: the page, the stage, the desk and the drawers
+#### part 1: the page, the desk and the drawers
 
-paste this into `style.css`:
+**step 1: the page.** start with the pink background. add this to `style.css`:
 
 ```css
 body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     background: #f58cbb;
-    overflow: hidden;
+}
+```
+
+you should see a pink page. browsers add an `8px` gap around every page by default, and `margin: 0` removes it (try deleting it and look at the white edge!).
+
+**step 2: the desk.** give `.desk` a size and color, and give the `.stage` its size:
+
+```css
+.desk {
+    position: relative;
+    width: 700px;
+    height: 400px;
+    border: 4px solid black;
+    background: #eeeeee;
+    z-index: 1;
 }
 
 .stage {
@@ -151,16 +195,18 @@ body {
     width: 708px;
     height: 408px;
 }
+```
 
-.desk {
-    position: relative;
-    width: 700px;
-    height: 400px;
-    background-color: #b83b73;
-    border: 4px solid #b83b73;
-    z-index: 1;
-}
+a light grey rectangle appears. a few things happened here:
+- `.stage` is `708px × 408px`, which is the desk's `700px × 400px` plus its `4px` border on each side.
+- `position: relative` makes each box the "home base" for anything with `position: absolute` inside it (the glass, the objects and the drawers will all use this).
+- `z-index: 1` says "i sit in front". we'll use it in a minute!
 
+you'll also see some plain text above the desk, pushing it down. that's the notes inside your five drawers (`a note for you`, `a list`...), because the drawers have no style yet. let's fix that now.
+
+**step 3: the drawers.** add this:
+
+```css
 .drawer {
     position: absolute;
     box-sizing: border-box;
@@ -172,16 +218,48 @@ body {
 }
 ```
 
-- `body`: `display: flex` with `justify-content: center` (left-to-right) and `align-items: center` (top-to-bottom) puts the desk in the middle of the screen. `min-height: 100vh` makes the body as tall as your window, so there's room to center in. `margin: 0` removes the 8px browsers add around every page, and `overflow: hidden` stops scrollbars from popping up when the drawers slide open later.
-- `.stage`: `708px × 408px` is the desk's `700px × 400px` plus its `4px` border on each side.
-- `position: relative` / `absolute`: `absolute` places a box with `top` and `left` **inside** the nearest `relative` parent. that's how everything lands where we want it.
-- `z-index`: which box sits in front: higher wins. the desk (`1`) covers the drawers (`0`), so they hide behind it, like we saw in 1.1. (the green border and grey fill on `.drawer` are temporary, so we can see the boxes while we build.)
+the text disappears and the desk moves back to the top. `position: absolute` takes a box **out of the normal flow**, so it stops pushing things around. all five drawers are now piled up in the top-left corner of the stage, and the desk (`z-index: 1`) is **in front** of them (`z-index: 0`). that's exactly what we want: they're hiding.
+
+**try it:** change `.drawer`'s `z-index` from `0` to `2`. the five drawers jump in front of the desk! change it back to `0`.
+
+(the green border and grey fill are temporary, so we can see the boxes while we build. you'll style real drawers in stage 4.)
+
+**step 4: center it.** right now the desk sticks to the corner. we'll fix that with **flexbox**, and we add it to `body` one line at a time:
+
+```css
+    display: flex;
+    justify-content: center;
+```
+
+`display: flex` tells the body to arrange its children, and `justify-content: center` pushes them to the middle **left to right**. the desk slides to the horizontal center.
+
+now add these to finish the job:
+
+```css
+    min-height: 100vh;
+    align-items: center;
+    overflow: hidden;
+```
+
+`align-items: center` centers **top to bottom**, but that only works if the body is as tall as your window, which is what `min-height: 100vh` does (`vh` = 1% of the window height). `overflow: hidden` stops scrollbars from popping up when the drawers slide open later.
+
+your `body` should now look like this:
+
+```css
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f58cbb;
+    overflow: hidden;
+}
+```
 
 you should see a pink page with your desk in the middle:
 
 ![after body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016679/after_body_styling.jpg)
-
-**try it:** the five drawers are hiding behind your desk right now. change `.drawer`'s `z-index` from `0` to `2` and watch them jump in front of it. change it back!
 
 **optional:** to see what the centering lines do, comment out `align-items: center;` (the desk jumps to the top) or `justify-content: center;` (it snaps to the left), then put them back. this is what it looks like with them commented out:
 
@@ -189,11 +267,13 @@ you should see a pink page with your desk in the middle:
 
 **make it yours:**
 - **desk size or shape:** make `.desk` bigger, or give it equal `width` and `height` + `border-radius: 50%;` for a round table (just update `.stage` to `desk + 8px` for the border!).
-- **colors & drawers:** swap the page and desk colors for your theme and you can resize `.drawer` to be smaller or bigger too!
+- **colors & drawers:** swap the page and desk colors for your theme, and resize `.drawer` to be smaller or bigger too!
 
-#### block 2: the magnifying glass
+#### part 2: the magnifying glass
 
-remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! add this to `style.css` to turn it into a circle:
+remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! we'll turn it into a glass in four steps.
+
+**step 1: a box in the corner.**
 
 ```css
 .magnifying-glass {
@@ -202,29 +282,85 @@ remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! ad
     left: 0;
     width: 100px;
     height: 100px;
-    box-sizing: border-box;
-    border: 10px solid rgb(92, 82, 82);
-    border-radius: 50%;
     background-color: rgba(173, 216, 230, 0.35);
-    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
-    z-index: 10;
 }
 ```
 
-- `position: absolute; top: 0; left: 0;`: puts it in the top-left corner of the desk.
-- `border-radius: 50%`: turns the square into a circle.
-- `box-sizing: border-box`: keeps the total circle `100px` wide *including* the `10px` border (without this, it becomes `120px` and throws off our positioning later!).
-- `rgba(173, 216, 230, 0.35)`: light blue at `35%` opacity, so you can still see the objects *through* the glass.
-- `box-shadow: inset ...`: adds a soft white reflection *inside* the rim, so it actually looks like glass.
-- `z-index: 10`: so it always floats above everything.
+you should see a pale blue square in the top-left corner of the desk. `position: absolute` with `top: 0; left: 0;` pins it to the corner of the desk (the nearest `relative` parent). the `0.35` in `rgba` means it's only `35%` solid, so you can see through it.
+
+**step 2: make it round.** add this inside the rule:
+
+```css
+    border-radius: 50%;
+```
+
+now it's a circle. `50%` means "round each corner by half the box", and four half-rounded corners make a circle.
+
+**step 3: add the rim.**
+
+```css
+    border: 10px solid rgb(92, 82, 82);
+    box-sizing: border-box;
+```
+
+now there's a grey ring. take `box-sizing: border-box;` out and look closely: the circle grew from `100px` to `120px`, because the border was added *outside* the size. put it back, and the `10px` border stays *inside* the `100px`. (the drawers use it too, so their border doesn't make them bigger.)
+
+**step 4: make it look like glass.**
+
+```css
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
+    z-index: 10;
+```
+
+`inset` draws the shadow *inside* the rim, so it looks like a glassy edge, and `z-index: 10` keeps the glass above everything.
 
 you should see a glass ring in the top-left corner of your desk:
 
 ![the glass!](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797019048/the_glass.jpg)
 
-#### block 3: the handle (a pseudo-element!)
+##### the handle (a pseudo-element!)
 
-for the handle we won't make another div. we use a **pseudo-element** (`::after`), a fake child element created purely in css:
+for the handle we won't make another div. we use a **pseudo-element** (`::after`), a fake child element created purely in css. build it in three steps:
+
+**step 1: a plain bar.**
+
+```css
+.magnifying-glass::after {
+    content: "";
+    position: absolute;
+    top: 70px;
+    left: 69px;
+    width: 12px;
+    height: 55px;
+    background: rgb(77, 39, 4);
+    border-radius: 6px;
+}
+```
+
+you *must* include `content: "";`, or css refuses to draw the pseudo-element at all! (delete it and see!) the rest is just like any normal box: a thin brown bar, `position: absolute` so it sits relative to the glass, with rounded ends. right now it points straight down.
+
+**step 2: tilt it.**
+
+```css
+    transform: rotate(-45deg);
+```
+
+it tilts, but it spins around its **middle**, so it ends up in the wrong place and looks detached.
+
+**step 3: change where it pivots.**
+
+```css
+    transform-origin: top center;
+```
+
+now it pivots from its **top edge**, so it swings out from the glass rim like a real handle.
+
+you should see the full magnifying glass:
+
+![stick of the glass!](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797019409/full_magnifying_glass.jpg)
+
+<details>
+<summary>what every line of the handle does</summary>
 
 ```css
 .magnifying-glass::after {
@@ -241,21 +377,15 @@ for the handle we won't make another div. we use a **pseudo-element** (`::after`
 }
 ```
 
-- `content: "";`: you *must* include this, or css refuses to draw the pseudo-element at all!
-- `position: absolute`, `width`, `height`, `background`: a thin brown bar, like any normal `<div>`.
-- `transform: rotate(-45deg)`: tilts it, and `transform-origin: top center` makes it pivot from its top, so it swings out from the glass rim instead of spinning around its middle.
+</details>
 
-**want a challenge?** cover the code above and try building the handle yourself first, using only those four bullet points as hints!
+**want a challenge?** try tweaking the handle color, length, or angle to match your theme!
 
-you should see the full magnifying glass:
+#### part 3: the objects
 
-![stick of the glass!](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797019409/full_magnifying_glass.jpg)
+last part: the five candies. build one first, then place the rest.
 
-try tweaking the handle color, length, or angle to match your theme!
-
-#### block 4: the objects
-
-last block: the five candies. add this to `style.css`:
+**step 1: one object with an icon.**
 
 ```css
 .object {
@@ -263,16 +393,37 @@ last block: the five candies. add this to `style.css`:
     width: 80px;
     height: 80px;
     background-image: url("candy.png");
+}
+```
+
+you'll see a big candy in the top-left corner (all five are stacked on top of each other, so it looks like one). the icon is huge, because by default a background image shows at full size and repeats like tiles.
+
+**step 2: shrink and center the icon.** add:
+
+```css
     background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
-}
+```
 
+`background-size: 25px` shrinks it, `background-repeat: no-repeat` stops it from tiling, and `background-position: center` centers it in the `80px` box. (the icons are small on purpose. in stage 2 they'll *grow*!)
+
+**step 3: place the first one.** now each object gets its own spot, using its `id` (`#`):
+
+```css
 #website {
     top: 40px;
     left: 40px;
 }
+```
 
+`top` pushes a box down from the top edge of `.desk`, and `left` pushes it right from the left edge. one candy moves out, and the other four are still stacked in the corner.
+
+**try it:** change `#website`'s `left` to `100px` and watch the candy move. put it back!
+
+**step 4: place the other four.**
+
+```css
 #drawing {
     top: 280px;
     left: 40px;
@@ -294,16 +445,11 @@ last block: the five candies. add this to `style.css`:
 }
 ```
 
-- `.object`: an `80px` box with your icon in the middle. `background-size: 25px` shrinks it, `background-repeat: no-repeat` stops it from tiling, and `background-position: center` centers it. (the icons are small on purpose. in stage 2 they'll *grow*!)
-- `#website`, `#drawing`, ...: `top` pushes a box down from the top edge of `.desk`, and `left` pushes it right from the left edge.
-
 > **important:** the glass will move in `10px` steps, so keep every object's `top` between `0px–300px`, every `left` between `0px–600px`, and make sure every number is a **multiple of 10** (like `40px`, `160px`, `280px`). if you put an object at `left: 45px`, the glass will step right past it!
 
 you should see five candies scattered on your desk. place yours wherever you want (just keep to multiples of 10)!
 
 ![all objects placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023769/all_candies_placed.jpg)
-
-**try it:** change `#website`'s `left` to `100px` and watch the candy move. put it back, and keep every number a multiple of 10!
 
 **make it yours:** change the colors, swap `candy.png` for your own icon, or move the objects around. this is the one time in the guide you can mess with the layout freely.
 
@@ -329,9 +475,9 @@ git config --global user.email "YOUR_GITHUB_EMAIL"
 
 now let's make that glass move!
 
-## stage 2: javascript!
+## stage 2: javascript! (30-35 min)
 
-### 2.1 making the glass walk
+### making the glass walk
 
 okay now your glass is pretty, but it just sits there. let's make it walk with the arrow keys! this is only about 15 lines of javascript.
 
@@ -444,7 +590,7 @@ so `if (event.key === "ArrowUp")` reads: "if the key that was pressed is exactly
 
 **the rule to remember:** decide the numbers first, limit them, *then* draw.
 
-### 2.2 magnifying the objects
+### magnifying the objects
 
 now the fun part: when the glass lands on an object, the object zooms in!
 
@@ -658,26 +804,28 @@ for (const candy of candies) {
 
 **save point 2: your glass walks and zooms!** type a message like `make the glass walk and zoom the objects`, click **commit**, then **sync changes**.
 
-## stage 3: sliding the drawers!
+## stage 3: sliding the drawers! (about 25 min)
 
 remember: we're still using plain boxes so you can see the mechanic clearly. decoration comes last!
 
-### 3.1 sliding 1 drawer open with css
+### sliding the first drawer open with css
 
-when javascript adds `.open-website` to `.stage`, two things happen at once:
-1. `#website-drawer` slides **up** out from behind the desk (`translateY(-100%)`)
-2. `.stage` shifts **down** (`translateY(100px)`) so the open drawer doesn't get cut off at the top of your screen
+here's the plan. when javascript adds the class `open-website` to `.stage`, two things happen at once:
+1. `#website-drawer` slides **up** out from behind the desk
+2. `.stage` shifts **down**, so the open drawer doesn't get cut off at the top of your screen
 
-notice the `transition` times: closing uses `0.6s` (snaps back right away), while opening uses `0.6s 0.4s` (waits `0.4s` so you see the object zoom first, *then* the drawer slides out!).
+javascript comes next. for now, we'll be the javascript ourselves: open your page in your normal browser, press `F12`, click **console**, and use these two lines to open and close the drawer by hand (you met `classList` in stage 2!):
 
-add this to `style.css`:
+```js
+document.querySelector(".stage").classList.add("open-website")
+document.querySelector(".stage").classList.remove("open-website")
+```
+
+nothing happens yet, so let's build it, one step at a time.
+
+**step 1: place the drawer.** add this to `style.css`:
 
 ```css
-.stage,
-.drawer {
-    transition: transform 0.6s;
-}
-
 #website-drawer {
     top: 8px;
     left: 50%;
@@ -685,7 +833,58 @@ add this to `style.css`:
     height: 180px;
     margin-left: -230px;
 }
+```
 
+nothing changes on screen, because the drawer is still hiding behind the desk. but it's now `460px` wide and centered. `left: 50%` pushes its left edge to the middle of the stage, and `margin-left: -230px` (half of `460px`) pulls it back, so the **middle** of the drawer is in the middle.
+
+**step 2: slide it out by hand.** add one line to the same rule:
+
+```css
+    transform: translateY(-100%);
+```
+
+the drawer pops out above the desk. `translateY` slides a box up or down, and `-100%` means "up by my own height" (`180px` here). negative is up, positive is down. delete the line again.
+
+**step 3: only when the class is there.** now we make that same slide wait for the class. add this new rule:
+
+```css
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+}
+```
+
+read it right to left: *the* `#website-drawer` *inside a* `.stage` *that also has the class* `open-website`. go to the console and run the `add` line, then the `remove` line. the drawer jumps out and back in.
+
+**step 4: make it smooth.** jumping is boring. add this rule anywhere:
+
+```css
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+```
+
+run `add` and `remove` again. the drawer glides. `transition: transform 0.6s` means "whenever `transform` changes, take `0.6s` to get there instead of jumping".
+
+**step 5: move the stage too.** run `add` and look at the top of your screen: the open drawer might get cut off! so we shift the whole stage down:
+
+```css
+.stage.open-website {
+    transform: translateY(100px);
+}
+```
+
+why `100px`? the drawer is `180px` tall, and sticking out of the desk it makes everything taller by `180px`. shifting down by about half of that keeps the whole thing centered on screen.
+
+**step 6: wait a moment before opening.** in your final project, the candy zooms first, and *then* the drawer should slide out. add a delay to **both** open rules:
+
+```css
+    transition: transform 0.6s 0.4s;
+```
+
+so they end up looking like this:
+
+```css
 .stage.open-website {
     transform: translateY(100px);
     transition: transform 0.6s 0.4s;
@@ -697,7 +896,9 @@ add this to `style.css`:
 }
 ```
 
-cheat sheet for the new css rules here:
+`transition: transform 0.6s 0.4s` means "animate `transform` over `0.6s`, after waiting `0.4s`". and why doesn't *closing* wait? whichever state the box is **going to** decides which transition is used. when you remove the class, the box goes back to the normal rules, which only have `0.6s` and no delay, so it snaps right back.
+
+cheat sheet for the new css rules:
 
 | rule | what it does |
 |------|--------------|
@@ -706,7 +907,7 @@ cheat sheet for the new css rules here:
 | `transform: scale(0)` → `scale(1)` | shrinks a box down to invisible (`0`), then pops it back to full size (`1`). great for a center popup! |
 | `transition: transform 0.6s 0.4s` | animates `transform` over `0.6s` after waiting `0.4s` (leave off `0.4s` when closing so it snaps back right away) |
 
-### 3.2 opening it with javascript
+### opening it with javascript
 
 remember why we named our object `id="website"` and our CSS class `.open-website`? because `"open-" + candy.id` builds `"open-website"` automatically for every single object, so no 5 separate `if` statements needed!
 
@@ -785,7 +986,7 @@ document.onkeydown = function (event) {
 
 if you made it here, your whole mechanic works!! go sip some water now!!
 
-### 3.3 wire up the other drawers
+### wire up the other drawers
 
 **task 5:** using the exact same pattern as `#website-drawer`, position and add `.open-*` rules in `style.css` for two more drawers: the bottom one (`#song-drawer`) and the center one (`#map-drawer`). (you don't need to touch `script.js` at all. `"open-" + candy.id` already handles them!)
 
@@ -875,13 +1076,13 @@ the left and right drawers (`#drawing-drawer` and `#list-drawer`) are the bottom
 
 **save point 3: the drawers slide!** type a message like `slide the drawers open with css and js`, click **commit**, then **sync changes**.
 
-## stage 4: make it pretty & yours!
+## stage 4: make it pretty & yours! (40-45 min)
 
-the mechanic works, but right now it's just grey boxes. let's turn it into *your* desk! this stage is short and you can do the parts in any order.
+the mechanic works, but right now it's just grey boxes. let's turn it into *your* desk! you can do the parts in any order. fill the drawers and style them first (about 15 min), then spend the rest on challenges and your own ideas.
 
 > before you style anything, pick a theme for your desk (cozy wood study, pastel stationery, retro computer, picnic blanket, starry night...) and 2–3 colors to match!
 
-### 4.1 put your memories inside the drawers
+### put your memories inside the drawers
 
 each drawer is just a `div`, so anything you can put on a web page can go inside. here are some ideas:
 
@@ -908,7 +1109,7 @@ here is what 3 my drawers look like :D
 
 > some websites refuse to be shown inside an `<iframe>`. if yours stays blank, try a different link, or use a `<p>` instead.
 
-### 4.2 make it look like a drawer
+### make it look like a drawer
 
 **task 6:** change your `.drawer` rule so it looks like a real drawer and keeps whatever is inside it tidy.
 
@@ -943,9 +1144,9 @@ change the values in your existing `.drawer` rule (swap the colors to match your
 
 </details>
 
-### 4.3 challenges (pick one!)
+### challenges (pick one or two!)
 
-each challenge has a goal and a hint. try it first, and open the dropdown only if you're stuck. the polaroid one is quicker, and the pulls take longer.
+each challenge has a goal and a hint. try it first, and open the dropdown only if you're stuck. the polaroid one is quicker, and the pulls take longer. if you're fast, do both!
 
 **challenge 1: polaroid photos.** make the photo in your drawer look like a polaroid dropped on the desk.
 
@@ -1037,7 +1238,7 @@ for the bottom pull, use `bottom: -30px` and put the posts at `bottom: 100%`. fo
 
 </details>
 
-### 4.4 more ideas to try
+### more ideas to try
 
 only hints here, plus a few lines of code where the syntax is hard to guess. the rest is your part of the project!
 
@@ -1100,7 +1301,7 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
 **save point 4: your desk is yours now!** type a message that says what you changed, like `add polaroid photos and brass pulls`, click **commit**, then **sync changes**.
 
-## stage 5: put it online!
+## stage 5: put it online! (about 5 min)
 
 your project is already on github, so this is just a switch:
 
