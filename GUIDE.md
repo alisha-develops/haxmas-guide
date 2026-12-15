@@ -6,7 +6,7 @@ hi! in this guide, we'll build an interactive desk using plain html, css, and ja
 
 along the way, you'll learn about keyboard events, css positioning, transforms, and transitions. feel free to use this as a learning reference, but don't submit an exact copy. switch up the theme, colors, objects, and interactions to make it your own!
 
-> note: this guide takes about 90 min. the html and css parts are quick (read, copy, tweak), and most of your time goes into the javascript, where you write the code yourself. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> note: this guide takes about 2 hours, including time to make it your own. the html and css parts are quick (read, copy, tweak), and most of your time goes into the javascript, where you write the code yourself. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
 
 ### prerequisites
 - a code editor like [vs code](https://code.visualstudio.com)
@@ -46,7 +46,7 @@ go to your `index.html`, type `!`, and hit `enter` (or `tab`) to auto generate t
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>magnify!</title>
+    <title>magnify!</title> <!-- this is where you can set name for your project! -->
 </head>
 <body>
     <!-- our desk will go here -->
@@ -55,11 +55,7 @@ go to your `index.html`, type `!`, and hit `enter` (or `tab`) to auto generate t
 </html>
 ```
 
-**this is what's happening here:**
-
-- `<head>` holds invisible setup stuff like `<title>` (the browser tab name, change it to whatever you're making!) and `<link rel="stylesheet" href="style.css">` which connects your css file.
-- `<body>` holds everything you actually see on screen.
-- `<script src="script.js"></script>` connects your javascript. we put it at the bottom of `<body>` so the browser loads all your html first, before javascript tries to find things on the page.
+**this is what's happening here:** `<head>` holds invisible setup (the tab name and the link to your css), `<body>` holds everything you see, and `<script>` goes at the bottom so the browser loads all your html before javascript tries to find things on the page.
 
 two quick html concepts you'll use everywhere:
 - `<div>` is just an invisible box used to group things together.
@@ -183,6 +179,8 @@ you should see a pink page with your desk in the middle:
 
 ![after body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016679/after_body_styling.jpg)
 
+**try it:** the five drawers are hiding behind your desk right now. change `.drawer`'s `z-index` from `0` to `2` and watch them jump in front of it. change it back!
+
 **optional:** to see what the centering lines do, comment out `align-items: center;` (the desk jumps to the top) or `justify-content: center;` (it snaps to the left), then put them back. this is what it looks like with them commented out:
 
 ![before body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016680/before_body_styling.jpg)
@@ -299,18 +297,20 @@ you should see five candies scattered on your desk. place yours wherever you wan
 
 ![all objects placed](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797023769/all_candies_placed.jpg)
 
+**try it:** change `#website`'s `left` to `100px` and watch the candy move. put it back, and keep every number a multiple of 10!
+
 **make it yours:** change the colors, swap `candy.png` for your own icon, or move the objects around. this is the one time in the guide you can mess with the layout freely.
 
 **save point 1: your page is built! save it.**
 
 1. in **source control**, type a message in the box, like `add html and css for the desk, drawers and glass`
-2. click **publish branch**, choose **public**, and sign in to github in the browser window that pops up
-
-![the publish branch button and the public or private choice](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338495/add_html_and_css_for_the_desk_drawers_and_glass.jpg)
-
-3. click **commit** (if it asks about staging changes, click **yes** or **always**)
+2. click **commit** (if it asks about staging changes, click **yes** or **always**)
 
 ![commit](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338496/typing_a_commit_message_and_clicking_commit.jpg)
+
+3. click **publish branch**, choose **public**, and sign in to github in the browser window that pops up
+
+![the publish branch button and the public or private choice](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338495/add_html_and_css_for_the_desk_drawers_and_glass.jpg)
 
 refresh your repository on github to see your files! a commit message says **what changed**, so future-you can read it.
 
@@ -433,10 +433,7 @@ so `if (event.key === "ArrowUp")` reads: "if the key that was pressed is exactly
 - **try 1: move before update.** cut the two `glass.style` lines and paste them *above* the four `if (event.key === ...)` lines. now walk around.
   - what happens: the glass is always **one step behind** your keys. the screen is updated with the *old* `x` and `y`, and only then do they change. put it back.
 
-- **try 2: limit after move.** move the four limit lines (`if (x < 0)...`) *below* the `glass.style` lines, then walk to the right edge and keep pressing.
-  - what happens: the glass sticks out `10px` past the edge. it gets drawn at `610` first, and *then* the limit fixes the number to `600`, one step too late. put it back.
-
-- **try 3: variables inside the function.** move `let x = 0; let y = 0;` *inside* the function, right under the first line. now press `ArrowRight` a few times.
+- **try 2: variables inside the function.** move `let x = 0; let y = 0;` *inside* the function, right under the first line. now press `ArrowRight` a few times.
   - what happens: the glass moves once and gets stuck! the variables are created from scratch on every key press, so they forget where the glass was. variables that need to be *remembered* have to live **outside** the function. put them back.
 
 **the rule to remember:** decide the numbers first, limit them, *then* draw.
@@ -782,16 +779,15 @@ document.onkeydown = function (event) {
 
 if you made it here, your whole mechanic works!! go sip some water now!!
 
-### 3.3 wire up your other 4 drawers
+### 3.3 wire up the other drawers
 
-**task 5:** using the exact same pattern as `#website-drawer`, position and add `.open-*` rules in `style.css` for your other 4 drawers! (you don't need to touch `script.js` at all. `"open-" + candy.id` already handles them!)
+**task 5:** using the exact same pattern as `#website-drawer`, position and add `.open-*` rules in `style.css` for two more drawers: the bottom one (`#song-drawer`) and the center one (`#map-drawer`). (you don't need to touch `script.js` at all. `"open-" + candy.id` already handles them!)
 
 **hints:**
-- **bottom drawer (`#song-drawer`):** `bottom: 8px;`, slides `translateY(100%)`, stage shifts `translateY(-100px)`
-- **left / right drawers (`#drawing-drawer`, `#list-drawer`):** `left: 8px;` for the drawing drawer and `right: 8px;` for the list drawer, and center them vertically with `top: 50%; margin-top: -150px;` (for a `300px` tall drawer), slide `translateX(-100%)` or `translateX(100%)`, stage shifts `translateX(150px)` or `translateX(-150px)`
-- **center drawer (`#map-drawer`):** center both ways (`top: 50%; left: 50%; margin: -150px 0 0 -210px;`), set `transform: scale(0);`, and open with `transform: scale(1);`. give it `z-index: 2;` too, so it sits **on top of** the desk (`z-index: 1`) instead of hiding under it like the other drawers (remember the layering in stage 1?).
+- **bottom drawer (`#song-drawer`):** the same size and centering as the website drawer, but `bottom: 8px;` instead of `top`. it slides `translateY(100%)`, and the stage shifts `translateY(-100px)`
+- **center drawer (`#map-drawer`):** it doesn't slide, it **pops up**. center it both ways (`top: 50%; left: 50%; margin: -150px 0 0 -210px;` for a `420px × 300px` drawer), set `transform: scale(0);`, and open with `transform: scale(1);`. give it `z-index: 2;` too, so it sits **on top of** the desk (`z-index: 1`) instead of hiding under it like the other drawers (remember the layering in stage 1?)
 
-the left and right drawers also need a `width` and `height` (`320px` and `300px` worked for me), and the center one `420px` and `300px`.
+the left and right drawers (`#drawing-drawer` and `#list-drawer`) are the bottom one turned sideways: they use `translateX` instead of `translateY`. so you don't need to write them yourself, just copy them from my css below.
 
 **you should see:** each object opens its own drawer, and the stage moves to keep it on screen.
 
@@ -877,6 +873,8 @@ the left and right drawers also need a `width` and `height` (`320px` and `300px`
 
 the mechanic works, but right now it's just grey boxes. let's turn it into *your* desk! this stage is short and you can do the parts in any order.
 
+> before you style anything, pick a theme for your desk (cozy wood study, pastel stationery, retro computer, picnic blanket, starry night...) and 2–3 colors to match!
+
 ### 4.1 put your memories inside the drawers
 
 each drawer is just a `div`, so anything you can put on a web page can go inside. here are some ideas:
@@ -936,9 +934,9 @@ change the values in your existing `.drawer` rule (and add the two new ones belo
 
 </details>
 
-### 4.3 challenges (try one or both!)
+### 4.3 challenges (pick one!)
 
-each challenge has a goal and a hint. try it first, and open the dropdown only if you're stuck.
+each challenge has a goal and a hint. try it first, and open the dropdown only if you're stuck. the polaroid one is quicker, and the pulls take longer.
 
 **challenge 1: polaroid photos.** make the photo in your drawer look like a polaroid dropped on the desk.
 
@@ -968,7 +966,7 @@ hints:
 
 </details>
 
-**challenge 2: brass drawer pulls.** add a little handle that peeks out past the edge of the desk, so you can see it even when the drawer is closed.
+**challenge 2 (harder): brass drawer pulls.** add a little handle that peeks out past the edge of the desk, so you can see it even when the drawer is closed.
 
 hints:
 - add `<div class="pull" id="pull-top"></div>` inside the top drawer
@@ -1042,8 +1040,6 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
   *the desk needs `overflow: hidden` so the dark doesn't spill outside it.*
 
-- **two drawers on one side.** fit two smaller drawers side by side on the top, bottom, left or right. *hint: you'll need a new object, a new drawer and new `open-` rules. their names have to match (see the rules below), and the new object's `top` and `left` have to be multiples of 10. give each drawer a smaller `width` and a different `left`.*
-
 - **a 3d desk.** give the desk a bevel and a thick edge, like it's lit from the top-left. *hints:*
   - *give the four borders different colors: lighter on the top and left, darker on the bottom and right*
   - *stack a few `box-shadow`s: `inset` ones for the bevel, and one big soft one offset down and to the right*
@@ -1063,23 +1059,7 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
   *the right edge is the same idea with `left: calc(100% + 4px)`, a `width`, and `skewY(45deg)` instead.*
   - *keep the desk's border at `4px`, or the stage size and your drawer positions will be off*
 
-- **corner legs.** four small bars poking out from behind the corners of the desk. add a div for each one inside `.stage`, **before** `.desk` in the html:
-
-  ```html
-  <div class="leg" id="leg-tl"></div>
-  ```
-
-  *hint: `.leg` gets `position: absolute`, a small `width` and `height`, a `z-index: -1` to tuck it behind the desk, and a `linear-gradient` plus a shadow so it looks solid. each corner then needs its own position and tilt, like this:*
-
-  ```css
-  #leg-tl {
-      top: -8px;
-      left: -14px;
-      transform: rotate(45deg);
-  }
-  ```
-
-- **your own idea.** some things people have tried: a different icon for each object (a `background-image` per `#id`), a title card that says who the gift is for, a hidden sixth object, or a counter of how many drawers you've opened. or play a sound when a drawer opens, with one line in your `if`:
+- **your own idea.** some things people have tried: a different icon for each object (a `background-image` per `#id`), a title card that says who the gift is for, a hidden sixth object, two smaller drawers on one side, or a counter of how many drawers you've opened. or play a sound when a drawer opens, with one line in your `if`:
 
   ```js
   new Audio("sound.mp3").play();
@@ -1087,19 +1067,15 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
 > **tip:** if you use a texture from [transparent textures](https://www.transparenttextures.com/), download it into your `images/` folder instead of linking to it. a link can break and then your wood disappears.
 
-### rules that break things if you change them
-- **matching names:** an object's `id` (`drawing`) must match its CSS class (`.stage.open-drawing`) and drawer (`#drawing-drawer`)
-- **multiples of 10:** every object's `top` (`0–300px`) and `left` (`0–600px`) must be a multiple of `10` so the glass can land on it
-- **siblings, not children:** `.drawer` divs must stay next to `.desk` inside `.stage`, never inside `.desk`
+### if something breaks
 
-### quick fixes
-
-| problem | fix |
+| problem | what to check |
 | :--- | :--- |
+| the object zooms, but the drawer doesn't slide | an object's `id` (`drawing`) must match its css class (`.stage.open-drawing`) and its drawer (`#drawing-drawer`) |
+| the glass passes right over an object | every object's `top` (`0–300px`) and `left` (`0–600px`) must be a multiple of `10` |
+| the drawers show up on top of the desk | `.drawer` divs must stay next to `.desk` inside `.stage`, never inside `.desk` |
+| the object doesn't zoom when the glass is on it | check that the glass lines use `x - 10` and `y - 10`, and that `offsetLeft` and `offsetTop` have capital `L` and `T` |
 | arrow keys stop working after clicking spotify or maps | click anywhere on the desk or background so the page gets keyboard focus back |
-| object zooms, but drawer doesn't slide | check that `id="X"` matches `.stage.open-X` and `#X-drawer` |
-| glass passes right over an object | make sure its `top` and `left` are multiples of `10` |
-| object doesn't zoom when the glass is on it | check that the glass lines use `x - 10` and `y - 10`, and that `offsetLeft` and `offsetTop` have capital `L` and `T` |
 | an iframe stays blank | that website doesn't allow being embedded, so try another link |
 | a picture or texture doesn't show | check the file path and name, since `Wood.png` and `wood.png` are different on github pages |
 | custom font won't load on github pages | check the exact uppercase/lowercase spelling of your font filename |
