@@ -191,3 +191,152 @@ it will look super plain right now (just black text on a white page) because we 
 **headings are an outline, not a font size.** use **one** `<h1>` per page (the page title), `<h2>` for its main parts, `<h3>` for parts inside those, and so on. don't skip levels, and don't pick `<h3>` just because it looks smaller. you can change how big something looks with css, but only html can say what it *is*.
  
 **break it (optional for better understanding!):** delete the closing `</h1>` and save. everything after it turns into a giant heading, because the browser thinks the heading never ended! put it back. browsers try to guess what you meant when you forget a closing tag, and they don't always guess right.
+
+**task 4:** write the first drawer as a **sibling** of the `<section>` (inside `<main>`, but *after* the closing `</section>`). inside, put a note with a heading, a sentence, and a **list** of memories.
+ 
+**hints:**
+- the drawer is a `<div class="drawer" id="top-drawer">`. a class can be shared by many elements (like `drawer`), while an **id** is a unique name for exactly one element. css selects classes with `.` and ids with `#`
+- a self-contained note is an `<article>`
+- a list where the order doesn't matter is a `<ul>`, and every item in it is an `<li>`. (if the order mattered, like steps, you'd use `<ol>`)
+- the heading should be an `<h2>`, since it's a main part of the page, not a part of the "welcome!" section
+ 
+<details>
+<summary>this is what i did</summary>
+ 
+```html
+<div class="drawer" id="top-drawer">
+    <article>
+        <h2>things i remember about you</h2>
+        <p>ton of stuff</p>
+        <ul>
+            <li>you used to pretend to clean your shoes while waiting for me</li>
+            <li>your mom used to be on my side always &gt;.&lt;</li>
+        </ul>
+    </article>
+</div>
+```
+ 
+</details>
+
+(why are the drawers next to the desk and not inside it? you'll find out the hard way in stage 3!)
+ 
+now the rest of the page. it's the same ideas, so here's the code to add. put the second drawer under the first one (inside `<main>`), the sidebar right after `</header>`, and the footer after `</main>`:
+ 
+```html
+<div class="drawer" id="left-drawer">
+    <figure>
+        <img src="us.png" alt="our drawing">
+        <figcaption>drawing i made of us haha</figcaption>
+    </figure>
+    <p class="song"><a href="https://open.spotify.com/track/3AJwUDP919kvQ9QcozQPxg" target="_blank" rel="noopener">our song!</a></p>
+</div>
+```
+ 
+```html
+<aside>
+    <h2>desks</h2>
+    <nav>
+        <a href="index.html">desk 1</a>
+        <a href="desk2.html">desk 2</a>
+    </nav>
+</aside>
+```
+ 
+```html
+<footer>
+    <p>made with lots of love by alisha</p>
+</footer>
+```
+ 
+what's new in there:
+- **`alt` is not optional.** it's what a screen reader reads out, and what shows up if the picture can't load. describe what the picture *is*.
+- **paths are relative.** `src="us.png"` means "a file called `us.png` in the same folder as this page". if it lived in a folder called `images`, it'd be `src="images/us.png"`. and `href="desk2.html"` is a link to another page in your project (that you'll build yourself after learning from this guide!).
+- `target="_blank"` opens a link in a new tab, and `rel="noopener"` is a safety setting that goes with it.
+- `<aside>` with a `<nav>` inside: the sidebar is side content, and the links are navigation. (`desk2.html` doesn't exist yet. you can make it in the bonus challenges!)
+ 
+**break it:** change `us.png` to `us.PNG` (or any wrong name). the picture breaks and your `alt` text shows up instead! file names are **case-sensitive** on most servers (including github pages), so `us.png` and `Us.png` are different files. put it back.
+
+![the page with only html - half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797460340/the_page_with_only_html_-_1.jpg)
+![the page with only html - other half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797460340/the_page_with_only_html_-_2.jpg)
+
+all of that is **default styling**: every browser comes with a built-in stylesheet that makes headings big and bold, links blue and lists bulleted. in the next stage, we'll override it.
+ 
+<details>
+<summary>check your whole body</summary>
+ 
+```html
+<body>
+    <header>
+        <h1>our desk</h1>
+        <p>i learned html and css and my first project had to be about us!! &lt;33</p>
+    </header>
+ 
+    <aside>
+        <h2>desks</h2>
+        <nav>
+            <a href="index.html">desk 1</a>
+            <a href="desk2.html">desk 2</a>
+        </nav>
+    </aside>
+ 
+    <main>
+        <section>
+            <div class="notebook">
+                <h2>welcome!</h2>
+                <p>open all drawers for some awesome discovery hehe</p>
+            </div>
+        </section>
+ 
+        <div class="drawer" id="top-drawer">
+            <article>
+                <h2>things i remember about you</h2>
+                <p>ton of stuff</p>
+                <ul>
+                    <li>you used to pretend to clean your shoes while waiting for me</li>
+                    <li>your mom used to be on my side always &gt;.&lt;</li>
+                </ul>
+            </article>
+        </div>
+ 
+        <div class="drawer" id="left-drawer">
+            <figure>
+                <img src="us.png" alt="our drawing">
+                <figcaption>drawing i made of us haha</figcaption>
+            </figure>
+            <p class="song"><a href="https://open.spotify.com/track/3AJwUDP919kvQ9QcozQPxg" target="_blank" rel="noopener">our song!</a></p>
+        </div>
+    </main>
+ 
+    <footer>
+        <p>made with lots of love by alisha</p>
+    </footer>
+</body>
+```
+ 
+</details>
+
+**one last check:** read only your headings, in order. they should make sense as an outline: `our desk` → `desks`, `welcome!`, `things i remember about you`. that's roughly what a screen reader user hears first!
+ 
+**save point 1(commit to github!): your page is built! save it.**
+ 
+1. in **source control**, type a message in the box, like `add the html for the desk page` (ignore the message in my ss)
+2. click **publish branch**, choose **public**, and sign in to github in the browser window that pops up
+
+![the publish branch button and the public or private choice](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338495/add_html_and_css_for_the_desk_drawers_and_glass.jpg)
+ 
+3. click **commit** (if it asks about staging changes, click **yes** or **always**)
+
+![commit](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338496/typing_a_commit_message_and_clicking_commit.jpg)
+ 
+a commit message says **what changed**, so future-you can read it.
+ 
+if the commit fails with "please tell me who you are", open the terminal (`Ctrl + ~`) and run these once, with your own name and your github email, then try again:
+ 
+```bash
+git config --global user.name "your name"
+git config --global user.email "your github email"
+
+```
+ 
+now let's make it pretty!
+ 
