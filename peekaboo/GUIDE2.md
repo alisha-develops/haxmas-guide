@@ -144,3 +144,50 @@ here are the semantic tags we'll use today:
 ![traced page sketch](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797458722/traced_sketch.png)
 
 </details>
+
+### build the page
+ 
+now let's write the `<body>`. you'll write the header, the desk and one drawer yourself, then i'll give you the rest, since it's the same ideas again.
+ 
+**task 3:** write the top of the page and the desk inside your `<body>`. first, a `<header>` with the title of your project and a short sentence. then a `<main>` with a `<section>` inside it, and inside the section, a notebook with a heading ("welcome!") and a sentence.
+ 
+**hints:**
+- the main title is an `<h1>`, and the sentence is a `<p>`
+- a `<section>` should have a heading inside it, so use an `<h2>`
+- the notebook is just a box, so use a `<div class="notebook">`. a **class** is a label you can reuse on many elements, and css will find the notebook through it later
+- want a heart like `<3` in your text? the browser thinks `<` starts a tag, so write `&lt;3` instead (`&lt;` means "less than"). you'll also use `&gt;` for `>`
+ 
+<details>
+<summary>this is what i did</summary>
+ 
+```html
+<body>
+    <header>
+        <h1>our desk</h1>
+        <p>i learned html and css and my first project had to be about us!! &lt;33</p>
+    </header>
+ 
+    <main>
+        <section>
+            <div class="notebook">
+                <h2>welcome!</h2>
+                <p>open all drawers for some awesome discovery hehe</p>
+            </div>
+        </section>
+    </main>
+</body>
+```
+ 
+</details>
+
+save your file (`ctrl + s` or `cmd + s`) and open it to see what you built!
+- **easiest way:** find `index.html` in your folder and double-click it to open it in your browser (just refresh the tab whenever you save changes).
+- **in vs code:** click the **extensions** icon on the left sidebar (the four little squares, or press `ctrl + shift + x` / `cmd + shift + x` on mac), search for **live preview** (or **live server**) by microsoft, and click **install**. then right-click `index.html` and choose **show preview** (or **open with live server**) so it updates automatically every time you save.
+
+it will look super plain right now (just black text on a white page) because we haven't written any css yet. that's totally normal! mine looks like this:
+
+![screenshot: plain html preview](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797459187/top_of_the_page_in_body.jpg)
+
+**headings are an outline, not a font size.** use **one** `<h1>` per page (the page title), `<h2>` for its main parts, `<h3>` for parts inside those, and so on. don't skip levels, and don't pick `<h3>` just because it looks smaller. you can change how big something looks with css, but only html can say what it *is*.
+ 
+**break it (optional for better understanding!):** delete the closing `</h1>` and save. everything after it turns into a giant heading, because the browser thinks the heading never ended! put it back. browsers try to guess what you meant when you forget a closing tag, and they don't always guess right.
