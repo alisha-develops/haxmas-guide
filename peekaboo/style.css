@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap');
+
+:root {
+    --font: 'Bitcount Grid Double', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 6px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    background-color: #daa85a;
+    background-image: url("https://www.transparenttextures.com/patterns/clean-textile.png");
+    font-family: var(--font);
+    color: #362307;
+}
+
+header h1,
+header p,
+footer p {
+    margin: 4px 0;
+}
+
+aside {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #fffaf0;
+    border: 3px solid #362307;
+    padding: 12px;
+    text-align: left;
+}
+
+aside h2 {
+    margin: 0;
+}
+
+aside a {
+    display: block;
+    margin-top: 6px;
+    color: #7a4b10;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main {
+    position: relative;
+    width: 460px;
+    height: 260px;
+    margin: 160px auto;
+}
+
+section {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding-top: 24px;
+    background-color: #644413;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    border: 7px solid #362307;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.notebook {
+    width: 170px;
+    height: 205px;
+    margin: 0 auto;
+    padding: 34px 16px 20px 22px;
+    background-color: #fff0c2;
+    background-image: url("https://www.transparenttextures.com/patterns/notebook-dark.png");
+    border-left: 6px solid #976123;
+    color: #362307;
+    transform: rotate(-3deg);
+    box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.notebook h2 {
+    margin: 0 0 12px;
+    font-size: 1.3rem;
+}
+
+.notebook p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 24px;
+}
+
+.drawer {
+    position: absolute;
+    z-index: 1;
+    left: 80px;
+    width: 300px;
+    height: 170px;
+    padding: 10px;
+    background-color: #644413;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    border: 4px solid #362307;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.4s ease;
+}
+
+#top-drawer {
+    top: -24px;
+    padding-top: 30px;
+}
+
+#top-drawer:hover {
+    transform: translateY(-126px);
+}
+
+#bottom-drawer {
+    bottom: -24px;
+    padding-bottom: 34px;
+}
+
+#bottom-drawer:hover {
+    transform: translateY(126px);
+}
+
+article,
+figure {
+    margin: 0;
+    padding: 8px;
+    background: #fffdf8;
+}
+
+article h3,
+article p {
+    margin: 0 0 6px;
+}
+
+ul {
+    margin: 0;
+    padding-left: 20px;
+    text-align: left;
+}
+
+figure img {
+    width: 100%;
+    height: 48px;
+    object-fit: cover;
+    display: block;
+}
+
+figcaption {
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+nav {
+    margin-top: 6px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #fffdf8;
+    color: #362307;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
