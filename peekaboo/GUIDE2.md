@@ -1,13 +1,25 @@
 ## peekaboo desk! build a desk with hidden drawers using only html and css
 
-hi! in this guide, we'll build "our desk" for a loved one! basically a wooden textured desk with a notebook on it, and drawers that peek out from underneath. hover a drawer and it slides open to show you a memory. there's **no javascript** at all, everything is html and css!
+> **level: beginner.** html and css only, **no javascript**, and no experience needed. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md). it's the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
+
+hiii!! welcome to the very fun part of coding: **the web**!! :D
+
+here's why i love it. you write a few lines, hit save, and **boom**, you see it instantly. no waiting, no setup, nothing to install except an editor. you type something, and it's alive. html + css is basically a dress-up game (in my opinion): html is the doll (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). you can't break anything, so just mess around!
+
+when most people think "website", they think portfolios and online shops. i'm not a fan of that. i'd much rather make **adventures in web**: weird, personal things that you can only do on the web. so we're building "our desk" for someone you love! a wooden, textured desk with a notebook on it and drawers that peek out from underneath. hover a drawer and it slides open to show a memory. no javascript, just html and css!
 
 ![full demo](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797456683/peek-a-boo_desk_127.0.0.1_3000_-_haxmas_guide_-_Visual_Studio_Code_2026-12-17_02-17-16_1.gif)
 
-along the way you'll learn the html and css you'll use on every real website like semantic tags (the ones that give your page meaning), selectors, the box model, flexbox, positioning, transforms and transitions. feel free to use this as a learning reference, but don't submit an exact copy. add the other 2 drawers yourself on right and bottom and switch up the theme, colors, content and drawers to make it your own!
+along the way you'll learn the html and css behind every real website (even the portfolios and shops!): semantic tags (the ones that give your page meaning), selectors, the box model, flexbox, positioning, transforms and transitions. feel free to use this as a learning reference, but don't submit an exact copy. add the other 2 drawers (right and bottom) yourself, and switch up the theme, colors and content to make it your own!
 
-### prerequisites
-- a code editor like [vs code](https://code.visualstudio.com)
+> note: this guide takes about 1.5 to 2 hours including the time when you will make it your own. i have divided everything in small steps, so you can see what each line does (and how fun it is) instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+>
+> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/peekaboo/). and if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify/tree/main/peekaboo). try to fix it yourself first, because spotting the difference is half the learning!
+
+### before you start
+
+- **vs code.** a free code editor. [download it](https://code.visualstudio.com) if you don't have it yet.
+- **hackatime**, so your coding time gets tracked. set it up **before** you write any code, following the [hackatime vs code docs](https://hackatime.hackclub.com/docs/editors/vs-code). (already set up? you're good!)
 - any modern browser (chrome, firefox, edge, etc.)
 - a picture for one of your drawers, saved as `us.png` (a drawing, a photo, anything!)
 - a [github](https://github.com) account and [git](https://git-scm.com) installed (we'll save your progress as we go, and put it online at the end)

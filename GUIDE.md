@@ -1,12 +1,14 @@
 ## magnify! an interactive desk with a movable magnifying glass and hidden drawers
 
-hi! in this guide, we'll build an interactive desk using plain html, css, and javascript. you'll create five scattered objects, move a magnifying glass between them with the arrow keys, and reveal hidden drawers by landing on each one.
+> **level: intermediate.** this one uses html, css **and javascript**, and it assumes you know the html and css basics. if that's new to you, start with the [peekaboo desk guide](https://github.com/alisha-develops/magnify/blob/main/peekaboo/GUIDE2.md) first. it's the same idea with no javascript, and takes about 2 hours.
+
+hiii! websites don't have to be portfolios or online shops. they can be a desk with secret drawers, a treasure hunt, a love letter... this guide is part of **adventures in web**: building weird, personal things that only the web can do. we'll build an interactive desk using plain html, css, and javascript for someone you love. you'll create five scattered objects, move a magnifying glass between them with the arrow keys, and reveal hidden drawers by landing on each one.
 
 ![full demo](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797014367/full_demo_for_desk.jpg)
 
 along the way, you'll learn about keyboard events, css positioning, transforms, and transitions. feel free to use this as a learning reference, but don't submit an exact copy. switch up the theme, colors, objects, and interactions to make it your own!
 
-> note: this guide takes about 2 hours, including time to make it your own. we build everything in small steps, a few lines at a time, so you can see what each line does instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> note: this guide takes about 2 hours, including time to make it your own. i have divided this guide in small steps so you can see what each line does instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
 >
 > **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/). and if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify). try to fix it yourself first, because spotting the difference is half the learning!
 
