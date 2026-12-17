@@ -256,8 +256,8 @@ what's new in there:
  
 **break it:** change `us.png` to `us.PNG` (or any wrong name). the picture breaks and your `alt` text shows up instead! file names are **case-sensitive** on most servers (including github pages), so `us.png` and `Us.png` are different files. put it back.
 
-![the page with only html - half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797460340/the_page_with_only_html_-_1.jpg)
-![the page with only html - other half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797460340/the_page_with_only_html_-_2.jpg)
+![the page with only html - first half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797470983/html_structure_-_1st_hald.jpg)
+![the page with only html - other half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797470994/html_structure_2nd_half.jpg)
 
 all of that is **default styling**: every browser comes with a built-in stylesheet that makes headings big and bold, links blue and lists bulleted. in the next stage, we'll override it.
  
@@ -838,3 +838,474 @@ section {
  
 </details>
 
+## stage 3: the drawers (about 25 min)
+ 
+this is the fun part. the trick has three ideas:
+1. the drawers are **absolutely positioned behind the desk**, and only a thin strip peeks out
+2. when you **hover** a drawer, we **move** it with `transform`
+3. a `transition` makes that move smooth instead of a jump
+ 
+### dress the cards first
+ 
+delete the `.drawer { display: none; }` rule from stage 2. the drawers' contents come back as normal boxes under your desk:
+ 
+![the drawers' content, unstyled, under the desk](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471474/the_drawers_content_unstyled_under_the_desk.jpg)
+ 
+let's make them look like paper cards. add this:
+ 
+```css
+article,
+figure {
+    margin: 0;
+    padding: 8px;
+    background: #fffdf8;
+    font-size: 0.9rem;
+}
+ 
+article h2,
+article p {
+    margin: 0 0 6px;
+}
+ 
+article h2 {
+    font-size: 1.1rem;
+}
+ 
+ul {
+    margin: 0;
+    padding-left: 20px;
+    text-align: left;
+}
+ 
+figure img {
+    width: 100%;
+    height: 95px;
+    object-fit: cover;
+    display: block;
+}
+ 
+figcaption {
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+ 
+.song {
+    margin: 8px 0 0;
+}
+ 
+.song a {
+    display: inline-block;
+    padding: 4px 6px;
+    background: #fffdf8;
+    color: #362307;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+```
+ 
+most of it is things you already know. the new ones:
+- `ul` needs `text-align: left` because the page's centered text is **inherited**, and `padding-left` leaves room for the bullets
+- the picture is stretched to fit the card (`width: 100%`, `height: 95px`). `object-fit: cover` crops it instead of squashing it. `display: block` removes the tiny gap that pictures leave under them, because they're `inline` by default, like a letter sitting on a line of text
+- the song link is an `<a>` (an `inline` element) turned into a button with `display: inline-block`, so it can have padding but stays as wide as its text
+ 
+**break it:** delete `object-fit: cover;` and look at the picture. it's squashed to fit the box exactly. with `cover`, it's cropped instead, and keeps its shape. put it back.
+ 
+![the styled cards](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471722/the_styled_cards.jpg)
+ 
+### the drawer boxes
+ 
+**step 1: a box that leaves the flow.**
+ 
+```css
+.drawer {
+    position: absolute;
+    z-index: 1;
+    padding: 10px;
+    background-color: #4a320d;
+    border: 4px solid #362307;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+}
+```
+ 
+the cards are now wrapped in a dark wood box. `position: absolute` took the drawers **out of the normal flow**: they don't push anything anymore, and since we didn't say `top` or `left`, they both stay where they would have been, right under the desk, **on top of each other**. they also shrink to fit their content. `z-index: 1` is lower than the desk's `2`, so the desk will always be in front.
+ 
+![the two drawers piled up under the desk](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471905/the_two_drawers_piled_up_under_the_desk.jpg)
+ 
+**step 2: put the top drawer in place.** `top`, `left`, `right` and `bottom` for an absolute box are measured from its nearest positioned ancestor, which is `<main>`. (that's why we gave it `position: relative`!)
+ 
+```css
+#top-drawer {
+    top: -24px;
+    left: 80px;
+    width: 300px;
+    height: 185px;
+    padding-top: 30px;
+}
+```
+ 
+a thin brown strip peeks out above the top edge of the desk. `top: -24px` means "`24px` **above** the top of `<main>`". the rest of the drawer is hidden because the desk is `z-index: 2` and the drawer is `1`: the desk is in front!
+ 
+**try it:** change `.drawer`'s `z-index` from `1` to `3`. the drawer jumps in front of the desk. change it back to `1`.
+ 
+**break it (the layering lesson):** in your html, move the **whole** top drawer `<div>` *inside* the `<section>`, right after the notebook. the drawer is now sitting on top of the desk, no matter what `z-index` you give it! a child is always drawn on top of its parent's background. that's why the drawers are **next to** the desk in the html and not inside it. move it back out.
+ 
+**step 3: make it slide.**
+ 
+```css
+#top-drawer:hover {
+    transform: translateY(-135px);
+}
+```
+ 
+hover over the **strip** (it's the only part of the drawer you can see, so it's the only part the mouse can touch) and the drawer jumps up out of the desk. `transform: translateY(-135px)` moves a box up (negative) or down (positive) without changing the layout around it. `translateX` does the same sideways. and since hover is about the drawer's own box, which moves with it, the drawer stays open until your mouse leaves it.
+ 
+**step 4: make it smooth.** a jump is boring. add this rule:
+ 
+```css
+.drawer {
+    transition: transform 0.4s ease;
+}
+```
+ 
+hover again and the drawer glides, both ways. `transition: transform 0.4s ease` means "whenever `transform` changes, take `0.4` seconds, starting and finishing slowly (`ease`)". try `linear` or `ease-in` too!
+ 
+**break it:** cut the `transition` line out of `.drawer` and put it inside `#top-drawer:hover` instead. the drawer slides **open** smoothly, but snaps **shut**! the browser uses the transition of the state it's **going to**: when you leave, it's going back to the plain rule, and that rule has no transition. that's why we put it on `.drawer`. put it back.
+ 
+**task 8:** now make the left drawer yourself, as a mirror image of the top one.
+ 
+**hints:**
+- it should peek out `24px` on the **left**. so, instead of `top: -24px`, think `left: -24px;`. give it `top: 25px;`, `width: 220px;` and `height: 210px;`
+- it slides **left**, so the hover uses `translateX(-165px)`
+- `padding-left: 30px;` leaves a strip of wood on the outside edge, and `padding-right: 32px;` makes room for the part of the drawer that stays hidden under the desk, so the card is always in the part you can see
+ 
+<details>
+<summary>this is what i did</summary>
+ 
+```css
+#left-drawer {
+    top: 25px;
+    left: -24px;
+    width: 220px;
+    height: 210px;
+    padding-left: 30px;
+    padding-right: 32px;
+}
+ 
+#left-drawer:hover {
+    transform: translateX(-165px);
+}
+```
+ 
+</details>
+ 
+**you should see:** both drawers slide out from under the desk when you hover their strips.
+ 
+![the top drawer open](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797472087/top_drawer_opened.jpg)
+ 
+![the left drawer open](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797472083/left_drawer_opened.jpg)
+ 
+<details>
+<summary>check your whole css so far</summary>
+ 
+```css
+@import url('https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap');
+ 
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    padding: 6px 20px 6px 170px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #daa85a;
+    color: #362307;
+    font-family: 'Goudy Bookletter 1911', serif;
+    text-align: center;
+}
+ 
+header h1,
+header p,
+footer p {
+    margin: 4px 0;
+}
+ 
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 100vh;
+    background: #362307;
+    color: #eedbb8;
+    border-right: 4px solid #eedbb8;
+    padding: 24px 14px;
+    text-align: left;
+}
+ 
+aside h2 {
+    margin: 0 0 12px;
+}
+ 
+aside a {
+    display: block;
+    margin-top: 6px;
+    padding: 6px 8px;
+    color: #eedbb8;
+    font-weight: bold;
+    text-decoration: none;
+}
+ 
+aside a:hover {
+    background: #eedbb8;
+    color: #362307;
+}
+ 
+main {
+    position: relative;
+    width: 460px;
+    height: 260px;
+    margin: 170px auto;
+}
+ 
+section {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding-top: 24px;
+    background-color: #644413;
+    border: 7px solid #362307;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+ 
+.notebook {
+    width: 170px;
+    height: 205px;
+    margin: 0 auto;
+    padding: 34px 16px 20px 22px;
+    background-color: #fff0c2;
+    border-left: 6px solid #976123;
+    transform: rotate(-3deg);
+    box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+ 
+.notebook h2 {
+    margin: 0 0 12px;
+    font-size: 1.3rem;
+}
+ 
+.notebook p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 24px;
+}
+ 
+.drawer {
+    position: absolute;
+    z-index: 1;
+    padding: 10px;
+    background-color: #4a320d;
+    border: 4px solid #362307;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.4s ease;
+}
+ 
+#top-drawer {
+    top: -24px;
+    left: 80px;
+    width: 300px;
+    height: 185px;
+    padding-top: 30px;
+}
+ 
+#top-drawer:hover {
+    transform: translateY(-135px);
+}
+ 
+#left-drawer {
+    top: 25px;
+    left: -24px;
+    width: 220px;
+    height: 210px;
+    padding-left: 30px;
+    padding-right: 32px;
+}
+ 
+#left-drawer:hover {
+    transform: translateX(-165px);
+}
+ 
+article,
+figure {
+    margin: 0;
+    padding: 8px;
+    background: #fffdf8;
+    font-size: 0.9rem;
+}
+ 
+article h2,
+article p {
+    margin: 0 0 6px;
+}
+ 
+article h2 {
+    font-size: 1.1rem;
+}
+ 
+ul {
+    margin: 0;
+    padding-left: 20px;
+    text-align: left;
+}
+ 
+figure img {
+    width: 100%;
+    height: 95px;
+    object-fit: cover;
+    display: block;
+}
+ 
+figcaption {
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+ 
+.song {
+    margin: 8px 0 0;
+}
+ 
+.song a {
+    display: inline-block;
+    padding: 4px 6px;
+    background: #fffdf8;
+    color: #362307;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+```
+ 
+</details>
+ 
+**save point 2: the drawers slide!** type a message like `style the desk and add the hover drawers`, click **commit**, then **sync changes**.
+
+## stage 4: make it yours and put it online 
+ 
+the mechanic works. now it's your desk!
+ 
+> before you style anything, pick a theme for your desk (cozy wood study, pastel stationery, retro computer, picnic blanket, starry night...) and 2-3 colors to match!
+ 
+### your own content 
+ 
+the html is yours to change: swap the text, add more `<li>` items to the list, change the picture, add a link. a few ideas for what could go in a drawer:
+ 
+| what to put | which tag |
+| :--- | :--- |
+| a list of things you love about them | `<ul>` with `<li>` items |
+| a photo | `<img>` inside a `<figure>` with a `<figcaption>` |
+| a favorite quote | `<blockquote>` |
+| a date that matters | `<time datetime="2026-12-25">december 25</time>` |
+| a song, a video or a map | the `<iframe>` code from spotify, youtube or google maps (share → embed) |
+ 
+> some websites refuse to be shown inside an `<iframe>`. if yours stays blank, try a different link or use a link instead.
+ 
+### a drawer of your own 
+ 
+**task 9:** add a third drawer that slides out of the **right** side of the desk, with something of your own inside.
+ 
+**hints:**
+- html: copy a whole `<div class="drawer" id="...">` block, change the `id` (like `right-drawer`) and the content. you can duplicate lines in vs code with `shift + alt + down` (`shift + option + down` on mac)
+- css: it's the left drawer in a mirror: `left` becomes `right`, and the hover uses a **positive** `translateX`
+- a **bottom** drawer works the same way, with `bottom` and `translateY`
+- the `id` in your css has to match the `id` in your html
+ 
+### put it online (about 5 min)
+ 
+your project is already on github, so this is just a switch. first, save your latest changes: type a message like `make it mine`, click **commit**, then **sync changes**. then:
+ 
+1. in your repository on github, go to **settings** → **pages**
+ 
+![going to settings](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339204/going_to_settings.jpg)
+ 
+2. under **source** choose **deploy from a branch**, pick **main** and **/ (root)**, then **save**
+ 
+![the pages settings with main and root selected](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339204/going_to_pages.jpg)
+ 
+3. wait a minute or two and refresh. your link appears at the top: `https://your-username.github.io/your-repository/`
+ 
+![the pages link at the top of the settings page](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/HOSTED.jpg)
+ 
+**404, or pictures missing?** check that `index.html` is at the top of the repository, and that file names match your code exactly, including capital letters (`Us.png` and `us.png` are different on github).
+ 
+## bonus: more challenges (optional)
+ 
+done early, or want to keep going? pick any of these. each has a goal and a hint, so try it first!
+ 
+**challenge 1: a second page.** your sidebar already links to `desk2.html`, but it doesn't exist yet, so that link says "404". make a second desk with different drawers!
+ 
+hints:
+- copy `index.html` to a new file called `desk2.html`, in the same folder
+- change the content, and keep the same `<link rel="stylesheet" href="style.css">` so it looks the same
+- link both pages to each other in the sidebar
+- extra: give the link for the page you're on a `class="current"` and style it differently (like `aside a:hover` does)
+ 
+**challenge 2: keyboard friendly.** hover doesn't exist for people using the keyboard, so right now they can't open your drawers. let's fix that.
+ 
+hints:
+- elements need to be **focusable** to be reached with the `tab` key. links already are. for a drawer `<div>`, add the attribute `tabindex="0"` to it in your html
+- press `tab` and look. you get a focus outline, but the drawer doesn't open yet
+- `:focus-within` is a pseudo-class that matches an element when it, or anything **inside** it, has focus. write `#top-drawer:hover, #top-drawer:focus-within { ... }` (commas again!) to open it either way
+ 
+**challenge 3 (harder): small screens.** resize your browser. when the window gets narrower than about `1000px`, the left drawer slides under your sidebar!
+ 
+hints:
+- a **media query** applies css only when a condition is true. this is the syntax that's hard to guess:
+ 
+  ```css
+  @media (max-width: 1000px) {
+      aside {
+          display: none;
+      }
+  }
+  ```
+ 
+  everything inside the `{ }` only applies to windows `1000px` wide or less
+- if you hide the sidebar, the body's `padding-left: 170px` leaves an empty gap, so change it inside the media query too
+- then test at phone width. a `460px` desk with a drawer sliding `165px` out to the side doesn't fit on a phone, and the left drawer ends up off-screen. what could you change? (could the drawers slide up and down only? could the desk shrink?)
+- you can test without resizing your window: in devtools, press `Ctrl + Shift + M` to toggle the device toolbar, and pick a phone
+ 
+**more ideas, hints only:**
+- **polaroid.** make the picture in your drawer look like a polaroid: a white frame that's thicker at the bottom (`padding`), a small tilt (`transform: rotate(...)`), and a shadow
+- **brass drawer pulls.** a little handle on each drawer's strip. add a `<div class="pull"></div>` inside a drawer, and use `::before` and `::after` (pseudo-elements: two free extra boxes per element, created in css with `content: "";`) for the little posts
+- **link glow.** make the song button grow or change color on hover
+- **a favicon.** the tiny icon in the browser tab: `<link rel="icon" href="icon.png">` in your `<head>`
+ 
+## if something breaks
+ 
+| problem | what to check |
+| :--- | :--- |
+| the css does nothing at all | is `<link rel="stylesheet" href="style.css">` inside `<head>`, and is the file name spelled exactly the same? also look for a missing `;` or `}` |
+| the drawers show on top of the desk | the drawer `<div>`s must be **next to** `<section>` inside `<main>`, not inside it. and the `section` needs `position: relative` and a higher `z-index` than `.drawer` |
+| the desk isn't centered | `margin: 170px auto` only works if `main` has a `width`. check the `body` flex properties too |
+| hover does nothing | the selector must be `#top-drawer:hover` (no spaces!), and you have to hover the **strip** that peeks out |
+| the drawer jumps instead of sliding | the `transition` has to be on `.drawer`, not only inside the `:hover` rule |
+| the picture is broken | check the file name and its capital letters (`us.png` and `Us.png` are different files on github pages) and the folder in `src` |
+| the custom font won't load | the `@import` must be the **first** line of your css, and the font name in `font-family` has to be spelled exactly |
+| a texture doesn't show | check the path (`images/dark-wood.png`) and the capitals. you can still see your `background-color` if it fails |
+ 
+> **tip:** if something changes and you don't know why, open devtools (`F12`), click the element and read the **styles** panel. it lists every rule that applies, in order, with the ones that lost crossed out.
+ 
+### that's a wrap!
+ 
+you just built a whole page with plain html and css, and put it online!
+ 
+now goo and give it to someone. the best part of this project is the person opening the first drawer :D
+ 
+**share it!** when you're done, send it in channel #advent on slack and i'd love to see what you made!!
+ 
