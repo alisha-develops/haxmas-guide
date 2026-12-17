@@ -1,6 +1,6 @@
 ## peekaboo desk! build a desk with hidden drawers using only html and css
 
-> **level: beginner.** html and css only, **no javascript**, and no experience needed. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md). it's the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
+> **level: beginner.** html and css only, **no javascript**, and no experience needed as this is for absolute beginners. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md). it's the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
 
 hiii!! welcome to the very fun part of coding: **the web**!! :D
 
@@ -27,8 +27,6 @@ along the way you'll learn the html and css behind every real website (even the 
 ## stage 1: html (about 20 min)
  
 html is the **structure and meaning** of a page and adds stuff like a heading, a list, navigation bar, photos and basically everything you need in your project. css (stages 2 and 3) is how it *looks*. in this stage your page will look plain and a bit ugly, and that's the point! a page with good html still makes sense with no styling at all.
- 
-> **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
 
 ### tags, elements and attributes
  
@@ -48,8 +46,17 @@ two more things you'll see all the time:
 - elements go **inside** other elements, like boxes inside boxes. this is called **nesting**, and you must close the inner one first. we indent every child by 4 spaces so we can see who lives inside who.
  
 ### set up your folder
+
+1. make a new empty folder anywhere on your computer (like on your desktop) and name it `peekaboo-desk` (or whatever you want).
+2. open vs code, click **file → open folder**, and pick that folder.
+
+![opening folder](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797546969/opening_folder.jpg)
+
+the red arrow points to **new file** and the green arrow points to **new folder**. we only need files for this project, so click the **new file** button (red arrow)!
+
+![creating file](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797547362/reating_file_traced.jpg)
  
-create a folder with `index.html`, `style.css` and your picture `us.png`, so it looks like this:
+3. now create `index.html` and `style.css`, one by one and then drag your picture `us.png` into the folder so it looks like this:
  
 ![folder setup](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797457399/peekaboo_folder.jpg)
 
@@ -97,6 +104,10 @@ we'll make the first commit at the end of this stage!
 ```
  
 </details>
+ 
+> **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
+
+![installing live preview extension](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797516988/index.html_-_haxmas_guide_-_Visual_Studio_Code_2026-12-17_19-12-13.gif)
 
 you didn't write most of that, so here's what it does:
  
@@ -161,7 +172,7 @@ here are the semantic tags we'll use today:
  
 now let's write the `<body>`. you'll write the header, the desk and one drawer yourself, then i'll give you the rest, since it's the same ideas again.
  
-task 3: write the top of the page and the desk. first, a `<header>` with the title of your project and a short sentence. then a `<main>` with a `<section>` inside it (the section is the wooden top of the desk). inside the section, put a notebook with a heading ("welcome!") and a sentence.
+**task 3:** write the top of the page and the desk. first, a `<header>` with the title of your project and a short sentence. then a `<main>` with a `<section>` inside it (the section is the wooden top of the desk). inside the section, put a notebook with a heading ("welcome!") and a sentence.
  
 **hints:**
 - the main title is an `<h1>`, and the sentence is a `<p>`
@@ -194,7 +205,7 @@ task 3: write the top of the page and the desk. first, a `<header>` with the tit
 
 save your file (`ctrl + s` or `cmd + s`) and open it to see what you built!
 - **easiest way:** find `index.html` in your folder and double-click it to open it in your browser (just refresh the tab whenever you save changes).
-- **in vs code:** click the **extensions** icon on the left sidebar (the four little squares, or press `ctrl + shift + x` / `cmd + shift + x` on mac), search for **live preview** by microsoft, and click **install**. then right-click `index.html` and choose **show preview** (or **open with live server**) so it updates automatically every time you save.
+- **in vs code:** if you installed **live preview** (see the tip at the start of this stage), right-click `index.html` and choose **show preview**. it updates automatically every time you save.
 
 it will look super plain right now (just black text on a white page) because we haven't written any css yet. that's totally normal! mine looks like this:
 
@@ -264,7 +275,7 @@ now the rest of the page. it's the same ideas, so here's the code to add. put th
  
 what's new in there:
 - **`alt` is not optional.** it's what a screen reader reads out, and what shows up if the picture can't load. describe what the picture *is*.
-- **paths are relative.** `src="us.png"` means "a file called `us.png` in the same folder as this page". if it lived in a folder called `images`, it'd be `src="images/us.png"`. and `href="desk2.html"` is a link to another page in your project (that you'll build yourself after learning from this guide!).
+- **paths are relative.** `src="us.png"` means "a file called `us.png` in the same folder as this page". if it lived in a folder called `images`, it'd be `src="images/us.png"`. and `href="desk2.html"` is a link to another page in your project.
 - `target="_blank"` opens a link in a new tab, and `rel="noopener"` is a safety setting that goes with it.
 - `<aside>` with a `<nav>` inside: the sidebar is side content, and the links are navigation. (`desk2.html` doesn't exist yet. you can make it in the bonus challenges!)
  
@@ -272,6 +283,8 @@ what's new in there:
 
 ![the page with only html - first half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797470983/html_structure_-_1st_hald.jpg)
 ![the page with only html - other half](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797470994/html_structure_2nd_half.jpg)
+
+save and look at your page. it's plain: the drawers' text is just sitting under the notebook, there's probably a huge picture, and the links are blue and underlined. that's totally normal!
 
 all of that is **default styling**: every browser comes with a built-in stylesheet that makes headings big and bold, links blue and lists bulleted. in the next stage, we'll override it.
  
@@ -334,13 +347,13 @@ all of that is **default styling**: every browser comes with a built-in styleshe
 **save point 1(commit to github!): your page is built! save it.**
  
 1. in **source control**, type a message in the box, like `add the html for the desk page` (ignore the message in my ss)
-2. click **publish branch**, choose **public**, and sign in to github in the browser window that pops up
-
-![the publish branch button and the public or private choice](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338495/add_html_and_css_for_the_desk_drawers_and_glass.jpg)
- 
-3. click **commit** (if it asks about staging changes, click **yes** or **always**)
+2. click **commit** (if it asks about staging changes, click **yes** or **always**)
 
 ![commit](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338496/typing_a_commit_message_and_clicking_commit.jpg)
+ 
+3. click **publish branch**, choose **public**, and sign in to github in the browser window that pops up
+
+![the publish branch button and the public or private choice](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338495/add_html_and_css_for_the_desk_drawers_and_glass.jpg)
  
 a commit message says **what changed**, so future-you can read it.
  
@@ -1029,10 +1042,10 @@ two things worth noticing:
 <details>
 <summary>this is what i did</summary>
 
+add this line to your existing `.drawer` rule:
+
 ```css
-.drawer {
     transition: transform 0.4s ease;
-}
 ```
 
 </details>
@@ -1265,7 +1278,7 @@ figcaption {
  
 **save point 2: the drawers slide!** type a message like `style the desk and add the hover drawers`, click **commit**, then **sync changes**.
 
-## stage 4: make it yours and put it online 
+## stage 4: make it yours and put it online (about 20 min)
  
 the mechanic works. now it's your desk!
  
@@ -1287,12 +1300,12 @@ the html is yours to change: swap the text, add more `<li>` items to the list, c
  
 ### a drawer of your own 
  
-**task 13:** add a third drawer that slides out of the **right** side of the desk, with something of your own inside.
+**task 13:** add a drawer on the **right** side and one on the **bottom** of the desk, with something of your own inside each.
  
 **hints:**
-- html: copy a whole `<div class="drawer" id="...">` block, change the `id` (like `right-drawer`) and the content. you can duplicate lines in vs code with `shift + alt + down` (`shift + option + down` on mac)
-- css: it's the left drawer in a mirror: `left` becomes `right`, and the hover uses a **positive** `translateX`
-- a **bottom** drawer works the same way, with `bottom` and `translateY`
+- html: copy a whole `<div class="drawer" id="...">` block for each one, and change the `id` (like `right-drawer` and `bottom-drawer`) and the content. you can duplicate lines in vs code with `shift + alt + down` (`shift + option + down` on mac)
+- css, the right drawer: it's the left drawer in a mirror. `left` becomes `right`, and the hover uses a **positive** `translateX`
+- css, the bottom drawer: it's the top drawer flipped. `top` becomes `bottom`, and the hover uses a **positive** `translateY`
 - the `id` in your css has to match the `id` in your html
  
 ### put it online (about 5 min)
@@ -1367,7 +1380,7 @@ hints:
 | the drawer jumps instead of sliding | the `transition` has to be on `.drawer`, not only inside the `:hover` rule |
 | the picture is broken | check the file name and its capital letters (`us.png` and `Us.png` are different files on github pages) and the folder in `src` |
 | the custom font won't load | the `@import` must be the **first** line of your css, and the font name in `font-family` has to be spelled exactly |
-| a texture doesn't show | check the path (`images/dark-wood.png`) and the capitals. you can still see your `background-color` if it fails |
+| a texture doesn't show | the texture comes from a link, so check the url, or whether that site is down. you can still see your `background-color` if it fails |
  
 > **tip:** if something changes and you don't know why, open devtools (`F12`), click the element and read the **styles** panel. it lists every rule that applies, in order, with the ones that lost crossed out.
  
@@ -1375,7 +1388,6 @@ hints:
  
 you just built a whole page with plain html and css, and put it online!
  
-now goo and give it to someone. the best part of this project is the person opening the first drawer :D
+now go and give it to someone. the best part of this project is the person opening the first drawer :D
  
 **share it!** when you're done, send it in channel #advent on slack and i'd love to see what you made!!
- 
