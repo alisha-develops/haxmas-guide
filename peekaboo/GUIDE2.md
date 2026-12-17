@@ -161,7 +161,7 @@ here are the semantic tags we'll use today:
  
 now let's write the `<body>`. you'll write the header, the desk and one drawer yourself, then i'll give you the rest, since it's the same ideas again.
  
-**task 3:** write the top of the page and the desk inside your `<body>`. first, a `<header>` with the title of your project and a short sentence. then a `<main>` with a `<section>` inside it, and inside the section, a notebook with a heading ("welcome!") and a sentence.
+task 3: write the top of the page and the desk. first, a <header> with the title of your project and a short sentence. then a <main> with a <section> inside it (the section is the wooden top of the desk). inside the section, put a notebook with a heading ("welcome!") and a sentence.
  
 **hints:**
 - the main title is an `<h1>`, and the sentence is a `<p>`
@@ -204,7 +204,7 @@ it will look super plain right now (just black text on a white page) because we 
  
 **break it (optional for better understanding!):** delete the closing `</h1>` and save. everything after it turns into a giant heading, because the browser thinks the heading never ended! put it back. browsers try to guess what you meant when you forget a closing tag, and they don't always guess right.
 
-**task 4:** write the first drawer as a **sibling** of the `<section>` (inside `<main>`, but *after* the closing `</section>`). inside, put a note with a heading, a sentence, and a **list** of memories.
+**task 4:** write the first drawer next to the <section> (a sibling) (inside `<main>`, but *after* the closing `</section>`). inside, put a note with a heading, a sentence, and a **list** of memories.
  
 **hints:**
 - the drawer is a `<div class="drawer" id="top-drawer">`. a class can be shared by many elements (like `drawer`), while an **id** is a unique name for exactly one element. css selects classes with `.` and ids with `#`
@@ -230,7 +230,9 @@ it will look super plain right now (just black text on a white page) because we 
  
 </details>
 
-(why are the drawers next to the desk and not inside it? you'll find out the hard way in stage 3!)
+save and look: your drawer's text is just sitting under the notebook as plain text. that's expected, because it has no styling yet! in stage 3 it becomes a drawer.
+
+why is the drawer next to the desk (the <section>) and not inside it? because later it has to hide behind the desk, and an element inside a box can never go behind that box. you'll see this happen in stage 3!
  
 now the rest of the page. it's the same ideas, so here's the code to add. put the second drawer under the first one (inside `<main>`), the sidebar right after `</header>`, and the footer after `</main>`:
  
@@ -821,6 +823,7 @@ section {
     height: 100%;
     padding-top: 24px;
     background-color: #644413;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
     border: 7px solid #362307;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
@@ -851,20 +854,20 @@ section {
 </details>
 
 ## stage 3: the drawers (about 25 min)
- 
-this is the fun part. the trick has three ideas:
-1. the drawers are **absolutely positioned behind the desk**, and only a thin strip peeks out
+
+this is the fun part, and this time **you** do the thinking! for each step, i'll give you a goal and hints. try it first, then open "this is what i did" to compare. the trick has three ideas:
+1. the drawers sit **behind the desk**, and only a thin strip peeks out
 2. when you **hover** a drawer, we **move** it with `transform`
 3. a `transition` makes that move smooth instead of a jump
- 
-### dress the cards first
- 
+
+### dress the cards first (about 5 min)
+
 delete the `.drawer { display: none; }` rule from stage 2. the drawers' contents come back as normal boxes under your desk:
- 
+
 ![the drawers' content, unstyled, under the desk](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471474/the_drawers_content_unstyled_under_the_desk.jpg)
- 
-let's make them look like paper cards. add this:
- 
+
+this is the only "paste it" part of this stage, because it's all stuff you already know from stage 2. paste this to turn them into paper cards:
+
 ```css
 article,
 figure {
@@ -873,38 +876,38 @@ figure {
     background: #fffdf8;
     font-size: 0.9rem;
 }
- 
+
 article h2,
 article p {
     margin: 0 0 6px;
 }
- 
+
 article h2 {
     font-size: 1.1rem;
 }
- 
+
 ul {
     margin: 0;
     padding-left: 20px;
     text-align: left;
 }
- 
+
 figure img {
     width: 100%;
     height: 95px;
     object-fit: cover;
     display: block;
 }
- 
+
 figcaption {
     font-size: 0.8rem;
     margin-top: 4px;
 }
- 
+
 .song {
     margin: 8px 0 0;
 }
- 
+
 .song a {
     display: inline-block;
     padding: 4px 6px;
@@ -915,20 +918,31 @@ figcaption {
     font-size: 0.8rem;
 }
 ```
- 
-most of it is things you already know. the new ones:
-- `ul` needs `text-align: left` because the page's centered text is **inherited**, and `padding-left` leaves room for the bullets
-- the picture is stretched to fit the card (`width: 100%`, `height: 95px`). `object-fit: cover` crops it instead of squashing it. `display: block` removes the tiny gap that pictures leave under them, because they're `inline` by default, like a letter sitting on a line of text
-- the song link is an `<a>` (an `inline` element) turned into a button with `display: inline-block`, so it can have padding but stays as wide as its text
- 
-**break it:** delete `object-fit: cover;` and look at the picture. it's squashed to fit the box exactly. with `cover`, it's cropped instead, and keeps its shape. put it back.
- 
+
+only three things are new:
+- the picture is stretched to fit the card (`width: 100%`, `height: 95px`), and `object-fit: cover` **crops** it instead of squashing it
+- `display: block` on the picture removes the tiny gap pictures leave under them (they're `inline` by default, like a letter sitting on a line of text)
+- the song link is an `<a>` (an `inline` element) turned into a button with `display: inline-block`
+
+**break it:** delete `object-fit: cover;` and look at the picture. it's squashed to fit the box exactly. put it back.
+
 ![the styled cards](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471722/the_styled_cards.jpg)
- 
-### the drawer boxes
- 
-**step 1: a box that leaves the flow.**
- 
+
+### hide them behind the desk (about 5 min)
+
+**task 8:** the cards are still sitting in a normal stack under the desk. turn each drawer into a dark wooden box that **leaves the stack** and sits **behind the desk**.
+
+**before you try it, predict:** if you take the drawers out of the stack and don't tell them where to go, where will they end up?
+
+**hints:**
+- to look like wood: a dark `background-color`, a `border` (the desk uses `7px solid #362307`, a thinner one looks nice here), and an `inset` shadow, like the notebook's, to make the inside look hollow
+- to leave the stack: `position: absolute;` (you've seen what this does in stage 2!)
+- to sit behind the desk: the desk has `z-index: 2`, so the drawer needs a **lower** number
+- add some `padding`, so the card doesn't touch the wood
+
+<details>
+<summary>this is what i did</summary>
+
 ```css
 .drawer {
     position: absolute;
@@ -939,13 +953,27 @@ most of it is things you already know. the new ones:
     box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
 }
 ```
- 
-the cards are now wrapped in a dark wood box. `position: absolute` took the drawers **out of the normal flow**: they don't push anything anymore, and since we didn't say `top` or `left`, they both stay where they would have been, right under the desk, **on top of each other**. they also shrink to fit their content. `z-index: 1` is lower than the desk's `2`, so the desk will always be in front.
- 
+
+</details>
+
+so where did they end up? since we didn't give a `top` or a `left`, each drawer stays where it **would have been** in the stack, which is right under the desk, and they're **on top of each other**, because absolute boxes ignore each other. they also shrink to fit their content.
+
 ![the two drawers piled up under the desk](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471905/the_two_drawers_piled_up_under_the_desk.jpg)
- 
-**step 2: put the top drawer in place.** `top`, `left`, `right` and `bottom` for an absolute box are measured from its nearest positioned ancestor, which is `<main>`. (that's why we gave it `position: relative`!)
- 
+
+**try it:** change the drawer's `z-index` from `1` to `3`. it jumps in front of the desk! change it back to `1`.
+
+### let the top drawer peek out (about 5 min)
+
+**task 9:** put the top drawer in place: `300px` wide and `185px` tall, `80px` from the left edge of the desk frame, and so high that only a thin `24px` strip sticks out **above** the desk.
+
+**hints:**
+- an `absolute` box is measured from its nearest **positioned** parent. which element did we give `position: relative` for exactly this reason?
+- `left: 80px;` pushes it right. now think about `top`: what number moves a box **above** the edge it's measured from?
+- add `padding-top: 30px;` so the card starts a bit lower, leaving wood visible in the strip
+
+<details>
+<summary>this is what i did</summary>
+
 ```css
 #top-drawer {
     top: -24px;
@@ -955,45 +983,74 @@ the cards are now wrapped in a dark wood box. `position: absolute` took the draw
     padding-top: 30px;
 }
 ```
- 
-a thin brown strip peeks out above the top edge of the desk. `top: -24px` means "`24px` **above** the top of `<main>`". the rest of the drawer is hidden because the desk is `z-index: 2` and the drawer is `1`: the desk is in front!
- 
-**try it:** change `.drawer`'s `z-index` from `1` to `3`. the drawer jumps in front of the desk. change it back to `1`.
- 
+
+</details>
+
+`top: -24px` means "`24px` **above** the top of `<main>`". so why can you only see a strip? because the desk is `z-index: 2` and the drawer is `1`: the desk is in front, and hides the rest!
+
+![the top drawer peeking out above the desk](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797511419/the_top_drawer_peeking_out_above_the_desk.jpg)
+
 **break it (the layering lesson):** in your html, move the **whole** top drawer `<div>` *inside* the `<section>`, right after the notebook. the drawer is now sitting on top of the desk, no matter what `z-index` you give it! a child is always drawn on top of its parent's background. that's why the drawers are **next to** the desk in the html and not inside it. move it back out.
- 
-**step 3: make it slide.**
- 
+
+### slide it open (about 4 min)
+
+**task 10:** when the mouse is on the drawer's strip, the drawer should move up, so the whole card is visible.
+
+**hints:**
+- a state like "the mouse is on it" is a **pseudo-class**, and you've used it in the sidebar
+- `transform: translateY(...)` moves a box up or down without changing the layout around it. which sign moves it **up**: positive or negative?
+- not sure how far? try `-50px`, then `-100px`, and keep going until the whole card is visible and you can still see a bit of wood at the bottom
+
+<details>
+<summary>this is what i did</summary>
+
 ```css
 #top-drawer:hover {
     transform: translateY(-135px);
 }
 ```
- 
-hover over the **strip** (it's the only part of the drawer you can see, so it's the only part the mouse can touch) and the drawer jumps up out of the desk. `transform: translateY(-135px)` moves a box up (negative) or down (positive) without changing the layout around it. `translateX` does the same sideways. and since hover is about the drawer's own box, which moves with it, the drawer stays open until your mouse leaves it.
- 
-**step 4: make it smooth.** a jump is boring. add this rule:
- 
+
+</details>
+
+why `135`? the drawer is `185px` tall and `24px` is already out. moving it `135px` up puts `159px` of it above the desk, and the last `26px` stays tucked under the desk, like a real drawer that isn't pulled out all the way.
+
+two things worth noticing:
+- you can only hover the **strip**, because it's the only part of the drawer you can see (the desk covers the rest)
+- once it's open, it stays open while your mouse is on it, because hover is about the drawer's own box, and the box moved with it. move the mouse away and it closes
+
+### make it glide (about 3 min)
+
+**task 11:** the drawer jumps. make it slide smoothly, in both directions.
+
+**hints:**
+- the property is `transition`, with three values: **what** to animate (`transform`), **how long** (like `0.4s`), and the **speed curve** (`ease`, `linear`, `ease-in`...)
+- **predict:** should it go inside `#top-drawer:hover` or in the plain drawer rule? try one, then the other!
+
+<details>
+<summary>this is what i did</summary>
+
 ```css
 .drawer {
     transition: transform 0.4s ease;
 }
 ```
- 
-hover again and the drawer glides, both ways. `transition: transform 0.4s ease` means "whenever `transform` changes, take `0.4` seconds, starting and finishing slowly (`ease`)". try `linear` or `ease-in` too!
- 
-**break it:** cut the `transition` line out of `.drawer` and put it inside `#top-drawer:hover` instead. the drawer slides **open** smoothly, but snaps **shut**! the browser uses the transition of the state it's **going to**: when you leave, it's going back to the plain rule, and that rule has no transition. that's why we put it on `.drawer`. put it back.
- 
-**task 8:** now make the left drawer yourself, as a mirror image of the top one.
- 
+
+</details>
+
+if you put it inside `#top-drawer:hover`, the drawer slides **open** smoothly, but snaps **shut**! the browser uses the transition of the state it's **going to**: when you leave, it's going back to the plain rule, and that rule has no transition. putting it on `.drawer` gives you both directions, and every drawer gets it for free.
+
+### the left drawer (about 8 min)
+
+**task 12:** now make the left drawer yourself, as a mirror image of the top one: the same wood box and `transition` already apply to it, so you only need its position, its size, and its hover.
+
 **hints:**
 - it should peek out `24px` on the **left**. so, instead of `top: -24px`, think `left: -24px;`. give it `top: 25px;`, `width: 220px;` and `height: 210px;`
 - it slides **left**, so the hover uses `translateX(-165px)`
 - `padding-left: 30px;` leaves a strip of wood on the outside edge, and `padding-right: 32px;` makes room for the part of the drawer that stays hidden under the desk, so the card is always in the part you can see
- 
+
 <details>
 <summary>this is what i did</summary>
- 
+
 ```css
 #left-drawer {
     top: 25px;
@@ -1003,19 +1060,19 @@ hover again and the drawer glides, both ways. `transition: transform 0.4s ease` 
     padding-left: 30px;
     padding-right: 32px;
 }
- 
+
 #left-drawer:hover {
     transform: translateX(-165px);
 }
 ```
- 
+
 </details>
- 
+
 **you should see:** both drawers slide out from under the desk when you hover their strips.
- 
-![the top drawer open](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797472087/top_drawer_opened.jpg)
- 
-![the left drawer open](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797472083/left_drawer_opened.jpg)
+
+| the top drawer open | the left drawer open |
+| :---: | :---: |
+| ![the top drawer open](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797472087/top_drawer_opened.jpg) | ![the left drawer open](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797472083/left_drawer_opened.jpg) |
  
 <details>
 <summary>check your whole css so far</summary>
@@ -1092,6 +1149,7 @@ section {
     height: 100%;
     padding-top: 24px;
     background-color: #644413;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
     border: 7px solid #362307;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
