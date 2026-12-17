@@ -26,7 +26,7 @@ along the way you'll learn the html and css behind every real website (even the 
  
 ## stage 1: html (about 20 min)
  
-html is the **structure and meaning** of a page and ad stuff like a heading, a list, navigation bar, photos and basically everything you need in your project. css (stages 2 and 3) is how it *looks*. in this stage your page will look plain and a bit ugly, and that's the point! a page with good html still makes sense with no styling at all.
+html is the **structure and meaning** of a page and adds stuff like a heading, a list, navigation bar, photos and basically everything you need in your project. css (stages 2 and 3) is how it *looks*. in this stage your page will look plain and a bit ugly, and that's the point! a page with good html still makes sense with no styling at all.
  
 > **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
 
@@ -161,7 +161,7 @@ here are the semantic tags we'll use today:
  
 now let's write the `<body>`. you'll write the header, the desk and one drawer yourself, then i'll give you the rest, since it's the same ideas again.
  
-task 3: write the top of the page and the desk. first, a <header> with the title of your project and a short sentence. then a <main> with a <section> inside it (the section is the wooden top of the desk). inside the section, put a notebook with a heading ("welcome!") and a sentence.
+task 3: write the top of the page and the desk. first, a `<header>` with the title of your project and a short sentence. then a `<main>` with a `<section>` inside it (the section is the wooden top of the desk). inside the section, put a notebook with a heading ("welcome!") and a sentence.
  
 **hints:**
 - the main title is an `<h1>`, and the sentence is a `<p>`
@@ -194,7 +194,7 @@ task 3: write the top of the page and the desk. first, a <header> with the title
 
 save your file (`ctrl + s` or `cmd + s`) and open it to see what you built!
 - **easiest way:** find `index.html` in your folder and double-click it to open it in your browser (just refresh the tab whenever you save changes).
-- **in vs code:** click the **extensions** icon on the left sidebar (the four little squares, or press `ctrl + shift + x` / `cmd + shift + x` on mac), search for **live preview** (or **live server**) by microsoft, and click **install**. then right-click `index.html` and choose **show preview** (or **open with live server**) so it updates automatically every time you save.
+- **in vs code:** click the **extensions** icon on the left sidebar (the four little squares, or press `ctrl + shift + x` / `cmd + shift + x` on mac), search for **live preview** by microsoft, and click **install**. then right-click `index.html` and choose **show preview** (or **open with live server**) so it updates automatically every time you save.
 
 it will look super plain right now (just black text on a white page) because we haven't written any css yet. that's totally normal! mine looks like this:
 
@@ -204,7 +204,7 @@ it will look super plain right now (just black text on a white page) because we 
  
 **break it (optional for better understanding!):** delete the closing `</h1>` and save. everything after it turns into a giant heading, because the browser thinks the heading never ended! put it back. browsers try to guess what you meant when you forget a closing tag, and they don't always guess right.
 
-**task 4:** write the first drawer next to the <section> (a sibling) (inside `<main>`, but *after* the closing `</section>`). inside, put a note with a heading, a sentence, and a **list** of memories.
+**task 4:** write the first drawer next to the `<section>` (a sibling) (inside `<main>`, but *after* the closing `</section>`). inside, put a note with a heading, a sentence, and a **list** of memories.
  
 **hints:**
 - the drawer is a `<div class="drawer" id="top-drawer">`. a class can be shared by many elements (like `drawer`), while an **id** is a unique name for exactly one element. css selects classes with `.` and ids with `#`
@@ -232,7 +232,7 @@ it will look super plain right now (just black text on a white page) because we 
 
 save and look: your drawer's text is just sitting under the notebook as plain text. that's expected, because it has no styling yet! in stage 3 it becomes a drawer.
 
-why is the drawer next to the desk (the <section>) and not inside it? because later it has to hide behind the desk, and an element inside a box can never go behind that box. you'll see this happen in stage 3!
+why is the drawer next to the desk (the `<section>`) and not inside it? because later it has to hide behind the desk, and an element inside a box can never go behind that box. you'll see this happen in stage 3!
  
 now the rest of the page. it's the same ideas, so here's the code to add. put the second drawer under the first one (inside `<main>`), the sidebar right after `</header>`, and the footer after `</main>`:
  
@@ -1287,7 +1287,7 @@ the html is yours to change: swap the text, add more `<li>` items to the list, c
  
 ### a drawer of your own 
  
-**task 9:** add a third drawer that slides out of the **right** side of the desk, with something of your own inside.
+**task 13:** add a third drawer that slides out of the **right** side of the desk, with something of your own inside.
  
 **hints:**
 - html: copy a whole `<div class="drawer" id="...">` block, change the `id` (like `right-drawer`) and the content. you can duplicate lines in vs code with `shift + alt + down` (`shift + option + down` on mac)
