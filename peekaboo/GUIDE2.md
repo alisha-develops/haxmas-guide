@@ -26,7 +26,9 @@ along the way you'll learn the html and css behind every real website (even the 
  
 ## stage 1: html (about 20 min)
  
-html is the **structure and meaning** of a page and adds stuff like a heading, a list, navigation bar, photos and basically everything you need in your project. css (stages 2 and 3) is how it *looks*. in this stage your page will look plain and a bit ugly, and that's the point! a page with good html still makes sense with no styling at all.
+html is the **structure and meaning** of a page: the headings, lists, navigation bar, photos, and basically everything your project needs. css (stages 2 and 3) is how it *looks*. in this stage your page will look plain and a bit ugly, and that's the point! a page with good html still makes sense with no styling at all.
+
+fun fact(i think): **html** stands for **H**yper**T**ext **M**arkup **L**anguage. "markup" just means *labelling* text: this is a heading, this is a list, this is a picture. you're giving your page a body.
 
 ### tags, elements and attributes
  
@@ -367,9 +369,22 @@ git config --global user.email "your github email"
  
 now let's make it pretty!
  
-## stage 2: style the page (about 30 min)
+## stage 2: style the page (about 30-35 min)
  
 your html is the skeleton. css is the skin, the clothes and the furniture arrangement. open `style.css` (it's empty, and your `<link>` already connects it). we'll learn each css idea right when we need it.
+
+**css** stands for **C**ascading **S**tyle **S**heets. "style" is the clothes, and "cascading" means that when two rules disagree, one of them wins, like water falling down a waterfall. we'll break that on purpose later!
+
+### css is just english!
+
+before we start, here is a belive i have that helped me while learning css: **css is made of english words you already use every day.** you've done css before, you just didn't call it that.
+
+- remember being in 1st grade and your teacher said *"leave a margin on your notebook page"*? that's `margin`: the empty space around something.
+- when you paint a wall, you pick a colour for it. that's `background-color`.
+- when you hang a picture, the frame is a `border`, and the white mat between the photo and the frame is `padding`.
+- *"make the title bigger"* is `font-size`. *"put it in the middle"* is `margin: 0 auto`. *"turn it a little"* is `rotate`.
+
+so when a line of css looks confusing, **read the words out loud**. `border-left` is the border on the left. `background-color` is the colour of the background. most of the time, css says exactly what it does. (when it doesn't, it's ok to look it up, people who do this for a living do that all the time.)
  
 ### how css works
  
@@ -715,48 +730,76 @@ section {
 **break it:** remember `* { box-sizing: border-box; }`? delete it (or comment it out) and look at the desk. it sticks out of its frame, because `width: 100%` now means "100% content, **plus** the border and padding". it's `14px` wider and `38px` taller than `main`! put the rule back. this is the most common reason a css layout is "a few pixels off".
  
 ### the notebook
- 
-and last, the notebook, which has a few new things in it:
- 
+
+and last, the notebook! it's a `div` with the class `notebook`, so we select it with a dot: `.notebook`. most of this you already know from the desk and the sidebar, so paste this first:
+
 ```css
 .notebook {
     width: 170px;
     height: 205px;
     margin: 0 auto;
-    padding: 34px 16px 20px 22px;
     background-color: #fff0c2;
     border-left: 6px solid #976123;
-    transform: rotate(-3deg);
-    box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.4);
 }
- 
+```
+
+a cream box, centered like the desk, with a thick brown **left border**. that's the spine! save and look. it's stuck to the left edge of the desk, and the words are pressed against its sides.
+
+now the new things! one by one and keep seeing your page update. add each line **inside** `.notebook`:
+
+**let the words breathe**
+
+```css
+padding: 34px 16px 20px 22px;
+```
+
+padding is the space *inside* the box, between its edge and the words. with four values the order is **top, right, bottom, left**, like going round a clock. the left is bigger so the words clear the spine.
+
+> margin is space **outside** the box and padding is space **inside** it. a picture frame's padding is the white mat around the photo, and its margin is the gap between the frame and the wall.
+
+**tilt it**
+
+```css
+transform: rotate(-3deg);
+```
+
+turn it 3 degrees. negative is counter-clockwise and positive is clockwise. nobody puts a notebook down perfectly straight, so this tiny tilt makes it feel real.
+
+**add shadows**
+
+```css
+box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.4);
+```
+
+looks scary, but it's just **two shadows with a comma between them**. the first is `inset`, so it's *inside* the box, a soft shade by the spine so the pages look like they curve in. the second is a normal shadow, 6px down, so the notebook looks like it's resting on the desk. `rgba(0, 0, 0, 0.4)` is black at 40%, so you get a soft shadow and not a black blob.
+
+**style the words**
+
+the words are an `h2` and a `p`. the space in `.notebook h2` means "an h2 that lives inside `.notebook`", so no other `h2` on your page changes.
+
+```css
 .notebook h2 {
     margin: 0 0 12px;
     font-size: 1.3rem;
 }
- 
+
 .notebook p {
     margin: 0;
     font-size: 0.95rem;
     line-height: 24px;
 }
 ```
- 
-- `margin: 0 auto;` centers it, like the desk
-- padding has four values (top, right, bottom, left). the left is bigger, so the text clears the spine
-- the spine is just a thick **left border**
-- `transform: rotate(-3deg)` tilts it (negative turns it counter-clockwise)
-- `box-shadow` can take **several** shadows, separated by commas. the first is `inset` (inside the box) and shades the page near the spine, and the second is a normal one, for the shadow it casts
-- `rem` is a unit based on the page's font size (`1rem` is `16px` by default), so text sizes respect people's browser settings. `line-height` is the height of each line
- 
+
+`rem` is a unit based on the page's text size (`1rem` is `16px` by default), so `1.3rem` is a bit bigger than normal text. it's nicer than `px` for text because it respects people's browser settings. `line-height` is the height of each line, and a bigger number makes it airier, like wide-ruled paper.
+
 **try it:** change `rotate(-3deg)` to `rotate(10deg)`, then back. then change `line-height` to `40px` and see what it does to the text.
- 
+
 you should see your whole desk, with the notebook on top:
- 
+
 ![the desk and the notebook](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797469481/notebook_on_desk.jpg)
- 
+
 **make it yours:** change `main`'s `width` and `height` to make the desk bigger (the `section` fills it!), make it a round table with `border-radius: 50%`, or swap the colors for your theme.
- 
+
 <details>
 <summary>check your whole css so far</summary>
  
