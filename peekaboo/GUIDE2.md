@@ -2,9 +2,9 @@
 
 > **level: beginner.** html and css only, **no javascript**, and no experience needed as this is for absolute beginners. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md). it's the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
 
-hiii!! welcome to the very fun part of coding: **the web**!! :D
+hiii!! how are you? i'm alisha! welcome to the very fun part of coding: **the web**!! :D when i built my first web project, i wished someone explained why things work and not just what to type. so this guide is the one i wish i had!
 
-here's why i love it. you write a few lines, hit save, and **boom**, you see it instantly. no waiting, no setup, nothing to install except an editor. you type something, and it's alive. html + css is basically a dress-up game (in my opinion): html is the doll (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). you can't break anything, so just mess around!
+here's why i love websites. you write a few lines, hit save, and **boom**, you see it instantly. no waiting, no setup, nothing to install except an editor. you type something, and it's alive. i call html + css a dress-up game. html is the doll (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). you can't really break anything, so just mess around!
 
 when most people think "website", they think portfolios and online shops. i'm not a fan of that. i'd much rather make **adventures in web**: weird, personal things that you can only do on the web. so we're building "our desk" for someone you love! a wooden, textured desk with a notebook on it and drawers that peek out from underneath. hover a drawer and it slides open to show a memory. no javascript, just html and css!
 
@@ -12,7 +12,7 @@ when most people think "website", they think portfolios and online shops. i'm no
 
 along the way you'll learn the html and css behind every real website (even the portfolios and shops!): semantic tags (the ones that give your page meaning), selectors, the box model, flexbox, positioning, transforms and transitions. feel free to use this as a learning reference, but don't submit an exact copy. add the other 2 drawers (right and bottom) yourself, and switch up the theme, colors and content to make it your own!
 
-> note: this guide takes about 1.5 to 2 hours including the time when you will make it your own. i have divided everything in small steps, so you can see what each line does (and how fun it is) instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> note: this guide takes about 2 hours including the time when you will make it your own. i have divided everything in small steps, so you can see what each line does (and how fun it is) instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
 >
 > **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/peekaboo/). and if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify/tree/main/peekaboo). try to fix it yourself first, because spotting the difference is half the learning!
 
@@ -28,7 +28,9 @@ along the way you'll learn the html and css behind every real website (even the 
  
 html is the **structure and meaning** of a page: the headings, lists, navigation bar, photos, and basically everything your project needs. css (stages 2 and 3) is how it *looks*. in this stage your page will look plain and a bit ugly, and that's the point! a page with good html still makes sense with no styling at all.
 
-fun fact(i think): **html** stands for **H**yper**T**ext **M**arkup **L**anguage. "markup" just means *labelling* text: this is a heading, this is a list, this is a picture. you're giving your page a body.
+fun fact: **html** stands for **H**yper**T**ext **M**arkup **L**anguage. "markup" just means *labelling* text: this is a heading, this is a list, this is a picture. you're giving your page a body.
+
+every stage ends with a **something doesn't look right? check this** dropdown. if your page doesn't look like the screenshot, look there first!
 
 ### tags, elements and attributes
  
@@ -345,6 +347,17 @@ all of that is **default styling**: every browser comes with a built-in styleshe
 </details>
 
 **one last check:** read only your headings, in order. they should make sense as an outline: `our desk` → `desks`, `welcome!`, `things i remember about you`. that's roughly what a screen reader user hears first!
+
+<details>
+<summary>something doesn't look right? check this: </summary>
+
+| problem | what to check |
+| :--- | :--- |
+| the preview is blank, or my changes don't show | did you save the file (`ctrl + s`)? are you looking at the right file? |
+| the picture is broken | check the file name and its capital letters (`us.png` and `Us.png` are different files on github pages) and the folder in `src` |
+| weird symbols show up instead of letters | make sure `<meta charset="UTF-8">` is inside your `<head>` |
+
+</details>
  
 **save point 1(commit to github!): your page is built! save it.**
  
@@ -377,7 +390,7 @@ your html is the skeleton. css is the skin, the clothes and the furniture arrang
 
 ### css is just english!
 
-before we start, here is a belive i have that helped me while learning css: **css is made of english words you already use every day.** you've done css before, you just didn't call it that.
+before we start, here is a belief i have that helped me while learning css: **css is made of english words you already use every day.** you've done css before, you just didn't call it that.
 
 - remember being in 1st grade and your teacher said *"leave a margin on your notebook page"*? that's `margin`: the empty space around something.
 - when you paint a wall, you pick a colour for it. that's `background-color`.
@@ -743,7 +756,7 @@ and last, the notebook! it's a `div` with the class `notebook`, so we select it 
 }
 ```
 
-a cream box, centered like the desk, with a thick brown **left border**. that's the spine! save and look. it's stuck to the left edge of the desk, and the words are pressed against its sides.
+a cream box, centered like the desk, with a thick brown **left border**. that's the spine! save and look. it's centered on the desk, and the words are pressed right up against its edges.
 
 now the new things! one by one and keep seeing your page update. add each line **inside** `.notebook`:
 
@@ -909,14 +922,26 @@ section {
  
 </details>
 
-## stage 3: the drawers (about 25 min)
+<details>
+<summary>something doesn't look right? check this:</summary>
+
+| problem | what to check |
+| :--- | :--- |
+| the css does nothing at all | is `<link rel="stylesheet" href="style.css">` inside `<head>`, and is the file name spelled exactly the same? also look for a missing `;` or `}` |
+| the desk isn't centered | `margin: 170px auto` only works if `main` has a `width`. check the `body` flex properties too |
+| the custom font won't load | the `@import` must be the **first** line of your css, and the font name in `font-family` has to be spelled exactly |
+| a texture doesn't show | the texture comes from a link, so check the url, or whether that site is down. you can still see your `background-color` if it fails |
+
+</details>
+
+## stage 3: the drawers (about 25-30 min)
 
 this is the fun part, and this time **you** do the thinking! for each step, i'll give you a goal and hints. try it first, then open "this is what i did" to compare. the trick has three ideas:
 1. the drawers sit **behind the desk**, and only a thin strip peeks out
 2. when you **hover** a drawer, we **move** it with `transform`
 3. a `transition` makes that move smooth instead of a jump
 
-### dress the cards first (about 5 min)
+### dress the cards first
 
 delete the `.drawer { display: none; }` rule from stage 2. the drawers' contents come back as normal boxes under your desk:
 
@@ -984,8 +1009,7 @@ only three things are new:
 
 ![the styled cards](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797471722/the_styled_cards.jpg)
 
-### hide them behind the desk (about 5 min)
-
+### hide them behind the desk 
 **task 8:** the cards are still sitting in a normal stack under the desk. turn each drawer into a dark wooden box that **leaves the stack** and sits **behind the desk**.
 
 **before you try it, predict:** if you take the drawers out of the stack and don't tell them where to go, where will they end up?
@@ -1018,7 +1042,7 @@ so where did they end up? since we didn't give a `top` or a `left`, each drawer 
 
 **try it:** change the drawer's `z-index` from `1` to `3`. it jumps in front of the desk! change it back to `1`.
 
-### let the top drawer peek out (about 5 min)
+### let the top drawer peek out
 
 **task 9:** put the top drawer in place: `300px` wide and `185px` tall, `80px` from the left edge of the desk frame, and so high that only a thin `24px` strip sticks out **above** the desk.
 
@@ -1048,7 +1072,7 @@ so where did they end up? since we didn't give a `top` or a `left`, each drawer 
 
 **break it (the layering lesson):** in your html, move the **whole** top drawer `<div>` *inside* the `<section>`, right after the notebook. the drawer is now sitting on top of the desk, no matter what `z-index` you give it! a child is always drawn on top of its parent's background. that's why the drawers are **next to** the desk in the html and not inside it. move it back out.
 
-### slide it open (about 4 min)
+### slide it open
 
 **task 10:** when the mouse is on the drawer's strip, the drawer should move up, so the whole card is visible.
 
@@ -1074,7 +1098,7 @@ two things worth noticing:
 - you can only hover the **strip**, because it's the only part of the drawer you can see (the desk covers the rest)
 - once it's open, it stays open while your mouse is on it, because hover is about the drawer's own box, and the box moved with it. move the mouse away and it closes
 
-### make it glide (about 3 min)
+### make it glide
 
 **task 11:** the drawer jumps. make it slide smoothly, in both directions.
 
@@ -1095,7 +1119,7 @@ add this line to your existing `.drawer` rule:
 
 if you put it inside `#top-drawer:hover`, the drawer slides **open** smoothly, but snaps **shut**! the browser uses the transition of the state it's **going to**: when you leave, it's going back to the plain rule, and that rule has no transition. putting it on `.drawer` gives you both directions, and every drawer gets it for free.
 
-### the left drawer (about 8 min)
+### the left drawer
 
 **task 12:** now make the left drawer yourself, as a mirror image of the top one: the same wood box and `transition` already apply to it, so you only need its position, its size, and its hover.
 
@@ -1318,6 +1342,17 @@ figcaption {
 ```
  
 </details>
+
+<details>
+<summary>something doesn't look right? check this: </summary>
+
+| problem | what to check |
+| :--- | :--- |
+| the drawers show on top of the desk | the drawer `<div>`s must be **next to** `<section>` inside `<main>`, not inside it. and the `section` needs `position: relative` and a higher `z-index` than `.drawer` |
+| hover does nothing | the selector must be `#top-drawer:hover` (no spaces!), and you have to hover the **strip** that peeks out |
+| the drawer jumps instead of sliding | the `transition` has to be on `.drawer`, not only inside the `:hover` rule |
+
+</details>
  
 **save point 2: the drawers slide!** type a message like `style the desk and add the hover drawers`, click **commit**, then **sync changes**.
 
@@ -1366,8 +1401,16 @@ your project is already on github, so this is just a switch. first, save your la
 3. wait a minute or two and refresh. your link appears at the top: `https://your-username.github.io/your-repository/`
  
 ![the pages link at the top of the settings page](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797339397/HOSTED.jpg)
- 
-**404, or pictures missing?** check that `index.html` is at the top of the repository, and that file names match your code exactly, including capital letters (`Us.png` and `us.png` are different on github).
+
+<details>
+<summary>something doesn't look right? check this: </summary>
+
+| problem | what to check |
+| :--- | :--- |
+| i get a 404 on my github pages link | pages can take a minute or two the first time. check Settings → Pages is set to the `main` branch and `/ (root)`, and that your page is named exactly `index.html` |
+| my changes aren't showing online | did you commit and sync your changes? wait a minute, then hard refresh with `ctrl + shift + r` |
+
+</details>
  
 ## bonus: more challenges (optional)
  
@@ -1411,19 +1454,6 @@ hints:
 - **brass drawer pulls.** a little handle on each drawer's strip. add a `<div class="pull"></div>` inside a drawer, and use `::before` and `::after` (pseudo-elements: two free extra boxes per element, created in css with `content: "";`) for the little posts
 - **link glow.** make the song button grow or change color on hover
 - **a favicon.** the tiny icon in the browser tab: `<link rel="icon" href="icon.png">` in your `<head>`
- 
-## if something breaks
- 
-| problem | what to check |
-| :--- | :--- |
-| the css does nothing at all | is `<link rel="stylesheet" href="style.css">` inside `<head>`, and is the file name spelled exactly the same? also look for a missing `;` or `}` |
-| the drawers show on top of the desk | the drawer `<div>`s must be **next to** `<section>` inside `<main>`, not inside it. and the `section` needs `position: relative` and a higher `z-index` than `.drawer` |
-| the desk isn't centered | `margin: 170px auto` only works if `main` has a `width`. check the `body` flex properties too |
-| hover does nothing | the selector must be `#top-drawer:hover` (no spaces!), and you have to hover the **strip** that peeks out |
-| the drawer jumps instead of sliding | the `transition` has to be on `.drawer`, not only inside the `:hover` rule |
-| the picture is broken | check the file name and its capital letters (`us.png` and `Us.png` are different files on github pages) and the folder in `src` |
-| the custom font won't load | the `@import` must be the **first** line of your css, and the font name in `font-family` has to be spelled exactly |
-| a texture doesn't show | the texture comes from a link, so check the url, or whether that site is down. you can still see your `background-color` if it fails |
  
 > **tip:** if something changes and you don't know why, open devtools (`F12`), click the element and read the **styles** panel. it lists every rule that applies, in order, with the ones that lost crossed out.
  
