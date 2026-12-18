@@ -24,7 +24,7 @@ along the way, you'll learn about keyboard events, css positioning, transforms, 
 
 we'll build the page piece by piece. the html is short, and the css grows a few lines at a time, so after every step you can check your preview and see exactly what changed.
 
-### the html
+### folder setup
 
 > **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
 
@@ -42,6 +42,8 @@ you'll save a "commit" (a snapshot with a note) at the end of each stage, so by 
 ![source control panel with the initialize repository button](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797338496/source_control_panel_with_the_initialize_repository_button.jpg)
 
 we'll make the first commit at the end of stage 1, so come back here then! for now, let's build the page.
+
+## the html
 
 go to your `index.html`, type `!`, and hit `enter` (or `tab`) to auto generate the html boilerplate. then link `style.css` and `script.js` like this:
 
