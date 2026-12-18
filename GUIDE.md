@@ -1,3 +1,5 @@
+# introduction
+
 ## magnify! an interactive desk with a movable magnifying glass and hidden drawers
 
 > **level: intermediate.** html, css **and javascript**. new to html and css? start with the [peekaboo desk guide](https://github.com/alisha-develops/magnify/blob/main/peekaboo/GUIDE2.md) first: the same idea, no javascript.
@@ -20,11 +22,11 @@ along the way, you'll learn about keyboard events, css positioning, transforms, 
 - a small transparent icon for your desk objects (i used `candy.png`). you can add different ones and as many as you'd like!
 - a [github](https://github.com) account and [git](https://git-scm.com) installed (we'll save your progress as we go, and put it online at the end)
 
-## stage 1: html and basic css (20-25 min)
+# stage 1: html and basic css (20-25 min)
 
 we'll build the page piece by piece. the html is short, and the css grows a few lines at a time, so after every step you can check your preview and see exactly what changed.
 
-### folder setup
+## folder setup
 
 > **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
 
@@ -32,7 +34,7 @@ create `index.html`, `style.css`, `script.js` to have a folder like this before 
 
 ![folder setup](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797005448/folder_for_haxmas_guide.jpg)
 
-#### save your progress with git
+### save your progress with git
 
 you'll save a "commit" (a snapshot with a note) at the end of each stage, so by the end you'll have a history of how the project grew. vs code can do all of it with buttons. let's set it up now:
 
@@ -167,11 +169,11 @@ a few things to notice:
 
 **make it yours:** add as many objects as you'd like (i used 5). each object needs a matching drawer (`id="note"` + `id="note-drawer"`), and in stage 3 you'll write its slide-out css too. press `shift + alt + down` (`shift + option + down` on mac) to duplicate a line, then just change the `id` and keep the same `class`!
 
-### the css
+## the css
 
 we'll build the css in three parts, a few lines at a time. after **every step**, save and look at your live preview. the point isn't to paste, it's to see what each line changes!
 
-#### part 1: the page, the desk and the drawers
+### part 1: the page, the desk and the drawers
 
 **step 1: the page.** start with the pink background. add this to `style.css`:
 
@@ -275,7 +277,7 @@ you should see a pink page with your desk in the middle:
 - **desk size or shape:** make `.desk` bigger, or give it equal `width` and `height` + `border-radius: 50%;` for a round table (just update `.stage` to `desk + 8px` for the border!). two things to know: the glass limits in stage 2 come from the desk size, so you'll swap in your own numbers there, and a round table has empty corners, so keep your objects toward the middle.
 - **colors & drawers:** swap the page and desk colors for your theme, and resize `.drawer` to be smaller or bigger too!
 
-#### part 2: the magnifying glass
+### part 2: the magnifying glass
 
 remember `<div class="magnifying-glass"></div>`? it's just **one** empty div! we'll turn it into a glass in four steps.
 
@@ -387,7 +389,7 @@ you should see the full magnifying glass:
 
 **want a challenge?** try tweaking the handle color, length, or angle to match your theme!
 
-#### part 3: the objects
+### part 3: the objects
 
 last part: the five candies. build one first, then place the rest.
 
@@ -491,13 +493,13 @@ git config --global user.email "YOUR_GITHUB_EMAIL"
 
 now let's make that glass move!
 
-## stage 2: javascript! (30-35 min)
+# stage 2: javascript! (30-35 min)
 
-### making the glass walk
+## making the glass walk
 
 okay now your glass is pretty, but it just sits there. let's make it walk with the arrow keys! this is only about 15 lines of javascript.
 
-#### the structure: update → limit → move
+### the structure: update → limit → move
 
 almost every javascript game works like this: **grab** things from the page, **remember** things in variables, then **listen** for something to happen. every time it does, the same steps run in the same order. ours are:
 
@@ -577,7 +579,7 @@ document.onkeydown = function (event) {
 
 **you should see:** the glass walking around your desk and stopping at every edge.
 
-#### wait, what's `===`?
+### wait, what's `===`?
 
 you've typed `event.key === "ArrowUp"` a few times now, so let's see what those three equals signs do. open your page in your normal browser (in vs code live preview, click the `☰` menu → **open in browser**), press `F12`, click **console**, and type each line below (press `enter` after each one). before you press enter, guess what it will say!
 
@@ -596,7 +598,7 @@ so `if (event.key === "ArrowUp")` reads: "if the key that was pressed is exactly
 
 **watch out:** one `=` and three `===` do very different things. `y = 10` is a **command** (put `10` into `y`), while `y === 10` is a **question** (is `y` equal to `10`?). mixing them up is one of the most common beginner bugs!
 
-#### optional: does the order really matter? let's find out
+### optional: does the order really matter? let's find out
 
 - **try 1: move before update.** cut the two `glass.style` lines and paste them *above* the four `if (event.key === ...)` lines. now walk around.
   - what happens: the glass is always **one step behind** your keys. the screen is updated with the *old* `x` and `y`, and only then do they change. put it back.
@@ -606,7 +608,7 @@ so `if (event.key === "ArrowUp")` reads: "if the key that was pressed is exactly
 
 **the rule to remember:** decide the numbers first, limit them, *then* draw.
 
-### magnifying the objects
+## magnifying the objects
 
 now the fun part: when the glass lands on an object, the object zooms in!
 
@@ -625,7 +627,7 @@ first, a little css. add this `transition` to your `.object` rule, and a new rul
 
 remember we shrank the icons to `25px` on purpose? javascript will add the class `big` to an object, and css does the rest! the icon grows to `80px`, and `transition` makes it grow smoothly instead of jumping.
 
-#### step 4: check
+### step 4: check
 
 our recipe gets one more step, and it goes **last**:
 
@@ -646,7 +648,7 @@ the console says about `30 30`, but `#website` is at `top: 40px; left: 40px`.
 
 the glass looks right, but the numbers don't agree. that's a problem, because in the next task we'll zoom an object when `x` and `y` **equal** its `top` and `left`. you'd be standing right on it and nothing would happen.
 
-#### why do they disagree?
+### why do they disagree?
 
 `top` and `left` place the **top-left corner** of a box. the glass is a 100px box and the candy's box is 80px, so there's 10px of extra space on each side (`(100 - 80) / 2 = 10`). that's why the glass looks centered when its corner is 10px **before** the candy's corner.
 
@@ -813,7 +815,7 @@ for (const candy of candies) {
 
 **you should see:** every object grows when the glass lands on it and shrinks when you walk away.
 
-#### optional: let's break it for better understanding!
+### optional: let's break it for better understanding!
 
 **try: only check `x`.** delete `&& y === candy.offsetTop` from your `if`. walk the glass up and down along the left edge of the desk.
  - what happens: both objects in that column zoom at the same time, no matter how far apart they are! with only `x` checked, the glass counts as "on" an object whenever it's in the same column. that's why we need `&&`, so it has to match both `x` and `y`. put it back.
@@ -833,11 +835,11 @@ for (const candy of candies) {
 
 **save point 2: your glass walks and zooms!** type a message like `make the glass walk and zoom the objects`, click **commit**, then **sync changes**.
 
-## stage 3: sliding the drawers! (about 25 min)
+# stage 3: sliding the drawers! (about 25 min)
 
 remember: we're still using plain boxes so you can see the mechanic clearly. decoration comes last!
 
-### sliding the first drawer open with css
+## sliding the first drawer open with css
 
 here's the plan. when javascript adds the class `open-website` to `.stage`, two things happen at once:
 1. `#website-drawer` slides **up** out from behind the desk
@@ -936,7 +938,7 @@ cheat sheet for the new css rules:
 | `transform: scale(0)` → `scale(1)` | shrinks a box down to invisible (`0`), then pops it back to full size (`1`). great for a center popup! |
 | `transition: transform 0.6s 0.4s` | animates `transform` over `0.6s` after waiting `0.4s` (leave off `0.4s` when closing so it snaps back right away) |
 
-### opening it with javascript
+## opening it with javascript
 
 remember why we named our object `id="website"` and our CSS class `.open-website`? because `"open-" + candy.id` builds `"open-website"` automatically for every single object, so no 5 separate `if` statements needed!
 
@@ -1015,7 +1017,7 @@ document.onkeydown = function (event) {
 
 if you made it here, your whole mechanic works!! go sip some water now!!
 
-### wire up the other drawers
+## wire up the other drawers
 
 **task 5:** using the exact same pattern as `#website-drawer`, position and add `.open-*` rules in `style.css` for two more drawers: the bottom one (`#song-drawer`) and the center one (`#map-drawer`). (you don't need to touch `script.js` at all. `"open-" + candy.id` already handles them!)
 
@@ -1114,13 +1116,13 @@ the left and right drawers (`#drawing-drawer` and `#list-drawer`) are the bottom
 
 **save point 3: the drawers slide!** type a message like `slide the drawers open with css and js`, click **commit**, then **sync changes**.
 
-## stage 4: make it pretty & yours! (40-45 min)
+# stage 4: make it pretty & yours! (40-45 min)
 
 the mechanic works, but right now it's just grey boxes. let's turn it into *your* desk! you can do the parts in any order. fill the drawers and style them first (about 15 min), then spend the rest on challenges and your own ideas.
 
 > before you style anything, pick a theme for your desk and 2–3 colors to match! **festive themes are highly encouraged** (candy cane, snowy night, christmas tree, wrapped presents...), but cozy wood study, pastel stationery or a retro computer are great too!
 
-### put your memories inside the drawers
+## put your memories inside the drawers
 
 each drawer is just a `div`, so anything you can put on a web page can go inside. here are some ideas:
 
@@ -1147,7 +1149,7 @@ here's what 3 of my drawers look like :D
 
 > some websites refuse to be shown inside an `<iframe>`. if yours stays blank, try a different link, or use a `<p>` instead.
 
-### make it look like a drawer
+## make it look like a drawer
 
 **task 6:** change your `.drawer` rule so it looks like a real drawer and keeps whatever is inside it tidy.
 
@@ -1182,7 +1184,7 @@ change the values in your existing `.drawer` rule (swap the colors to match your
 
 </details>
 
-### challenges (pick one or two!)
+## challenges (pick one or two!)
 
 each challenge has a goal and a hint. try it first, and open the dropdown only if you're stuck. the polaroid one is quicker, and the pulls take longer. if you're fast, do both!
 
@@ -1276,7 +1278,7 @@ for the bottom pull, use `bottom: -30px` and put the posts at `bottom: 100%`. fo
 
 </details>
 
-### more ideas to try
+## more ideas to try
 
 only hints here, plus a few lines of code where the syntax is hard to guess. the rest is your part of the project!
 
@@ -1381,7 +1383,7 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
 **save point 4: your desk is yours now!** type a message that says what you changed, like `add polaroid photos and brass pulls`, click **commit**, then **sync changes**.
 
-## stage 5: put it online! (about 5 min)
+# stage 5: put it online! (about 5 min)
 
 your project is already on github, so this is just a switch:
 
@@ -1399,7 +1401,7 @@ your project is already on github, so this is just a switch:
 
 **404, or pictures missing?** check that `index.html` is at the top of the repository, and that file names match your code exactly, including capital letters (`Candy.png` and `candy.png` are different on github).
 
-### that's a wrap!
+## that's a wrap!
 
 you just built a whole interactive page with plain html, css and javascript, and put it online. along the way you used:
 
