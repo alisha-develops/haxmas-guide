@@ -64,9 +64,9 @@ the red arrow points to **new file** and the green arrow points to **new folder*
  
 ![folder setup](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797457399/peekaboo_folder.jpg)
 
-you can name these files literally whatever you want, as long as you keep the extensions at the end:
-- **`.html` (`index.html`):** tells the browser this is your webpage's structure (headings, text, links, images). naming your main file `index.html` is just a handy habit and you can replace the "index" part with whatever you like!
-- **`.css` (`style.css`):** holds all your styling (colors, fonts, sizes, and hover animations). name it anything you want, just match that name when you link it in your html (will learn about this in later stages!).
+here's what each file extension does:
+- **`.html` (`index.html`):** tells the browser this is your webpage's structure (headings, text, links, images). keep your main page named `index.html` so github pages knows it's your homepage (any extra pages you add later, like `desk2.html`, can be named whatever you like!).
+- **`.css` (`style.css`):** holds all your styling (colors, fonts, sizes, and hover animations). name it anything you want, just match that name when you link it in your html (we'll do this in task 1!).
 - **`.png` / `.jpg` (`us.png`):** any image you want in the same folder. name it whatever you want, just use that same filename in your `<img>` tag.
 
 #### save your progress with git
