@@ -1,20 +1,20 @@
 ## peekaboo desk! build a desk with hidden drawers using only html and css
 
-> **level: beginner.** html and css only, **no javascript**, and no experience needed as this is for absolute beginners. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md). it's the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
+> **level: absolute beginner.** html and css only, **no javascript**, and no experience needed. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md): the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
 
 hiii!! how are you? i'm alisha! welcome to the very fun part of coding: **the web**!! :D when i built my first web project, i wished someone explained why things work and not just what to type. so this guide is the one i wish i had!
 
-here's why i love websites. you write a few lines, hit save, and **boom**, you see it instantly. no waiting, no setup, nothing to install except an editor. you type something, and it's alive. i call html + css a dress-up game. html is the doll (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). you can't really break anything, so just mess around!
+here's why i love websites: you write a few lines, hit save, and **boom**, you see it instantly. nothing to install except an editor. you type something, and it's alive. i call html + css a dress-up game. html is the character (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). if you ever dressed up a doll, or changed your character's outfit in a game, you already know the feeling!
 
-when most people think "website", they think portfolios and online shops. i'm not a fan of that. i'd much rather make **adventures in web**: weird, personal things that you can only do on the web. so we're building "our desk" for someone you love! a wooden, textured desk with a notebook on it and drawers that peek out from underneath. hover a drawer and it slides open to show a memory. no javascript, just html and css!
+when most people think "website", they think portfolios and online shops. i'm not a fan of that. i'd much rather make **adventures in web**: weird, personal things that you can only do on the web. so we're building "our desk" for someone you love! a wooden desk with a notebook on it and drawers that peek out from underneath. hover a drawer and it slides open to show a memory.
 
 ![full demo](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797456683/peek-a-boo_desk_127.0.0.1_3000_-_haxmas_guide_-_Visual_Studio_Code_2026-12-17_02-17-16_1.gif)
 
-along the way you'll learn the html and css behind every real website (even the portfolios and shops!): semantic tags (the ones that give your page meaning), selectors, the box model, flexbox, positioning, transforms and transitions. feel free to use this as a learning reference, but don't submit an exact copy. add the other 2 drawers (right and bottom) yourself, and switch up the theme, colors and content to make it your own!
+along the way you'll learn the html and css behind every real website (even the portfolios and shops!): semantic tags, selectors, the box model, flexbox, positioning, transforms and transitions. add the other 2 drawers (right and bottom) yourself, and switch up the theme, colors and content to make it your own. use this as a reference, but don't submit an exact copy!
 
-> note: this guide takes about 2 hours including the time when you will make it your own. i have divided everything in small steps, so you can see what each line does (and how fun it is) instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> this guide takes about 2 hours including making it your own. everything is in small steps, so you see what each line does instead of pasting big blocks: a task and a hint first, then what i did, so you can compare and customize.
 >
-> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/peekaboo/). and if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify/tree/main/peekaboo). try to fix it yourself first, because spotting the difference is half the learning!
+> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/peekaboo/). if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify/tree/main/peekaboo), but try to fix it yourself first, because spotting the difference is half the learning!
 
 ### before you start
 
