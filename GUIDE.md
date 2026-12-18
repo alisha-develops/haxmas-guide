@@ -1,19 +1,21 @@
 ## magnify! an interactive desk with a movable magnifying glass and hidden drawers
 
-> **level: intermediate.** this one uses html, css **and javascript**, and it assumes you know the html and css basics. if that's new to you, start with the [peekaboo desk guide](https://github.com/alisha-develops/magnify/blob/main/peekaboo/GUIDE2.md) first. it's the same idea with no javascript, and takes about 2 hours.
+> **level: intermediate.** html, css **and javascript**. new to html and css? start with the [peekaboo desk guide](https://github.com/alisha-develops/magnify/blob/main/peekaboo/GUIDE2.md) first: the same idea, no javascript.
 
-hiii! websites don't have to be portfolios or online shops. they can be a desk with secret drawers, a treasure hunt, a love letter... this guide is part of **adventures in web**: building weird, personal things that only the web can do. we'll build an interactive desk using plain html, css, and javascript for someone you love. you'll create five scattered objects, move a magnifying glass between them with the arrow keys, and reveal hidden drawers by landing on each one.
+hiii! how's advent been so far? welcome to day 5! websites don't have to be portfolios or online shops. they can be a desk with secret drawers, a treasure hunt, a love letter... this guide is part of **adventures in web**: building weird, personal things that only the web can do. today we'll build an interactive top view of a desk using plain html, css, and javascript for someone you love. it's december, so a **festive** look (candy canes, snow, red and green...) is very welcome! you'll create five scattered objects, move a magnifying glass between them with the arrow keys, and reveal hidden drawers by landing on each one.
 
 ![full demo](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797014367/full_demo_for_desk.jpg)
 
 along the way, you'll learn about keyboard events, css positioning, transforms, and transitions. feel free to use this as a learning reference, but don't submit an exact copy. switch up the theme, colors, objects, and interactions to make it your own!
 
-> note: this guide takes about 2 hours, including time to make it your own. i have divided this guide in small steps so you can see what each line does instead of pasting big blocks. for every task, i'll give you a quick task + hint first, then show you what i did so you can compare and customize from there.
+> **about 2 hours**, including making it your own. every step is small, so you see what each line does instead of pasting big blocks: a task and a hint first, then what i did.
 >
-> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/). and if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify). try to fix it yourself first, because spotting the difference is half the learning!
+> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/). if you get really stuck, compare with my [finished code](https://github.com/alisha-develops/magnify), but try to fix it yourself first, because spotting the difference is half the learning!
 
-### prerequisites
-- a code editor like [vs code](https://code.visualstudio.com)
+### before you start
+
+- **vs code.** a free code editor. [download it](https://code.visualstudio.com) if you don't have it yet.
+- **hackatime**, so your coding time gets tracked. set it up **before** you write any code, following the [hackatime vs code docs](https://hackatime.hackclub.com/docs/editors/vs-code). (already set up? you're good!)
 - any modern browser (chrome, firefox, edge, etc.)
 - a small transparent icon for your desk objects (i used `candy.png`). you can add different ones and as many as you'd like!
 - a [github](https://github.com) account and [git](https://git-scm.com) installed (we'll save your progress as we go, and put it online at the end)
@@ -26,7 +28,7 @@ we'll build the page piece by piece. the html is short, and the css grows a few 
 
 > **tip:** to see your changes live as you code, open the extensions tab in vs code (`Ctrl + Shift + X`), search for **live preview** (by Microsoft), and install it. then right-click `index.html` → **Show Preview** and your page will update automatically as you type!
 
-create `index.html`, `style.css`, `script.js` to have a folder like this before we start:
+create `index.html`, `style.css`, `script.js` to have a folder like this before we start (keep the main page named `index.html`, because that's the file a website opens first!):
 
 ![folder setup](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797005448/folder_for_haxmas_guide.jpg)
 
@@ -161,7 +163,7 @@ a few things to notice:
 - each object's `id` matches its drawer (`website` → `website-drawer`). javascript will use that match later to open the right drawer.
 - the drawers just have a quick note for now. we'll fill them with your real memories in stage 4.
 
-**make it yours:** add as many objects as you'd like (i used 5). each object needs a matching drawer (`id="note"` + `id="note-drawer"`). press `shift + alt + down` (`shift + option + down` on mac) to duplicate a line, then just change the `id` and keep the same `class`!
+**make it yours:** add as many objects as you'd like (i used 5). each object needs a matching drawer (`id="note"` + `id="note-drawer"`), and in stage 3 you'll write its slide-out css too. press `shift + alt + down` (`shift + option + down` on mac) to duplicate a line, then just change the `id` and keep the same `class`!
 
 ### the css
 
@@ -268,7 +270,7 @@ you should see a pink page with your desk in the middle:
 ![before body styling](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797016680/before_body_styling.jpg)
 
 **make it yours:**
-- **desk size or shape:** make `.desk` bigger, or give it equal `width` and `height` + `border-radius: 50%;` for a round table (just update `.stage` to `desk + 8px` for the border!).
+- **desk size or shape:** make `.desk` bigger, or give it equal `width` and `height` + `border-radius: 50%;` for a round table (just update `.stage` to `desk + 8px` for the border!). two things to know: the glass limits in stage 2 come from the desk size, so you'll swap in your own numbers there, and a round table has empty corners, so keep your objects toward the middle.
 - **colors & drawers:** swap the page and desk colors for your theme, and resize `.drawer` to be smaller or bigger too!
 
 #### part 2: the magnifying glass
@@ -455,6 +457,16 @@ you should see five candies scattered on your desk. place yours wherever you wan
 
 **make it yours:** change the colors, swap `candy.png` for your own icon, or move the objects around. this is the one time in the guide you can mess with the layout freely.
 
+<details>
+<summary>something doesn't look right? check this:</summary>
+
+| problem | what to check |
+| :--- | :--- |
+| the drawers show up on top of the desk | `.drawer` divs must stay next to `.desk` inside `.stage`, never inside `.desk` |
+| my icon doesn't show | check the file path and name, since `Candy.png` and `candy.png` are different on github pages |
+
+</details>
+
 **save point 1: your page is built! save it.**
 
 1. in **source control**, type a message in the box, like `add html and css for the desk, drawers and glass`
@@ -523,7 +535,7 @@ document.onkeydown = function (event) {
 - remember where it is with two variables (use `let`), `x` and `y`, that both start at `0`
 - `document.onkeydown = function (event) { ... }` runs every time a key is pressed, and `event.key` tells you which one it was (like `"ArrowUp"`)
 - on screens, `y = 0` is the **top**, so `ArrowUp` takes away from `y` (and `ArrowDown` adds to it!)
-- to stop it escaping: if `x` goes below `0`, set it back to `0`. the desk is `700px` wide and the glass is `100px`, so the biggest `x` is `600`. what's the biggest `y`? (check the `height` in your `.desk` styling for a hint!)
+- to stop it escaping: if `x` goes below `0`, set it back to `0`. the desk is `700px` wide and the glass is `100px`, so the biggest `x` is `600`. what's the biggest `y`? (check the `height` in your `.desk` styling for a hint! if you changed the desk's size, the rule is the same: desk size minus `100`.)
 - to actually move it, set `glass.style.left` and `glass.style.top`. css needs units, so you'll need `+ "px"`
 
 > **tip:** click inside your live preview first! it can only hear your key presses when it's the thing you clicked on.
@@ -657,6 +669,8 @@ walk onto the website candy again. the glass looks centered, and now the console
 | ![glass centered on the candy, console shows 30 30](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797125941/glass_centered_on_the_candy_console_shows_30_30_-_ed.jpg) | ![glass centered on the candy, console shows 40 40](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797125941/glass_centered_on_the_candy_console_shows_40_40_-_ed.jpg) |
 
 `x` and `y` themselves didn't change, we only moved where the glass is *drawn*. delete your `console.log` now.
+
+> **if you change the size of the glass or the objects later:** the `10` comes from `(glass size − object size) / 2`, which is `(100 − 80) / 2`. recalculate it with your new sizes, and use your number in the css (`top` and `left`) and the js (`x - 10` and `y - 10`).
 
 before we write the check, we need two small tools. try both in the console!
 
@@ -803,6 +817,17 @@ for (const candy of candies) {
  - what happens: both objects in that column zoom at the same time, no matter how far apart they are! with only `x` checked, the glass counts as "on" an object whenever it's in the same column. that's why we need `&&`, so it has to match both `x` and `y`. put it back.
 
 ![two objects in the same column both zoomed at once](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797116643/two_objects_in_the_same_column_both_zoomed_at_once.jpg)
+
+<details>
+<summary>something doesn't look right? check this:</summary>
+
+| problem | what to check |
+| :--- | :--- |
+| the arrow keys do nothing | click inside your preview first so it can hear your keys. then check that `<script src="script.js"></script>` is at the bottom of `<body>`, and press `F12` → **console** to look for red error messages |
+| the glass passes right over an object | every object's `top` (`0–300px`) and `left` (`0–600px`) must be a multiple of `10` |
+| the object doesn't zoom when the glass is on it | check that the glass lines use `x - 10` and `y - 10`, and that `offsetLeft` and `offsetTop` have a capital `L` and `T` |
+
+</details>
 
 **save point 2: your glass walks and zooms!** type a message like `make the glass walk and zoom the objects`, click **commit**, then **sync changes**.
 
@@ -1076,13 +1101,22 @@ the left and right drawers (`#drawing-drawer` and `#list-drawer`) are the bottom
 
 </details>
 
+<details>
+<summary>something doesn't look right? check this:</summary>
+
+| problem | what to check |
+| :--- | :--- |
+| the object zooms, but the drawer doesn't slide | an object's `id` (`drawing`) must match its css class (`.stage.open-drawing`) and its drawer (`#drawing-drawer`) |
+
+</details>
+
 **save point 3: the drawers slide!** type a message like `slide the drawers open with css and js`, click **commit**, then **sync changes**.
 
 ## stage 4: make it pretty & yours! (40-45 min)
 
 the mechanic works, but right now it's just grey boxes. let's turn it into *your* desk! you can do the parts in any order. fill the drawers and style them first (about 15 min), then spend the rest on challenges and your own ideas.
 
-> before you style anything, pick a theme for your desk (cozy wood study, pastel stationery, retro computer, picnic blanket, starry night...) and 2–3 colors to match!
+> before you style anything, pick a theme for your desk and 2–3 colors to match! **festive themes are highly encouraged** (candy cane, snowy night, christmas tree, wrapped presents...), but cozy wood study, pastel stationery or a retro computer are great too!
 
 ### put your memories inside the drawers
 
@@ -1105,9 +1139,9 @@ you're not stuck with one thing per drawer either. mix and match! you can put a 
 </div>
 ```
 
-here is what 3 my drawers look like :D
+here's what 3 of my drawers look like :D
 
-![my drawerss html](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
+![my drawers' html](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797013397/html_with_3_drawers.jpg)
 
 > some websites refuse to be shown inside an `<iframe>`. if yours stays blank, try a different link, or use a `<p>` instead.
 
@@ -1244,6 +1278,49 @@ for the bottom pull, use `bottom: -30px` and put the posts at `bottom: 100%`. fo
 
 only hints here, plus a few lines of code where the syntax is hard to guess. the rest is your part of the project!
 
+- **make it festive.** two easy ones, and you only change css you already have!
+
+  - **candy canes.** give the handle red and white stripes, and the desk a striped border. change the `background` in your handle rule, and swap the desk's `border` for these two lines (keep the `4px`!):
+
+    ```css
+    .magnifying-glass::after {
+        background: repeating-linear-gradient(45deg, #c0392b 0 6px, #ffffff 6px 12px);
+    }
+
+    .desk {
+        border: 4px solid;
+        border-image: repeating-linear-gradient(45deg, #c0392b 0 8px, #ffffff 8px 16px) 4;
+    }
+    ```
+
+    `repeating-linear-gradient` repeats a stripe pattern: *"at a 45 degree angle, red for 6px, then white for 6px, again and again"*. (a border image ignores `border-radius`, so it won't curve on a round table.)
+
+  - **snow.** a dark blue sky with falling snow, made only from the page background. replace your `body`'s `background` line with these:
+
+    ```css
+    background-color: #12304a;
+    background-image: radial-gradient(circle, white 2px, transparent 3px), radial-gradient(circle, white 1px, transparent 2px);
+    background-size: 90px 90px, 50px 50px;
+    animation: snow 12s linear infinite;
+    ```
+
+    then add this rule anywhere:
+
+    ```css
+    @keyframes snow {
+        to {
+            background-position: 0 90px, 25px 85px;
+        }
+    }
+    ```
+
+    here's what's new:
+    - `@keyframes snow` is a little **animation recipe** with a name. ours has one step, `to`, which says "end here". the dots start where they are and slide down by `90px`, exactly one tile, so when it starts again you can't see the jump.
+    - `animation: snow 12s linear infinite` is how you use the recipe: *"play the one called `snow`, take `12s`, move at an even speed (`linear`), and never stop (`infinite`)."*
+    - try changing `12s` to `4s` for a blizzard, or `40s` for gentle snow.
+
+    each `radial-gradient` is a snow dot that tiles across the page. *idea: swap `candy.png` for a tree, a present or a star icon, and use red, green and gold.*
+
 - **spotlight mode.** darken the whole desk except the circle inside your glass, so you have to hunt for the objects in the dark and fade the dark out whenever a drawer opens so you can actually see it!
 
   ```css
@@ -1257,7 +1334,7 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
   }
   ```
 
-  *the desk needs `overflow: hidden` so the dark doesn't spill outside it.*
+  *the desk needs `overflow: hidden` so the dark doesn't spill outside it. (this replaces the glass's shiny inner shadow, and it trims the tip of the handle at the bottom and right edges. both are fine!)*
 
 - **more (or fewer) drawers or even two on one side!** you don't have to stick to 5. add a new object + drawer + `.open-*` rule (keep the names matching and positions in multiples of 10!), or fit two smaller drawers side by side on the same edge by giving each a smaller `width` and a different `left`.
 
@@ -1279,6 +1356,7 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
   - *the right edge is the same idea with `left: calc(100% + 4px)`, a `width`, and `skewY(45deg)` instead.*
   - *keep the desk's border at `4px`, or the stage size and your drawer positions will be off.*
+  - *this one and spotlight mode don't mix: spotlight needs `overflow: hidden` on the desk, which cuts off the edge you just built. pick one!*
 
 - **your own idea.** some things people have tried: a different icon for each object (a `background-image` per `#id`), a title card that says who the gift is for, a hidden sixth object, or a counter of how many drawers you've opened. or play a sound when a drawer opens, with one line in your `if`:
 
@@ -1288,18 +1366,16 @@ only hints here, plus a few lines of code where the syntax is hard to guess. the
 
 > **tip:** if you use a texture from [transparent textures](https://www.transparenttextures.com/), download it into your `images/` folder instead of linking to it. a link can break and then your wood disappears.
 
-### if something breaks
+<details>
+<summary>something doesn't look right? check this:</summary>
 
 | problem | what to check |
 | :--- | :--- |
-| the object zooms, but the drawer doesn't slide | an object's `id` (`drawing`) must match its css class (`.stage.open-drawing`) and its drawer (`#drawing-drawer`) |
-| the glass passes right over an object | every object's `top` (`0–300px`) and `left` (`0–600px`) must be a multiple of `10` |
-| the drawers show up on top of the desk | `.drawer` divs must stay next to `.desk` inside `.stage`, never inside `.desk` |
-| the object doesn't zoom when the glass is on it | check that the glass lines use `x - 10` and `y - 10`, and that `offsetLeft` and `offsetTop` have capital `L` and `T` |
-| arrow keys stop working after clicking spotify or maps | click anywhere on the desk or background so the page gets keyboard focus back |
 | an iframe stays blank | that website doesn't allow being embedded, so try another link |
-| a picture or texture doesn't show | check the file path and name, since `Wood.png` and `wood.png` are different on github pages |
-| custom font won't load on github pages | check the exact uppercase/lowercase spelling of your font filename |
+| arrow keys stop working after clicking spotify or maps | click anywhere on the desk or background so the page gets keyboard focus back |
+| a picture doesn't show | check the file path and name, since `Photo.jpg` and `photo.jpg` are different on github pages |
+
+</details>
 
 **save point 4: your desk is yours now!** type a message that says what you changed, like `add polaroid photos and brass pulls`, click **commit**, then **sync changes**.
 

@@ -1,12 +1,12 @@
 ## peekaboo desk! build a desk with hidden drawers using only html and css
 
-> **level: absolute beginner.** html and css only, **no javascript**, and no experience needed. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md): the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
+> **level: beginner.** html and css only, **no javascript**, and no experience needed. want something harder after this? try the [magnify! guide](https://github.com/alisha-develops/magnify/blob/main/GUIDE.md): the same desk idea, but you move a magnifying glass with the arrow keys using javascript.
 
-hiii!! how are you? i'm alisha! welcome to the very fun part of coding: **the web**!! :D when i built my first web project, i wished someone explained why things work and not just what to type. so this guide is the one i wish i had!
+hiii!! how's advent been so far? i'm alisha, and welcome to day 5! :D today we're diving into the very fun part of coding: **the web**!! when i started, i wished someone explained *why* things work and not just what to type, so this is the guide i wish i had!
 
-here's why i love websites: you write a few lines, hit save, and **boom**, you see it instantly. nothing to install except an editor. you type something, and it's alive. i call html + css a dress-up game. html is the character (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). if you ever dressed up a doll, or changed your character's outfit in a game, you already know the feeling!
+here's why i love websites: you write a few lines, hit save, and **boom**, it's alive. i call html + css a dress-up game. html is the character (the head, the arms, the shoes), and css is the wardrobe (the colors, the outfits, the shiny accessories). if you ever dressed up a doll, or changed your character's outfit in a game, you already know the feeling!
 
-when most people think "website", they think portfolios and online shops. i'm not a fan of that. i'd much rather make **adventures in web**: weird, personal things that you can only do on the web. so we're building "our desk" for someone you love! a wooden desk with a notebook on it and drawers that peek out from underneath. hover a drawer and it slides open to show a memory.
+most people think "website" means portfolios and online shops. i'd much rather make **adventures in web**: weird, personal things that only the web can do. so we're building "our desk" for someone you love! a top view of a wooden desk with a notebook on it and drawers that peek out from underneath. hover one and it slides open to show a memory!
 
 ![full demo](https://res.cloudinary.com/rnrpiqkl/image/upload/v1797456683/peek-a-boo_desk_127.0.0.1_3000_-_haxmas_guide_-_Visual_Studio_Code_2026-12-17_02-17-16_1.gif)
 
@@ -1360,7 +1360,7 @@ figcaption {
  
 the mechanic works. now it's your desk!
  
-> before you style anything, pick a theme for your desk (cozy wood study, pastel stationery, retro computer, picnic blanket, starry night...) and 2-3 colors to match!
+> before you style anything, pick a theme for your desk and 2-3 colors to match! **festive looks are highly encouraged** (candy cane stripes, a snowy night, red, green and gold...), but cozy wood study, pastel stationery, retro computer, picnic blanket or starry night are great too!
  
 ### your own content 
  
