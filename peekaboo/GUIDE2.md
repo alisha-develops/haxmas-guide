@@ -13,8 +13,7 @@ most people think "website" means portfolios and online shops. i'd much rather m
 along the way you'll learn the html and css behind every real website (even the portfolios and shops!): semantic tags, selectors, the box model, flexbox, positioning, transforms and transitions. add the other 2 drawers (right and bottom) yourself, and switch up the theme, colors and content to make it your own. use this as a reference, but don't submit an exact copy!
 
 > this guide takes about 2 hours including making it your own. everything is in small steps, so you see what each line does instead of pasting big blocks: a task and a hint first, then what i did, so you can compare and customize.
->
-> **want to see where we're going?** here's the [live demo](https://alisha-develops.github.io/magnify/peekaboo/). if you ever get really stuck, compare with my [finished code on github](https://github.com/alisha-develops/magnify/tree/main/peekaboo), but try to fix it yourself first, because spotting the difference is half the learning!
+
 
 ### before you start
 
